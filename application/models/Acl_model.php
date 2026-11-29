@@ -164,7 +164,7 @@ class Acl_model extends CI_Model
         $userRoleQuery = $this->db->get("acl_account_roles aar, acl_roles_permissions arp");
 
         if ($userRoleQuery->num_rows()) {
-            $userRolePermissions = $query->result_array();
+            $userRolePermissions = $userRoleQuery->result_array();
 
             foreach ($userRolePermissions as $userRolePermission) {
                 // Override group permissions
