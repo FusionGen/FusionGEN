@@ -39,7 +39,7 @@ class Captcha
         // Count the stack (starting from 0)
         $this->stackLength = strlen($this->stack) - 1;
 
-        if (session_id() == '') {
+        if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
@@ -64,7 +64,7 @@ class Captcha
             $this->value .= $this->random();
         }
 
-        $_SESSION['captcha'] = $this->value;
+        $this->CI->session->set_userdata('captcha', $this->value);
     }
 
     /**
@@ -74,7 +74,7 @@ class Captcha
      */
     private function random()
     {
-        return $this->stack[rand(0, $this->stackLength)];
+        return $this->stack[random_int(0, $this->stackLength)];
     }
 
     private function adjustBrightness($hexCode, $adjustPercent)

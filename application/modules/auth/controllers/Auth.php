@@ -169,8 +169,7 @@ class Auth extends MX_Controller
                 {
                     $data["redirect"] = true;
 
-                    unset($_SESSION['captcha']);
-                    $this->session->unset_userdata('attempts');
+                    $this->session->unset_userdata(['captcha', 'attempts']);
 
                     // Remember me
                     if (isset($_POST["remember"]))
