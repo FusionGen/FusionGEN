@@ -44,8 +44,8 @@ class Captcha
         }
 
         // Initialize the previous session
-        if (isset($_SESSION['captcha'])) {
-            $this->value = $_SESSION['captcha'];
+        if ($this->CI->session->has_userdata('captcha')) {
+            $this->value = $this->CI->session->userdata('captcha');
         }
 
         if (!$enable) {
