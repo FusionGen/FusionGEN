@@ -38,9 +38,9 @@
             'dev_requirement' => false,
         ),
         'smarty/smarty' => array(
-            'pretty_version' => 'v5.9.0',
-            'version' => '5.9.0.0',
-            'reference' => 'd37716def381e7b0450ed1608f24045c18f67eba',
+            'pretty_version' => 'v5.9.1',
+            'version' => '5.9.1.0',
+            'reference' => '0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../smarty/smarty',
             'aliases' => array(),
