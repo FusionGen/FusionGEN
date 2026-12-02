@@ -12,7 +12,7 @@
         <link rel="stylesheet" href="assets/css/font-awesome/css/font-awesome.min.css">
         <link rel="stylesheet" href="assets/css/install.css">
         <script src="assets/js/realms.js"></script>
-        <script src="assets/js/jquery-3.7.1.min.js"></script>
+        <script src="assets/js/jquery.min.js"></script>
         <script src="assets/js/jquery-validation/jquery.validate.min.js"></script>
         <script src="assets/js/jquery-validation/jquery.form.min.js"></script>
         <script src="assets/js/jquery-persist.js"></script>
