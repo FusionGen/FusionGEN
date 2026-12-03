@@ -223,31 +223,31 @@
                                 <div class="row mb-3">
                                     <label for="host" class="col-md-3 col-form-label">Database Host</label>
                                     <div class="col-md-9">
-                                        <input type="text" id="host" name="host" class="form-control" placeholder="FusionGEN Database Host (usually localhost)">
+                                        <input type="text" id="host" name="host" class="form-control" placeholder="FusionGEN database host (usually localhost)">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="dbuser" class="col-md-3 col-form-label">Database User</label>
                                     <div class="col-md-9">
-                                        <input type="text" name="dbuser" class="form-control" placeholder="FusionGEN Database user name">
+                                        <input type="text" name="dbuser" class="form-control" placeholder="FusionGEN database username">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="dbpassword" class="col-md-3 col-form-label">Database Password</label>
                                     <div class="col-md-9">
-                                        <input type="password" name="dbpassword" class="form-control" placeholder="FusionGEN Database user password">
+                                        <input type="password" name="dbpassword" class="form-control" placeholder="FusionGEN database password">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="dbname" class="col-md-3 col-form-label">Database Name</label>
                                     <div class="col-md-9">
-                                        <input type="text" name="dbname" class="form-control" placeholder="FusionGEN Database Name">
+                                        <input type="text" name="dbname" class="form-control" placeholder="FusionGEN database name">
                                     </div>
                                 </div>
                                 <div class="row mb-4">
                                     <label for="dbport" class="col-md-3 col-form-label">Database Port</label>
                                     <div class="col-md-9">
-                                        <input type="number" name="dbport" class="form-control" placeholder="FusionGEN Database Port">
+                                        <input type="number" name="dbport" class="form-control" placeholder="FusionGEN database port">
                                     </div>
                                 </div>
 
@@ -256,31 +256,31 @@
                                 <div class="row mb-3">
                                     <label for="auth_host" class="col-md-3 col-form-label">Database Host</label>
                                     <div class="col-md-9">
-                                        <input type="text" id="auth_host" name="auth_host" class="form-control" placeholder="Auth Database Host (usually localhost)">
+                                        <input type="text" id="auth_host" name="auth_host" class="form-control" placeholder="Auth database host (usually localhost)">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="auth_db_user" class="col-md-3 col-form-label">Database User</label>
                                     <div class="col-md-9">
-                                        <input type="text" name="auth_db_user" class="form-control" placeholder="Auth Database user name">
+                                        <input type="text" name="auth_db_user" class="form-control" placeholder="Auth database username">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="auth_db_pass" class="col-md-3 col-form-label">Database Password</label>
                                     <div class="col-md-9">
-                                        <input type="password" name="auth_db_pass" class="form-control" placeholder="Auth Database user password">
+                                        <input type="password" name="auth_db_pass" class="form-control" placeholder="Auth database password">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="auth_db" class="col-md-3 col-form-label">Database Name</label>
                                     <div class="col-md-9">
-                                        <input type="text" name="auth_db" class="form-control" placeholder="Auth Database Name">
+                                        <input type="text" name="auth_db" class="form-control" placeholder="Auth database name">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="auth_port" class="col-md-3 col-form-label">Database Port</label>
                                     <div class="col-md-9">
-                                        <input type="number" name="auth_port" class="form-control" placeholder="Auth Database Port">
+                                        <input type="number" name="auth_port" class="form-control" placeholder="Auth database port">
                                     </div>
                                 </div>
 
@@ -305,11 +305,11 @@
                                 </div>
                                 <div class="row mb-3">
                                     <label for="username" class="col-md-3 col-form-label">Database username</label>
-                                    <div class="col-md-9"><input class="form-control" type="text" id="username" name="username" placeholder="Realm Database username"></div>
+                                    <div class="col-md-9"><input class="form-control" type="text" id="username" name="username" placeholder="Realm database username"></div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="password" class="col-md-3 col-form-label">Database password</label>
-                                    <div class="col-md-9"><input class="form-control" type="password" id="password" name="password" placeholder="Realm Database password"></div>
+                                    <div class="col-md-9"><input class="form-control" type="password" id="password" name="password" placeholder="Realm database password"></div>
                                 </div>
                                 <div class="row mb-3">
                                     <label for="characters" class="col-md-3 col-form-label">Characters database</label>
@@ -371,7 +371,7 @@
                                 <hr>
                                 <p>Enter your account name to get owner access on the homepage (Case sensitive!)</p>
                                 <div class="row mb-3">
-                                    <label for="accname" class="col-md-3 col-form-label">Account Name</label>
+                                    <label for="accname" class="col-md-3 col-form-label">Account name</label>
                                     <div class="col-md-9"><input class="form-control" type="text" id="accname" name="accname"></div>
                                 </div>
                                 <div class="d-grid mt-4">
