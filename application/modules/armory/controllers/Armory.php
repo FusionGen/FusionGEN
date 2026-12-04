@@ -175,7 +175,7 @@ class Armory extends MX_Controller
 
         $slot = $slots[$slot];
 
-        if (strlen($slot) && strlen((string)$type)) {
+        if (!empty($slot) && !empty($type)) {
             return $slot . " (" . $type . ")";
         } else {
             return lang("misc", "armory");

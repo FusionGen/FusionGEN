@@ -315,7 +315,7 @@ class User
             $this->CI->language->setLanguage($language);
         } else {
             $this->id = 0;
-            $this->username =  0;
+            $this->username = 0;
             $this->password = 0;
             $this->email = null;
             $this->expansion = 0;
@@ -420,7 +420,7 @@ class User
 
                 return $out;
             } else { //Get the characters for the specified realm
-                $realm = $this->realms->getRealm($realmId);
+                $realm = $this->CI->realms->getRealm($realmId);
 
                 $character = $realm->getCharacters();
 
