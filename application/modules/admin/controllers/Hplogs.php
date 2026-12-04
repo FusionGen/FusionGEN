@@ -37,7 +37,7 @@ class Hplogs extends MX_Controller
 
         $this->load->library("administrator");
 
-        $this->logFolderPath =  APPPATH . "/logs";
+        $this->logFolderPath =  APPPATH . "logs";
         $this->logFilePattern = "log-*.php";
 
         //concatenate to form Full Log Path
