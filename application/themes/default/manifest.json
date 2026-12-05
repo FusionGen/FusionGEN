@@ -2,11 +2,8 @@
 	"name": "Default",
 	"author": "FusionGEN",
 	"website": "https://fusiongen.net/",
-	
-	"favicon": "../assets/images/favicon.ico",
 
-	"normal_avatar": "avatars/0_normal.jpg",
-	"small_avatar": "avatars/0_small.jpg",
+	"favicon": "assets/images/favicon.ico",
 
 	"slider_text": {
 		"next": "Next",
