@@ -52,12 +52,6 @@ body:
         2. Click on '...'
         3. Scroll down to '...'
         4. See error
-        ...
-      value: |
-        1. Go to '...'
-        2. Click on '...'
-        3. Scroll down to '...'
-        4. See error
     validations:
       required: true
   - type: textarea
@@ -65,7 +59,7 @@ body:
     attributes:
       label: FusionGEN rev. hash/commit
       description: |
-        Copy the hash/commit of your installed FusionGEN i.e. e599c491fd98e1278baac0d0e9893941c5f9f2e5
+        Copy the hash/commit of your installed FusionGEN i.e. 2a014fcfb85de68b07ee33b036f9015cc3f6159c
     validations:
       required: true
   - type: textarea
@@ -77,14 +71,8 @@ body:
       placeholder: |
         - OS: [e.g. Debian 11]
         - HTTP server: [e.g. Apache 2.4]
-        - PHP version: [e.g. PHP 8.1]
-        - MySQL server: [e.g. Mariadb 10.5.2]
-        ...
-      value: |
-        - OS: [e.g. Debian 11]
-        - HTTP server: [e.g. Apache 2.4]
-        - PHP version: [e.g. PHP 8.1]
-        - MySQL server: [e.g. Mariadb 10.5.2]
+        - PHP version: [e.g. PHP 8.5]
+        - MySQL server: [e.g. Mariadb 10.6]
     validations:
       required: true
   - type: textarea

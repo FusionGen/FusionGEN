@@ -1,2 +1,0 @@
-- name: PHP Mess Detector (php-actions)
-  uses: php-actions/phpmd@v2
