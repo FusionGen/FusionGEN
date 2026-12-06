@@ -7,7 +7,7 @@
 
             <div class="input-group p-0 flex-row">
                 <label for="token" class="input-group-text" style="width:45px;"><i class="fas fa-key"></i></label>
-                <input type="text" id="token" value="{$token}" class="form-control token-input border-0" placeholder="{lang('token', 'recovery')}" disabled required>
+                <input type="text" id="token" value="{$token|escape:'html'}" class="form-control token-input border-0" placeholder="{lang('token', 'recovery')}" disabled required>
             </div>
 
             <div class="input-group p-0 flex-row mt-3">
