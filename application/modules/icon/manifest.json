@@ -1,9 +1,0 @@
-{
-	"name": "Icon provider",
-	"description": "Required by the armory to display icons",
-	"author": {
-		"name": "FusionGEN",
-		"website": "https:\/\/fusiongen.net"
-	},
-	"enabled": true
-}
