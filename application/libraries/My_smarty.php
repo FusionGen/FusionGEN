@@ -78,7 +78,7 @@ class My_Smarty extends Smarty
     private function registerModifiers()
     {
         // Assign modifiers
-        $modifiers = ['lang' ,'langColumn', 'hasPermission', 'form_open', 'form_close', 'set_value', 'htmlspecialchars', 'preg_replace', 'str_replace', 'strtolower', 'reset', 'key', 'date', 'ucfirst', 'addslashes', 'array_keys', 'array_key_exists', 'end', 'trim', 'floor', 'str_contains', 'strtoupper', 'json_decode', 'character_limiter', 'ctype_digit'];
+        $modifiers = ['lang' ,'langColumn', 'hasPermission', 'isModuleInstalled', 'isModuleEnabled', 'hasModulePermission', 'form_open', 'form_close', 'set_value', 'htmlspecialchars', 'preg_replace', 'str_replace', 'strtolower', 'reset', 'key', 'date', 'ucfirst', 'addslashes', 'array_keys', 'array_key_exists', 'end', 'trim', 'floor', 'str_contains', 'strtoupper', 'json_decode', 'character_limiter', 'ctype_digit'];
 
         foreach ($modifiers as $mname) {
             if (is_callable($mname))

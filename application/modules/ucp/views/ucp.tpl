@@ -56,12 +56,12 @@
 						<tr class="user-points">
 							<td><div class="vote-points user-table-icon"><i class="fa-solid fa-coins"></i></div> {lang("voting_points", "main")}</td>
 							<td>{$vp}</td>
-							<td class="text-end"><a data-bs-toggle="tooltip" data-bs-placement="top" title="{lang("data_tip_vote", "ucp")}" href="{$url}vote">{lang("vote", "main")}</a></td>
+							<td class="text-end">{if $config.vote && hasModulePermission('view', 'vote')}<a data-bs-toggle="tooltip" data-bs-placement="top" title="{lang("data_tip_vote", "ucp")}" href="{$url}{$config.vote|escape:'html'}">{lang("vote", "main")}</a>{/if}</td>
 						</tr>
 						<tr class="user-points">
 							<td><div class="donation-points user-table-icon"><i class="fa-solid fa-coins"></i></div> {lang("donation_points", "main")}</td>
 							<td>{$dp}</td>
-							<td class="text-end"><a data-bs-toggle="tooltip" data-bs-placement="top" title="{lang("data_tip_donate", "ucp")}" href="{$url}donate">{lang("donate", "main")}</a></td>
+							<td class="text-end">{if $config.donate && hasModulePermission('view', 'donate')}<a data-bs-toggle="tooltip" data-bs-placement="top" title="{lang("data_tip_donate", "ucp")}" href="{$url}{$config.donate|escape:'html'}">{lang("donate", "main")}</a>{/if}</td>
 						</tr>
 					</tbody>
 				</table>

@@ -166,19 +166,11 @@ class Acl
      */
     private function loadManifest($moduleName)
     {
-        if (!is_dir(APPPATH . "modules/" . $moduleName))
-        {
-            show_error("Invalid Module. The directory <b>" . APPPATH . "modules/" . $moduleName . "</b> doesn't exist!");
-        }
-        elseif (!file_exists("application/modules/" . $moduleName . "/manifest.json")) {
-            show_error("The file <b>manifest.json</b> for <b>" . strtolower($moduleName) . "</b> doesn't exist!");
-        }
+        $manifest = getModuleManifest($moduleName);
 
-        $manifest = file_get_contents("application/modules/" . $moduleName . "/manifest.json");
-        $manifest = json_decode($manifest, true);
-
-        if (!is_array($manifest)) {
-            show_error("The file <b>manifest.json</b> for <b>" . strtolower($moduleName) . "</b> is not properly formatted!");
+        if ($manifest === false) {
+            show_error("The module manifest is missing, unreadable or invalid: " . htmlspecialchars((string) $moduleName, ENT_QUOTES, 'UTF-8'));
+            return;
         }
 
         $this->modules[$moduleName]['permissions'] = (array_key_exists("permissions", $manifest)) ? $manifest['permissions'] : [];

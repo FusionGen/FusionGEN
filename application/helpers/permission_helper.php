@@ -55,3 +55,27 @@ function requirePermission($permissionName, $moduleName = false)
 
     return $CI->acl->requirePermission($permissionName, $moduleName);
 }
+
+/**
+ * Check an optional module's permission without invoking ACL for unavailable
+ * modules or undefined/malformed permission definitions. ACL still decides
+ * authorization, including user/group overrides of the manifest default.
+ */
+function hasModulePermission($permissionName, $moduleName, $userId = false)
+{
+    if (!isModuleEnabled($moduleName) || !is_string($permissionName)) {
+        return false;
+    }
+
+    $manifest = getModuleManifest($moduleName);
+    if (!isset($manifest['permissions']) || !is_array($manifest['permissions'])) {
+        return false;
+    }
+
+    $permission = $manifest['permissions'][$permissionName] ?? null;
+    if (!is_array($permission) || !array_key_exists('default', $permission) || !is_bool($permission['default'])) {
+        return false;
+    }
+
+    return hasPermission($permissionName, $moduleName, $userId);
+}
