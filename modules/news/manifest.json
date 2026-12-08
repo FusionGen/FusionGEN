@@ -1,0 +1,60 @@
+{
+    "name": "News.manifestName",
+    "version": "1.5.2",
+    "description": "News.manifestDescription",
+    "requires": {
+        "admin": ">=2.18.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "News.permissionView"
+        },
+        "view_comments": {
+            "default": true,
+            "description": "News.permissionViewComments"
+        },
+        "add_comment": {
+            "default": false,
+            "description": "News.permissionAddComment"
+        },
+        "remove_comment": {
+            "default": false,
+            "description": "News.permissionRemoveComment"
+        },
+        "post_comment_as_staff": {
+            "default": false,
+            "description": "News.permissionPostCommentAsStaff"
+        },
+        "manage": {
+            "default": false,
+            "description": "News.permissionManage"
+        },
+        "create": {
+            "default": false,
+            "description": "News.permissionCreate"
+        },
+        "edit": {
+            "default": false,
+            "description": "News.permissionEdit"
+        },
+        "delete": {
+            "default": false,
+            "description": "News.permissionDelete"
+        }
+    },
+    "admin": [
+        {
+            "label": "News.adminTitle",
+            "icon": "newspaper",
+            "links": [
+                {
+                    "label": "News.articles",
+                    "icon": "newspaper",
+                    "route": "news.admin.index",
+                    "permission": "manage"
+                }
+            ]
+        }
+    ]
+}

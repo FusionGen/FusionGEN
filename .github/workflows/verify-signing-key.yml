@@ -1,0 +1,45 @@
+name: Verify FusionGEN signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the trust root
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Verify the encrypted private key
+        env:
+          FUSIONGEN_UPDATE_PRIVATE_KEY: ${{ secrets.FUSIONGEN_UPDATE_PRIVATE_KEY }}
+          FUSIONGEN_UPDATE_KEY_PASSPHRASE: ${{ secrets.FUSIONGEN_UPDATE_KEY_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$FUSIONGEN_UPDATE_PRIVATE_KEY"
+          test -n "$FUSIONGEN_UPDATE_KEY_PASSPHRASE"
+          umask 077
+          private_key="$RUNNER_TEMP/fusiongen-update-private.pem"
+          derived_key="$RUNNER_TEMP/fusiongen-update-public.der"
+          expected_key="$RUNNER_TEMP/fusiongen-expected-public.der"
+          trap 'rm -f "$private_key" "$derived_key" "$expected_key"' EXIT
+          printf '%s\n' "$FUSIONGEN_UPDATE_PRIVATE_KEY" > "$private_key"
+          openssl pkey \
+            -in "$private_key" \
+            -passin env:FUSIONGEN_UPDATE_KEY_PASSPHRASE \
+            -pubout \
+            -outform DER \
+            -out "$derived_key"
+          openssl pkey \
+            -pubin \
+            -in app/FusionGen/Updates/Trust/release-public.pem \
+            -outform DER \
+            -out "$expected_key"
+          cmp --silent "$derived_key" "$expected_key"
+          echo 'The GitHub signing key matches the embedded FusionGEN trust root.'

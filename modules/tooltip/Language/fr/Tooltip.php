@@ -1,0 +1,75 @@
+<?php
+
+$lang['loading'] = 'Chargement...';
+$lang['no_item'] = 'Aucun élément ou royaume spécifié!';
+$lang['view_item'] = 'Voir objet';
+$lang['armory'] = 'Armurie';
+$lang['unknown_item'] = 'Objet inconnu';
+$lang['meta'] = 'Gemmes Méta';
+$lang['red'] = 'Gemmes Rouge';
+$lang['yellow'] = 'Gemmes Jaune';
+$lang['blue'] = 'Gemmes Bleu';
+$lang['prismatic'] = 'Châsse prismatique';
+$lang['hydraulic'] = 'Châsse hydraulique';
+$lang['cogwheel'] = 'Châsse de roue dentée';
+$lang['relic_iron'] = 'Emplacement de relique d’artefact de Fer';
+$lang['relic_blood'] = 'Emplacement de relique d’artefact de Sang';
+$lang['relic_shadow'] = 'Emplacement de relique d’artefact d’Ombre';
+$lang['relic_fel'] = 'Emplacement de relique d’artefact gangrenée';
+$lang['relic_arcane'] = 'Emplacement de relique d’artefact des Arcanes';
+$lang['relic_frost'] = 'Emplacement de relique d’artefact de Givre';
+$lang['relic_fire'] = 'Emplacement de relique d’artefact de Feu';
+$lang['relic_water'] = 'Emplacement de relique d’artefact d’Eau';
+$lang['relic_life'] = 'Emplacement de relique d’artefact de Vie';
+$lang['relic_storm'] = 'Emplacement de relique d’artefact de Tempête';
+$lang['relic_holy'] = 'Emplacement de relique d’artefact Sacrée';
+$lang['red_punchcard'] = 'Châsse de carte perforée rouge';
+$lang['yellow_punchcard'] = 'Châsse de carte perforée jaune';
+$lang['blue_punchcard'] = 'Châsse de carte perforée bleue';
+$lang['domination'] = 'Châsse de domination';
+$lang['tinker'] = 'Châsse de bricolage';
+$lang['primordial'] = 'Châsse primordiale';
+$lang['restores'] = 'Equipé: Restaure';
+$lang['increases'] = 'Équipé: Augmente votre';
+$lang['by'] = 'par';
+$lang['armor'] = 'Armure';
+$lang['damage'] = 'Dommage';
+$lang['speed'] = 'Vitesse';
+$lang['holy'] = 'Résistance Sacré';
+$lang['nature'] = 'Résistance Nature';
+$lang['fire'] = 'Résistance Feu';
+$lang['frost'] = 'Résistance Givre';
+$lang['shadow'] = 'Résistance Ombre';
+$lang['arcane'] = 'Résistance Arcane';
+$lang['durability'] = 'Durabilité';
+$lang['requires_level'] = 'Niveau requis';
+$lang['requires_spell'] = 'Sort requis';
+$lang['classes'] = 'Classes';
+$lang['races'] = 'Races';
+$lang['item_level'] = 'Niveau d\'objet';
+$lang['stack_count'] = 'Taille de la pile';
+$lang['container_slots'] = 'Emplacements du sac';
+$lang['duration'] = 'Durée';
+$lang['seconds'] = 'secondes';
+$lang['socket_bonus'] = 'Bonus de sertissage';
+$lang['unknown_effect'] = 'Effet inconnu';
+$lang['dps'] = 'dommage par seconde';
+$lang['unique_equipped'] = 'Unique-Équipé';
+$lang['unique'] = 'Unique';
+$lang['heroic'] = 'Héroïque';
+$lang['account_bound'] = 'Lié au compte';
+$lang['transmogrified_to'] = 'Transmogrifié en :';
+$lang['invalid_transmog'] = 'Objet de transmogrification non valide.';
+$lang['realm_not_found'] = 'Royaume introuvable';
+$lang['unavailable'] = 'Les données de l’objet sont actuellement indisponibles.';
+
+$lang['unknown_character'] = 'Personnage inconnu';
+$lang['level'] = 'Niveau';
+$lang['zone'] = 'Zone';
+$lang['manifestName'] = 'Infobulle d’objet';
+
+$lang['manifestDescription'] = 'Module FusionGEN natif pour Infobulle d’objet.';
+
+$lang['permissionView'] = 'Autorise « Voir » dans Infobulle d’objet.';
+
+return $lang;

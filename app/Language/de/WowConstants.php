@@ -1,0 +1,53 @@
+<?php
+
+$lang = [];
+$lang['races'] = [
+    1 => 'Mensch',
+    2 => 'Orc',
+    3 => 'Zwerg',
+    4 => 'Nachtelf',
+    5 => 'Untoter',
+    6 => 'Taure',
+    7 => 'Gnom',
+    8 => 'Troll',
+    9 => 'Goblin',
+    10 => 'Blutelf',
+    11 => 'Draenei',
+    22 => 'Worgen',
+    24 => 'Pandaren',
+    25 => 'Pandaren',
+    26 => 'Pandaren',
+    27 => 'Nachtgeborener',
+    28 => 'Hochbergtaure',
+    29 => 'Leerenelf',
+    30 => 'Lichtgeschmiedeter Draenei',
+    31 => 'Zandalaritroll',
+    32 => 'Kul Tiraner',
+    34 => 'Dunkeleisenzwerg',
+    35 => 'Vulpera',
+    36 => 'Mag\'har-Orc',
+    37 => 'Mechagnom',
+    52 => 'Dracthyr',
+    70 => 'Dracthyr',
+    84 => 'Irdene',
+    85 => 'Irdene',
+    86 => 'Haranir',
+    91 => 'Haranir',
+];
+$lang['classes'] = [
+    1 => 'Krieger',
+    2 => 'Paladin',
+    3 => 'Jäger',
+    4 => 'Schurke',
+    5 => 'Priester',
+    6 => 'Todesritter',
+    7 => 'Schamane',
+    8 => 'Magier',
+    9 => 'Hexenmeister',
+    10 => 'Mönch',
+    11 => 'Druide',
+    12 => 'Dämonenjäger',
+    13 => 'Rufer',
+];
+
+return $lang;

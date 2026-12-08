@@ -1,0 +1,136 @@
+.unstuck-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.unstuck-header h1,
+.unstuck-header p,
+.unstuck-characters h2,
+.unstuck-realm h3 {
+    margin-top: 0;
+}
+
+.unstuck-balance {
+    min-width: 7rem;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0.45rem;
+    text-align: center;
+}
+
+.unstuck-balance dt {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.unstuck-balance dd {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.unstuck-service-note,
+.unstuck-empty {
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 0.45rem;
+    text-align: center;
+}
+
+.unstuck-status:empty {
+    display: none;
+}
+
+.unstuck-status[data-state='success'] {
+    color: #48c78e;
+}
+
+.unstuck-status[data-state='error'] {
+    color: #ff6b7a;
+}
+
+.unstuck-realm + .unstuck-realm {
+    margin-top: 1.5rem;
+}
+
+.unstuck-character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.unstuck-character-grid form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0.45rem;
+}
+
+.unstuck-character-copy {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 0.15rem;
+}
+
+.unstuck-character-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.unstuck-character-copy span,
+.unstuck-character-state {
+    font-size: 0.8rem;
+    opacity: 0.72;
+}
+
+.unstuck-character-state[data-online='true'] {
+    color: #ff6b7a;
+}
+
+.unstuck-character-state[data-online='false'] {
+    color: #48c78e;
+}
+
+.unstuck-character-grid button {
+    grid-column: 1 / -1;
+}
+
+.unstuck-character-grid button span {
+    margin-right: 0.35rem;
+    font-size: 1.25em;
+}
+
+@media (max-width: 62rem) {
+    .unstuck-character-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 38rem) {
+    .unstuck-header {
+        flex-direction: column;
+    }
+
+    .unstuck-balance {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .unstuck-page *,
+    .unstuck-page *::before,
+    .unstuck-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

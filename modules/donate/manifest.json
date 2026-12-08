@@ -1,0 +1,46 @@
+{
+    "name": "Donate.manifestName",
+    "version": "1.6.0",
+    "description": "Donate.manifestDescription",
+    "requires": {
+        "admin": ">=2.9.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Donate.permissionView"
+        },
+        "view_admin": {
+            "default": false,
+            "description": "Donate.permissionViewAdmin"
+        },
+        "manage_packages": {
+            "default": false,
+            "description": "Donate.permissionManagePackages"
+        },
+        "complete_manually": {
+            "default": false,
+            "description": "Donate.permissionCompleteManually"
+        }
+    },
+    "admin": [
+        {
+            "label": "Donate.adminSection",
+            "icon": "hand-holding-dollar",
+            "links": [
+                {
+                    "label": "Donate.adminTransactions",
+                    "icon": "receipt",
+                    "route": "donate.admin.index",
+                    "permission": "view_admin"
+                },
+                {
+                    "label": "Donate.adminPackages",
+                    "icon": "boxes-stacked",
+                    "route": "donate.admin.packages",
+                    "permission": "manage_packages"
+                }
+            ]
+        }
+    ]
+}

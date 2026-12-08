@@ -1,0 +1,75 @@
+<?php
+
+$lang['loading'] = 'Cargando...';
+$lang['no_item'] = '¡No se especificó ningún objeto o reino!';
+$lang['view_item'] = 'Ver objeto';
+$lang['armory'] = 'Armería';
+$lang['unknown_item'] = 'Objeto desconocido';
+$lang['meta'] = 'Ranura meta';
+$lang['red'] = 'Ranura roja';
+$lang['yellow'] = 'Ranura amarilla';
+$lang['blue'] = 'Ranura azul';
+$lang['prismatic'] = 'Ranura prismática';
+$lang['hydraulic'] = 'Ranura hidráulica';
+$lang['cogwheel'] = 'Ranura de rueda dentada';
+$lang['relic_iron'] = 'Ranura de reliquia de artefacto de hierro';
+$lang['relic_blood'] = 'Ranura de reliquia de artefacto de sangre';
+$lang['relic_shadow'] = 'Ranura de reliquia de artefacto de sombras';
+$lang['relic_fel'] = 'Ranura de reliquia de artefacto vil';
+$lang['relic_arcane'] = 'Ranura de reliquia de artefacto arcana';
+$lang['relic_frost'] = 'Ranura de reliquia de artefacto de escarcha';
+$lang['relic_fire'] = 'Ranura de reliquia de artefacto de fuego';
+$lang['relic_water'] = 'Ranura de reliquia de artefacto de agua';
+$lang['relic_life'] = 'Ranura de reliquia de artefacto de vida';
+$lang['relic_storm'] = 'Ranura de reliquia de artefacto de tormenta';
+$lang['relic_holy'] = 'Ranura de reliquia de artefacto sagrada';
+$lang['red_punchcard'] = 'Ranura de tarjeta perforada roja';
+$lang['yellow_punchcard'] = 'Ranura de tarjeta perforada amarilla';
+$lang['blue_punchcard'] = 'Ranura de tarjeta perforada azul';
+$lang['domination'] = 'Ranura de dominación';
+$lang['tinker'] = 'Ranura de retoque';
+$lang['primordial'] = 'Ranura primordial';
+$lang['restores'] = 'Equipar: Restaura';
+$lang['increases'] = 'Equipar: Aumenta tu';
+$lang['by'] = 'por';
+$lang['armor'] = 'Armadura';
+$lang['damage'] = 'Daño';
+$lang['speed'] = 'Velocidad';
+$lang['holy'] = 'Resistencia a lo sagrado';
+$lang['nature'] = 'Resistencia a la naturaleza';
+$lang['fire'] = 'Resistencia al fuego';
+$lang['frost'] = 'Resistencia a la escarcha';
+$lang['shadow'] = 'Resistencia a las sombras';
+$lang['arcane'] = 'Resistencia arcano';
+$lang['durability'] = 'Durabilidad';
+$lang['requires_level'] = 'Requiere nivel';
+$lang['requires_spell'] = 'Requiere hechizo';
+$lang['classes'] = 'Clases';
+$lang['races'] = 'Razas';
+$lang['item_level'] = 'Nivel de objeto';
+$lang['stack_count'] = 'Tamaño de pila';
+$lang['container_slots'] = 'Casillas de la bolsa';
+$lang['duration'] = 'Duración';
+$lang['seconds'] = 'segundos';
+$lang['socket_bonus'] = 'Bonus de ranura';
+$lang['unknown_effect'] = 'Efecto desconocido';
+$lang['dps'] = 'daño por segundo';
+$lang['unique_equipped'] = 'Único equipado';
+$lang['unique'] = 'Único';
+$lang['heroic'] = 'Heroico';
+$lang['account_bound'] = 'Ligado a la cuenta';
+$lang['transmogrified_to'] = 'Transfigurado en:';
+$lang['invalid_transmog'] = 'Objeto de transfiguración no válido.';
+$lang['realm_not_found'] = 'Reino no encontrado';
+$lang['unavailable'] = 'Los datos del objeto no están disponibles actualmente.';
+
+$lang['unknown_character'] = 'Personaje desconocido';
+$lang['level'] = 'Nivel';
+$lang['zone'] = 'Zona';
+$lang['manifestName'] = 'Descripción emergente de objetos';
+
+$lang['manifestDescription'] = 'Módulo nativo de FusionGEN para Descripción emergente de objetos.';
+
+$lang['permissionView'] = 'Permite «Ver» en Descripción emergente de objetos.';
+
+return $lang;

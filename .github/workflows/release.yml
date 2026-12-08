@@ -1,0 +1,90 @@
+name: Signed FusionGEN release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fusiongen-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verification:
+    uses: ./.github/workflows/tests.yml
+
+  release:
+    needs: verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the signed tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install release build requirements
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes \
+            php-curl \
+            php-gd \
+            php-gmp \
+            php-intl \
+            php-mbstring \
+            php-mysql \
+            php-soap \
+            php-xml \
+            php-zip
+          test "$GITHUB_WORKSPACE" != "/"
+          rm -rf -- "$GITHUB_WORKSPACE/vendor"
+          composer install \
+            --no-dev \
+            --prefer-dist \
+            --no-interaction \
+            --no-progress \
+            --no-scripts \
+            --no-plugins \
+            --classmap-authoritative
+          composer validate --strict
+          composer audit --locked --no-interaction
+          composer check-platform-reqs --lock
+
+      - name: Verify the release source
+        run: |
+          set -euo pipefail
+          php tools/run_contracts.php
+
+      - name: Build and sign the release
+        env:
+          FUSIONGEN_UPDATE_PRIVATE_KEY: ${{ secrets.FUSIONGEN_UPDATE_PRIVATE_KEY }}
+          FUSIONGEN_UPDATE_KEY_PASSPHRASE: ${{ secrets.FUSIONGEN_UPDATE_KEY_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$FUSIONGEN_UPDATE_PRIVATE_KEY"
+          test -n "$FUSIONGEN_UPDATE_KEY_PASSPHRASE"
+          umask 077
+          private_key="$RUNNER_TEMP/fusiongen-update-private.pem"
+          trap 'rm -f "$private_key"' EXIT
+          printf '%s\n' "$FUSIONGEN_UPDATE_PRIVATE_KEY" > "$private_key"
+          mkdir -p "$RUNNER_TEMP/fusiongen-release"
+          php tools/build_fusiongen_release.php \
+            --output="$RUNNER_TEMP/fusiongen-release" \
+            --private-key="$private_key"
+
+      - name: Publish signed release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "$RUNNER_TEMP/fusiongen-release/fusiongen-${GITHUB_REF_NAME#v}.zip" \
+            "$RUNNER_TEMP/fusiongen-release/fusiongen-${GITHUB_REF_NAME#v}.manifest.json" \
+            "$RUNNER_TEMP/fusiongen-release/fusiongen-${GITHUB_REF_NAME#v}.sig" \
+            --verify-tag \
+            --target "$(php -r 'echo json_decode(file_get_contents("fusiongen.json"), true, 8, JSON_THROW_ON_ERROR)["branch"];')" \
+            --generate-notes \
+            --title "FusionGEN ${GITHUB_REF_NAME#v}"

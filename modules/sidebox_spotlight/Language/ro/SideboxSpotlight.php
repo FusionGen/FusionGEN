@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+$lang = [];
+$lang['manifestName'] = 'Bară laterală: Spotlight';
+$lang['manifestDescription'] = 'Afișează elemente multilingve evidențiate și rotative într-o bară laterală.';
+$lang['permissionView'] = 'Afișează bara laterală Spotlight.';
+$lang['permissionViewAdmin'] = 'Deschide administrarea Spotlight.';
+$lang['permissionAdd'] = 'Creează elemente Spotlight.';
+$lang['permissionEdit'] = 'Editează și sortează elementele Spotlight.';
+$lang['permissionRemove'] = 'Șterge elemente Spotlight.';
+$lang['adminSection'] = 'Site web';
+$lang['adminLink'] = 'Spotlight';
+$lang['rotationSeconds'] = 'Rotire automată în secunde (0 o dezactivează)';
+$lang['cacheSeconds'] = 'Durata cache-ului pentru date structurate în secunde';
+$lang['maxItems'] = 'Numărul maxim de elemente afișate';
+$lang['empty'] = 'Nu există elemente Spotlight de afișat.';
+$lang['pagination'] = 'Navigare Spotlight';
+$lang['showItem'] = 'Afișează elementul Spotlight %d';
+$lang['loading'] = 'Se încarcă...';
+$lang['unavailable'] = 'Elementele Spotlight nu sunt disponibile momentan.';
+$lang['adminTitle'] = 'Administrează Spotlight';
+$lang['newItem'] = 'Creează element Spotlight';
+$lang['preview'] = 'Previzualizare';
+$lang['title'] = 'Titlu';
+$lang['contents'] = 'Conținut';
+$lang['actions'] = 'Acțiuni';
+$lang['moveUp'] = 'Mută în sus';
+$lang['moveDown'] = 'Mută în jos';
+$lang['edit'] = 'Editează';
+$lang['delete'] = 'Șterge';
+$lang['confirmDeleteTitle'] = 'Ștergi elementul Spotlight?';
+$lang['confirmDelete'] = 'Această acțiune nu poate fi anulată.';
+$lang['confirmDeleteButton'] = 'Șterge';
+$lang['cancel'] = 'Anulează';
+$lang['noItems'] = 'Nu au fost create elemente Spotlight.';
+$lang['moveFailed'] = 'Elementul Spotlight nu a putut fi mutat.';
+$lang['editItem'] = 'Editează elementul Spotlight';
+$lang['image'] = 'URL imagine';
+$lang['imageHelp'] = 'Folosește un URL HTTPS sau o cale locală care începe cu /.';
+$lang['back'] = 'Înapoi';
+$lang['save'] = 'Salvează';
+$lang['invalidImage'] = 'Introdu un URL HTTPS valid sau o cale locală GIF, JPEG, PNG ori WebP.';
+$lang['created'] = 'Elementul Spotlight a fost creat.';
+$lang['updated'] = 'Elementul Spotlight a fost actualizat.';
+$lang['deleted'] = 'Elementul Spotlight a fost șters.';
+$lang['saveFailed'] = 'Elementul Spotlight nu a putut fi salvat.';
+$lang['invalidDeletion'] = 'Confirmarea ștergerii nu este validă.';
+$lang['deleteFailed'] = 'Elementul Spotlight nu a putut fi șters.';
+
+return $lang;

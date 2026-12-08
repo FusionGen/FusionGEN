@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+$lang = [];
+$lang['manifestName'] = 'Barra lateral: Destacados';
+$lang['manifestDescription'] = 'Muestra contenidos destacados multilingües y rotativos en una barra lateral.';
+$lang['permissionView'] = 'Mostrar la barra lateral de destacados.';
+$lang['permissionViewAdmin'] = 'Abrir la administración de destacados.';
+$lang['permissionAdd'] = 'Crear elementos destacados.';
+$lang['permissionEdit'] = 'Editar y ordenar elementos destacados.';
+$lang['permissionRemove'] = 'Eliminar elementos destacados.';
+$lang['adminSection'] = 'Sitio web';
+$lang['adminLink'] = 'Destacados';
+$lang['rotationSeconds'] = 'Rotación automática en segundos (0 la desactiva)';
+$lang['cacheSeconds'] = 'Duración de la caché de datos estructurados en segundos';
+$lang['maxItems'] = 'Máximo de elementos mostrados';
+$lang['empty'] = 'No hay elementos destacados para mostrar.';
+$lang['pagination'] = 'Navegación de destacados';
+$lang['showItem'] = 'Mostrar destacado %d';
+$lang['loading'] = 'Cargando...';
+$lang['unavailable'] = 'Los destacados no están disponibles en este momento.';
+$lang['adminTitle'] = 'Gestionar destacados';
+$lang['newItem'] = 'Crear destacado';
+$lang['preview'] = 'Vista previa';
+$lang['title'] = 'Título';
+$lang['contents'] = 'Contenido';
+$lang['actions'] = 'Acciones';
+$lang['moveUp'] = 'Mover arriba';
+$lang['moveDown'] = 'Mover abajo';
+$lang['edit'] = 'Editar';
+$lang['delete'] = 'Eliminar';
+$lang['confirmDeleteTitle'] = '¿Eliminar el destacado?';
+$lang['confirmDelete'] = 'Esta acción no se puede deshacer.';
+$lang['confirmDeleteButton'] = 'Eliminar';
+$lang['cancel'] = 'Cancelar';
+$lang['noItems'] = 'Todavía no se han creado elementos destacados.';
+$lang['moveFailed'] = 'No se pudo mover el elemento destacado.';
+$lang['editItem'] = 'Editar destacado';
+$lang['image'] = 'URL de la imagen';
+$lang['imageHelp'] = 'Usa una URL de imagen HTTPS o una ruta local que comience por /.';
+$lang['back'] = 'Volver';
+$lang['save'] = 'Guardar';
+$lang['invalidImage'] = 'Introduce una URL HTTPS válida o una ruta GIF, JPEG, PNG o WebP local.';
+$lang['created'] = 'El elemento destacado se ha creado.';
+$lang['updated'] = 'El elemento destacado se ha actualizado.';
+$lang['deleted'] = 'El elemento destacado se ha eliminado.';
+$lang['saveFailed'] = 'No se pudo guardar el elemento destacado.';
+$lang['invalidDeletion'] = 'La confirmación de eliminación no es válida.';
+$lang['deleteFailed'] = 'No se pudo eliminar el elemento destacado.';
+
+return $lang;

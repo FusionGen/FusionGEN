@@ -1,0 +1,18 @@
+{
+    "name": "Unstuck.manifestName",
+    "version": "1.2.1",
+    "description": "Unstuck.manifestDescription",
+    "requires": {
+        "ucp": ">=1.13.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Unstuck.permissionView"
+        },
+        "use": {
+            "default": true,
+            "description": "Unstuck.permissionUse"
+        }
+    }
+}

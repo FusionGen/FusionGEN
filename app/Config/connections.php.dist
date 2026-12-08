@@ -1,0 +1,22 @@
+<?php
+
+return [
+    'default' => [
+        'hostname' => 'localhost',
+        'username' => '',
+        'password' => '',
+        'database' => '',
+        'DBDriver' => 'MySQLi',
+    ],
+    'account' => [
+        'hostname' => 'localhost',
+        'username' => '',
+        'password' => '',
+        'database' => '',
+        'DBDriver' => 'MySQLi',
+    ],
+    'encryption' => [
+        'key' => 'base64:REPLACE_WITH_32_RANDOM_BYTES_IN_BASE64',
+        'previous_keys' => [],
+    ],
+];

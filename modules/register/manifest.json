@@ -1,0 +1,14 @@
+{
+    "name": "Register.manifestName",
+    "version": "1.6.1",
+    "description": "Register.manifestDescription",
+    "requires": {
+        "auth": ">=1.12.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Register.permissionView"
+        }
+    }
+}

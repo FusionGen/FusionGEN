@@ -1,0 +1,9 @@
+# Localization rule
+
+All visible text introduced or migrated to CI4 must be retrieved through CI4 language files. Module-specific strings belong in `modules/<module>/Language/<locale>/`; framework-wide strings belong in `app/Language/<locale>/`. The CI4 `lang()` helper is available globally in PHP (controllers, models and services) with the CI4 key form `lang('Locale.heading')`. `clientLang('show', 'store')` retains the old controller pattern by registering the translated `Store.show` phrase for the response's client-side data. Constrained Smarty templates can retrieve a validated language key with `{t key='Locale.heading'}` or use the compatible `{lang('poor', 'store')}` form; templates do not contain new visible hardcoded copy.
+
+Every displayed `manifest.json` name, description, permission description and admin-menu label is also a language key. The validator rejects new hardcoded manifest labels. Administration can still list a disabled package in the requested locale: `ManifestTextResolver` reads only a bounded, literal `$lang['key'] = 'value';` scalar from the package language file and never executes disabled package PHP. Missing locale values fall back to the package English catalogue.
+
+The native locale selector stores only an allowlisted locale in the CI4 session. The global locale filter applies it before controller rendering. Authenticated profile locales remain the login default; a deliberate user selection takes precedence for the active session.
+
+When a module is migrated, move its visible hardcoded controller and Smarty text into its module language files at the same time. Provide entries for all CI4-supported locales and keep English as the fallback. Theme-specific text follows the same rule in the theme's own language directory once that theme is migrated.

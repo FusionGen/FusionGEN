@@ -1,0 +1,36 @@
+{
+  "name": "fusiongen/fusiongen",
+  "description": "Fusiongen is an open-source content management system powering dozens of websites and applications.",
+  "type": "project",
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://fusiongen.net",
+  "support": {
+    "issues": "https://github.com/FusionGen/FusionGEN/issues",
+    "source": "https://github.com/FusionGen/FusionGEN"
+  },
+  "require": {
+    "php": ">=8.2",
+    "codeigniter4/framework": "^4.7.6",
+    "ext-curl": "*",
+    "ext-intl": "*",
+    "ext-mysqli": "*",
+    "ext-openssl": "*",
+    "ext-soap": "*",
+    "ext-mbstring": "*",
+    "ext-json": "*",
+    "ext-xml": "*",
+    "ext-zip": "*",
+    "ext-gmp": "*",
+    "ext-gd": "*",
+    "smarty/smarty": "^5.9.1",
+    "chillerlan/php-qrcode": "^6.0",
+    "ezyang/htmlpurifier": "^4.19"
+  },
+  "autoload": {
+    "exclude-from-classmap": ["/app/Config/", "/app/Database/Migrations/"],
+    "psr-4": {
+      "App\\": "app/",
+      "FusionGen\\": "app/FusionGen/"
+    }
+  }
+}

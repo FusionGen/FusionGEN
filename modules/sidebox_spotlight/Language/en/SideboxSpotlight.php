@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+$lang = [];
+$lang['manifestName'] = 'Sidebox: Spotlight';
+$lang['manifestDescription'] = 'Displays rotating multilingual highlights in a sidebox.';
+$lang['permissionView'] = 'Render the spotlight sidebox.';
+$lang['permissionViewAdmin'] = 'Open the spotlight administration.';
+$lang['permissionAdd'] = 'Create spotlight items.';
+$lang['permissionEdit'] = 'Edit and reorder spotlight items.';
+$lang['permissionRemove'] = 'Delete spotlight items.';
+$lang['adminSection'] = 'Website';
+$lang['adminLink'] = 'Spotlights';
+$lang['rotationSeconds'] = 'Automatic rotation in seconds (0 disables it)';
+$lang['cacheSeconds'] = 'Structured-data cache duration in seconds';
+$lang['maxItems'] = 'Maximum displayed items';
+$lang['empty'] = 'There are no spotlights to show.';
+$lang['pagination'] = 'Spotlight navigation';
+$lang['showItem'] = 'Show spotlight %d';
+$lang['loading'] = 'Loading...';
+$lang['unavailable'] = 'Spotlights are currently unavailable.';
+$lang['adminTitle'] = 'Manage spotlights';
+$lang['newItem'] = 'Create spotlight';
+$lang['preview'] = 'Preview';
+$lang['title'] = 'Title';
+$lang['contents'] = 'Contents';
+$lang['actions'] = 'Actions';
+$lang['moveUp'] = 'Move up';
+$lang['moveDown'] = 'Move down';
+$lang['edit'] = 'Edit';
+$lang['delete'] = 'Delete';
+$lang['confirmDeleteTitle'] = 'Delete spotlight?';
+$lang['confirmDelete'] = 'This action cannot be undone.';
+$lang['confirmDeleteButton'] = 'Delete';
+$lang['cancel'] = 'Cancel';
+$lang['noItems'] = 'No spotlight items have been created.';
+$lang['moveFailed'] = 'The spotlight could not be moved.';
+$lang['editItem'] = 'Edit spotlight';
+$lang['image'] = 'Image URL';
+$lang['imageHelp'] = 'Use an HTTPS image URL or a local image path beginning with /.';
+$lang['back'] = 'Back';
+$lang['save'] = 'Save';
+$lang['invalidImage'] = 'Enter a valid HTTPS image URL or local GIF, JPEG, PNG, or WebP path.';
+$lang['created'] = 'The spotlight was created.';
+$lang['updated'] = 'The spotlight was updated.';
+$lang['deleted'] = 'The spotlight was deleted.';
+$lang['saveFailed'] = 'The spotlight could not be saved.';
+$lang['invalidDeletion'] = 'The deletion confirmation is invalid.';
+$lang['deleteFailed'] = 'The spotlight could not be deleted.';
+
+return $lang;

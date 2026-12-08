@@ -1,0 +1,56 @@
+.pvp-realm-navigation .nav {
+    gap: 0.5rem;
+}
+
+.pvp-realm-select {
+    display: none;
+    margin-bottom: 1rem;
+}
+
+.pvp-statistics-section + .pvp-statistics-section {
+    margin-top: 2rem;
+}
+
+.pvp-statistics-section h2 {
+    margin-bottom: 1rem;
+}
+
+.pvp-statistics-section .nice_table {
+    width: 100%;
+}
+
+.pvp-faction {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.pvp-faction::before {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #8b95a7;
+    box-shadow: 0 0 0 0.2rem rgba(139, 149, 167, 0.12);
+    content: '';
+}
+
+.pvp-faction--alliance::before {
+    background: #4b8cff;
+    box-shadow: 0 0 0 0.2rem rgba(75, 140, 255, 0.14);
+}
+
+.pvp-faction--horde::before {
+    background: #d94d55;
+    box-shadow: 0 0 0 0.2rem rgba(217, 77, 85, 0.14);
+}
+
+@media (max-width: 575.98px) {
+    .pvp-realm-navigation .nav {
+        display: none;
+    }
+
+    .pvp-realm-select {
+        display: block;
+    }
+}

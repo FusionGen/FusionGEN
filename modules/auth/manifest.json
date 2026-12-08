@@ -1,0 +1,11 @@
+{
+    "name": "Auth.manifestName",
+    "version": "1.12.0",
+    "description": "Auth.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Auth.permissionView"
+        }
+    }
+}

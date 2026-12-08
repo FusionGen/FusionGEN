@@ -1,0 +1,27 @@
+#!/usr/bin/env php
+<?php
+
+use CodeIgniter\Boot;
+use Config\Paths;
+
+if (str_starts_with(PHP_SAPI, 'cgi')) {
+    exit("The CLI tool requires php-cli.\n");
+}
+
+$minPhpVersion = '8.2';
+if (version_compare(PHP_VERSION, $minPhpVersion, '<')) {
+    exit(sprintf("Your PHP version must be %s or higher to run FusionGEN on CodeIgniter 4. Current version: %s\n", $minPhpVersion, PHP_VERSION));
+}
+
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+
+define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR);
+chdir(FCPATH);
+
+require FCPATH . '../app/Config/Paths.php';
+
+$paths = new Paths();
+require $paths->systemDirectory . '/Boot.php';
+
+exit(Boot::bootSpark($paths));

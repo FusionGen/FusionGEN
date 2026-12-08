@@ -1,0 +1,104 @@
+.sidebox-shoutbox[hidden],
+.sidebox-shoutbox [hidden] {
+    display: none !important;
+}
+
+.sidebox-shoutbox form {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+    text-align: center;
+}
+
+.sidebox-shoutbox textarea {
+    min-height: 3.25rem;
+    margin-top: 0.3rem;
+    resize: vertical;
+}
+
+.sidebox-shoutbox .shout_characters_remaining {
+    width: auto;
+    margin: 0;
+    color: #6f8292;
+    text-align: left;
+}
+
+.sidebox-shoutbox__state,
+.sidebox-shoutbox__login,
+.sidebox-shoutbox__denied,
+.sidebox-shoutbox__feedback {
+    margin: 0;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.sidebox-shoutbox__error,
+.sidebox-shoutbox__feedback[data-state='error'] {
+    color: #c77;
+}
+
+.sidebox-shoutbox__feedback[data-state='success'] {
+    color: #8fc98f;
+}
+
+.sidebox-shoutbox .shout {
+    padding: 0.65rem;
+    overflow: hidden;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+
+.sidebox-shoutbox .shout + .shout {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebox-shoutbox .shout_author {
+    margin-bottom: 0.35rem;
+    font-size: 0.82rem;
+}
+
+.sidebox-shoutbox .shout_date {
+    float: right;
+    margin-left: 0.4rem;
+    color: #6f8292;
+    font-size: 0.7rem;
+}
+
+.sidebox-shoutbox .shout_content {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.sidebox-shoutbox .shout_staff a {
+    color: #00a3b6;
+    font-weight: 700;
+}
+
+.sidebox-shoutbox__staff-icon {
+    margin-right: 0.2rem;
+    color: #00a3b6;
+}
+
+.sidebox-shoutbox__delete {
+    min-width: 1.5rem;
+    margin-left: 0.35rem;
+    padding: 0 0.35rem;
+    line-height: 1.4;
+}
+
+.sidebox-shoutbox #shoutbox_view {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    padding-top: 0.65rem;
+}
+
+.sidebox-shoutbox #shoutbox_view button {
+    min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebox-shoutbox * {
+        scroll-behavior: auto !important;
+    }
+}

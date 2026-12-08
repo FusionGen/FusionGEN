@@ -1,0 +1,11 @@
+{
+    "name": "SideboxDonationGoal.manifestName",
+    "version": "1.2.0",
+    "description": "SideboxDonationGoal.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxDonationGoal.permissionView"
+        }
+    }
+}

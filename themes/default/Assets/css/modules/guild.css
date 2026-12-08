@@ -1,0 +1,38 @@
+.page-guild .guild-profile > article > header {
+    margin-bottom: 1.5rem;
+}
+
+.page-guild .guild-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.page-guild .guild-summary div {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.page-guild .guild-summary dt {
+    opacity: 0.7;
+}
+
+.page-guild .guild-summary dd {
+    margin: 0.25rem 0 0;
+    font-weight: 700;
+}
+
+.page-guild .guild-profile section + section {
+    margin-top: 2rem;
+}
+
+.page-guild .guild-profile .nice_table {
+    width: 100%;
+}
+
+.page-guild .guild-motd,
+.page-guild .guild-info {
+    white-space: pre-line;
+}

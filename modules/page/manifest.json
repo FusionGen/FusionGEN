@@ -1,0 +1,48 @@
+{
+    "name": "Page.manifestName",
+    "version": "1.3.1",
+    "description": "Page.manifestDescription",
+    "requires": {
+        "admin": ">=2.18.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Page.permissionView"
+        },
+        "view_restricted": {
+            "default": false,
+            "description": "Page.permissionViewRestricted"
+        },
+        "manage": {
+            "default": false,
+            "description": "Page.permissionManage"
+        },
+        "create": {
+            "default": false,
+            "description": "Page.permissionCreate"
+        },
+        "edit": {
+            "default": false,
+            "description": "Page.permissionEdit"
+        },
+        "delete": {
+            "default": false,
+            "description": "Page.permissionDelete"
+        }
+    },
+    "admin": [
+        {
+            "label": "Page.adminHeading",
+            "icon": "file-lines",
+            "links": [
+                {
+                    "label": "Page.adminHeading",
+                    "icon": "file-lines",
+                    "route": "page.admin.index",
+                    "permission": "manage"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+.teleport-admin-description {
+    display: block;
+    max-width: 36rem;
+    margin-top: 0.25rem;
+    color: var(--admin-muted);
+}
+
+.teleport-admin-success {
+    border-color: var(--admin-success);
+}
+
+.teleport-coordinate-grid,
+.teleport-price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.teleport-coordinate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+@media (max-width: 48rem) {
+    .teleport-coordinate-grid,
+    .teleport-price-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,85 @@
+.sidebox-status {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sidebox-status__realm {
+    overflow: hidden;
+    border: 1px solid rgba(105, 148, 184, 0.22);
+    border-radius: 0.25rem;
+    background: rgba(4, 10, 16, 0.35);
+}
+
+.sidebox-status__header {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.75rem;
+    background: rgba(63, 107, 143, 0.12);
+}
+
+.sidebox-status__header h3,
+.sidebox-status__message,
+.sidebox-status__population,
+.sidebox-status__uptime,
+.sidebox-status__realmlist {
+    margin: 0;
+}
+
+.sidebox-status__header h3 {
+    color: #baddf4;
+    font-size: 1rem;
+}
+
+.sidebox-status__indicator {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #62c98c;
+    box-shadow: 0 0 0.7rem rgba(98, 201, 140, 0.7);
+}
+
+.sidebox-status__realm--offline .sidebox-status__indicator {
+    background: #c96161;
+    box-shadow: 0 0 0.7rem rgba(201, 97, 97, 0.65);
+}
+
+.sidebox-status__message,
+.sidebox-status__population,
+.sidebox-status__uptime {
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.sidebox-status__progress {
+    display: block;
+    width: calc(100% - 1.5rem);
+    height: 0.55rem;
+    margin: 0 0.75rem 0.75rem;
+    overflow: hidden;
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.sidebox-status__progress::-webkit-progress-bar {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.sidebox-status__progress::-webkit-progress-value {
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3f789f, #62c98c);
+}
+
+.sidebox-status__progress::-moz-progress-bar {
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3f789f, #62c98c);
+}
+
+.sidebox-status__realmlist {
+    padding-top: 0.25rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+}

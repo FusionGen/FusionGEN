@@ -1,0 +1,76 @@
+<?php
+
+$lang = [];
+$lang['loading'] = 'Wird geladen ...';
+$lang['no_item'] = 'Kein Gegenstand oder Realm angegeben!';
+$lang['view_item'] = 'Gegenstand ansehen';
+$lang['armory'] = 'Arsenal';
+$lang['unknown_item'] = 'Unbekannter Gegenstand';
+$lang['meta'] = 'Meta-Sockel';
+$lang['red'] = 'Roter Sockel';
+$lang['yellow'] = 'Gelber Sockel';
+$lang['blue'] = 'Blauer Sockel';
+$lang['prismatic'] = 'Prismatischer Sockel';
+$lang['hydraulic'] = 'Hydrauliksockel';
+$lang['cogwheel'] = 'Zahnradsockel';
+$lang['relic_iron'] = 'Artefaktreliktplatz: Eisen';
+$lang['relic_blood'] = 'Artefaktreliktplatz: Blut';
+$lang['relic_shadow'] = 'Artefaktreliktplatz: Schatten';
+$lang['relic_fel'] = 'Artefaktreliktplatz: Teufel';
+$lang['relic_arcane'] = 'Artefaktreliktplatz: Arkan';
+$lang['relic_frost'] = 'Artefaktreliktplatz: Frost';
+$lang['relic_fire'] = 'Artefaktreliktplatz: Feuer';
+$lang['relic_water'] = 'Artefaktreliktplatz: Wasser';
+$lang['relic_life'] = 'Artefaktreliktplatz: Leben';
+$lang['relic_storm'] = 'Artefaktreliktplatz: Sturm';
+$lang['relic_holy'] = 'Artefaktreliktplatz: Heilig';
+$lang['red_punchcard'] = 'Roter Lochkartensockel';
+$lang['yellow_punchcard'] = 'Gelber Lochkartensockel';
+$lang['blue_punchcard'] = 'Blauer Lochkartensockel';
+$lang['domination'] = 'Herrschaftssockel';
+$lang['tinker'] = 'Tüftlersockel';
+$lang['primordial'] = 'Urzeitlicher Sockel';
+$lang['restores'] = 'Anlegen: Stellt wieder her';
+$lang['increases'] = 'Anlegen: Erhöht deine';
+$lang['by'] = 'um';
+$lang['armor'] = 'Rüstung';
+$lang['damage'] = 'Schaden';
+$lang['speed'] = 'Geschwindigkeit';
+$lang['holy'] = 'Heiligwiderstand';
+$lang['nature'] = 'Naturwiderstand';
+$lang['fire'] = 'Feuerwiderstand';
+$lang['frost'] = 'Frostwiderstand';
+$lang['shadow'] = 'Schattenwiderstand';
+$lang['arcane'] = 'Arkanwiderstand';
+$lang['durability'] = 'Haltbarkeit';
+$lang['requires_level'] = 'Benötigt Stufe';
+$lang['requires_spell'] = 'Benötigt Zauber';
+$lang['classes'] = 'Klassen';
+$lang['races'] = 'Völker';
+$lang['item_level'] = 'Gegenstandsstufe';
+$lang['stack_count'] = 'Stapelgröße';
+$lang['container_slots'] = 'Taschenplätze';
+$lang['duration'] = 'Dauer';
+$lang['seconds'] = 'Sekunden';
+$lang['socket_bonus'] = 'Sockelbonus';
+$lang['unknown_effect'] = 'Unbekannter Effekt';
+$lang['dps'] = 'Schaden pro Sekunde';
+$lang['unique_equipped'] = 'Einzigartig angelegt';
+$lang['unique'] = 'Einzigartig';
+$lang['heroic'] = 'Heroisch';
+$lang['account_bound'] = 'Accountgebunden';
+$lang['transmogrified_to'] = 'Transmogrifiziert zu:';
+$lang['invalid_transmog'] = 'Ungültiger Transmogrifikationsgegenstand.';
+$lang['realm_not_found'] = 'Realm nicht gefunden';
+$lang['unavailable'] = 'Die Gegenstandsdaten sind derzeit nicht verfügbar.';
+
+$lang['unknown_character'] = 'Unbekannter Charakter';
+$lang['level'] = 'Stufe';
+$lang['zone'] = 'Gebiet';
+$lang['manifestName'] = 'Gegenstands-Tooltip';
+
+$lang['manifestDescription'] = 'Natives FusionGEN-Modul für Gegenstands-Tooltip.';
+
+$lang['permissionView'] = 'Erlaubt „Anzeigen“ in Gegenstands-Tooltip.';
+
+return $lang;

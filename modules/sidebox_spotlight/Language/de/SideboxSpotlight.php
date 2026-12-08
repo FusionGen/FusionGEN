@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+$lang = [];
+$lang['manifestName'] = 'Sidebox: Spotlight';
+$lang['manifestDescription'] = 'Zeigt wechselnde mehrsprachige Highlights in einer Sidebox.';
+$lang['permissionView'] = 'Erlaubt die Anzeige der Spotlight-Sidebox.';
+$lang['permissionViewAdmin'] = 'Erlaubt den Zugriff auf die Spotlight-Verwaltung.';
+$lang['permissionAdd'] = 'Erlaubt das Erstellen von Spotlights.';
+$lang['permissionEdit'] = 'Erlaubt das Bearbeiten und Sortieren von Spotlights.';
+$lang['permissionRemove'] = 'Erlaubt das Löschen von Spotlights.';
+$lang['adminSection'] = 'Webseite';
+$lang['adminLink'] = 'Spotlights';
+$lang['rotationSeconds'] = 'Automatischer Wechsel in Sekunden (0 deaktiviert ihn)';
+$lang['cacheSeconds'] = 'Cache-Dauer der strukturierten Daten in Sekunden';
+$lang['maxItems'] = 'Maximal angezeigte Einträge';
+$lang['empty'] = 'Es sind keine Spotlights vorhanden.';
+$lang['pagination'] = 'Spotlight-Navigation';
+$lang['showItem'] = 'Spotlight %d anzeigen';
+$lang['loading'] = 'Laden...';
+$lang['unavailable'] = 'Spotlights sind derzeit nicht verfügbar.';
+$lang['adminTitle'] = 'Spotlights verwalten';
+$lang['newItem'] = 'Spotlight erstellen';
+$lang['preview'] = 'Vorschau';
+$lang['title'] = 'Titel';
+$lang['contents'] = 'Inhalt';
+$lang['actions'] = 'Aktionen';
+$lang['moveUp'] = 'Nach oben verschieben';
+$lang['moveDown'] = 'Nach unten verschieben';
+$lang['edit'] = 'Bearbeiten';
+$lang['delete'] = 'Löschen';
+$lang['confirmDeleteTitle'] = 'Spotlight löschen?';
+$lang['confirmDelete'] = 'Diese Aktion kann nicht rückgängig gemacht werden.';
+$lang['confirmDeleteButton'] = 'Löschen';
+$lang['cancel'] = 'Abbrechen';
+$lang['noItems'] = 'Es wurden noch keine Spotlights erstellt.';
+$lang['moveFailed'] = 'Das Spotlight konnte nicht verschoben werden.';
+$lang['editItem'] = 'Spotlight bearbeiten';
+$lang['image'] = 'Bild-URL';
+$lang['imageHelp'] = 'Nutze eine HTTPS-Bild-URL oder einen lokalen Bildpfad, der mit / beginnt.';
+$lang['back'] = 'Zurück';
+$lang['save'] = 'Speichern';
+$lang['invalidImage'] = 'Gib eine gültige HTTPS-Bild-URL oder einen lokalen GIF-, JPEG-, PNG- oder WebP-Pfad ein.';
+$lang['created'] = 'Das Spotlight wurde erstellt.';
+$lang['updated'] = 'Das Spotlight wurde aktualisiert.';
+$lang['deleted'] = 'Das Spotlight wurde gelöscht.';
+$lang['saveFailed'] = 'Das Spotlight konnte nicht gespeichert werden.';
+$lang['invalidDeletion'] = 'Die Löschbestätigung ist ungültig.';
+$lang['deleteFailed'] = 'Das Spotlight konnte nicht gelöscht werden.';
+
+return $lang;

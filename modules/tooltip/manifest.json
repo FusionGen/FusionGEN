@@ -1,0 +1,11 @@
+{
+    "name": "Tooltip.manifestName",
+    "version": "1.7.0",
+    "description": "Tooltip.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Tooltip.permissionView"
+        }
+    }
+}

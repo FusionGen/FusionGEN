@@ -1,0 +1,359 @@
+.messages-page {
+    --messages-danger: #c84c4c;
+    --messages-success: #69bd75;
+}
+
+.messages-header,
+.messages-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.messages-header {
+    margin-bottom: 1.25rem;
+}
+
+.messages-header h2,
+.messages-header p {
+    margin: 0;
+}
+
+.messages-header p {
+    color: var(--ucp-muted);
+}
+
+.messages-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+}
+
+.messages-tabs a,
+.messages-pagination a {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--ucp-border);
+    border-radius: 0.3rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.messages-tabs a[aria-current='page'],
+.messages-pagination a[aria-current='page'] {
+    border-color: var(--ucp-accent);
+    background: var(--ucp-accent);
+    color: #fff;
+}
+
+.messages-primary-action,
+.messages-danger-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.45rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 0.3rem;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.messages-primary-action {
+    background: var(--ucp-accent);
+}
+
+.messages-danger-action {
+    background: var(--messages-danger);
+}
+
+.messages-notice {
+    color: var(--messages-success);
+}
+
+.messages-notice:empty {
+    display: none;
+}
+
+.messages-table-scroll {
+    overflow-x: auto;
+}
+
+.messages-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--ucp-border);
+}
+
+.messages-table th,
+.messages-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--ucp-border);
+    text-align: left;
+}
+
+.messages-table th {
+    color: var(--ucp-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.messages-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.messages-table .message-unread {
+    background: color-mix(in srgb, var(--ucp-accent) 10%, transparent);
+    font-weight: 700;
+}
+
+.message-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+}
+
+.message-unread-marker {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--ucp-accent);
+}
+
+.messages-page .message-actions form,
+.messages-page .messages-footer form,
+.messages-conversation article > form {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.message-actions button,
+.messages-conversation article > form button {
+    border: 0;
+    background: transparent;
+    color: var(--messages-danger);
+    cursor: pointer;
+}
+
+.messages-footer {
+    margin-top: 1rem;
+}
+
+.messages-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.messages-empty {
+    margin: 0;
+    padding: 2rem;
+    border: 1px dashed var(--ucp-border);
+    border-radius: 0.35rem;
+    color: var(--ucp-muted);
+    text-align: center;
+}
+
+.messages-page .messages-compose-form,
+.messages-page .messages-reply-form {
+    margin: 0;
+}
+
+.messages-field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.messages-field input,
+.messages-field textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--ucp-border);
+    border-radius: 0.3rem;
+    background: rgb(0 0 0 / 20%);
+    color: inherit;
+    font: inherit;
+}
+
+.messages-field textarea {
+    resize: vertical;
+}
+
+.messages-field small {
+    color: var(--ucp-muted);
+}
+
+.messages-errors {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--messages-danger);
+    border-radius: 0.35rem;
+    color: #f09a9a;
+}
+
+.messages-errors ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.messages-recipient-field {
+    position: relative;
+}
+
+.messages-recipient-results {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% - 0.5rem);
+    right: 0;
+    left: 0;
+    overflow: hidden;
+    border: 1px solid var(--ucp-border);
+    border-radius: 0.3rem;
+    background: #111923;
+    box-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 32%);
+}
+
+.messages-recipient-results ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.messages-recipient-results button {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--ucp-border);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.messages-recipient-results button:hover,
+.messages-recipient-results button:focus-visible {
+    background: var(--ucp-accent);
+    color: #fff;
+}
+
+.messages-recipient-results p {
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    color: var(--ucp-muted);
+}
+
+.messages-conversation {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.messages-conversation li {
+    max-width: 85%;
+}
+
+.messages-conversation .message-own {
+    justify-self: end;
+}
+
+.messages-conversation article {
+    padding: 1rem;
+    border: 1px solid var(--ucp-border);
+    border-radius: 0.45rem;
+    background: var(--ucp-panel-raised);
+}
+
+.messages-conversation .message-own article {
+    border-color: color-mix(in srgb, var(--ucp-accent) 55%, var(--ucp-border));
+}
+
+.messages-conversation article > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--ucp-muted);
+}
+
+.message-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.message-author img {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--ucp-border);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.messages-conversation h3 {
+    margin: 0.5rem 0;
+}
+
+.message-body {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 42rem) {
+    .messages-table thead {
+        display: none;
+    }
+
+    .messages-table,
+    .messages-table tbody,
+    .messages-table tr,
+    .messages-table td {
+        display: block;
+    }
+
+    .messages-table tr {
+        padding: 0.65rem 0;
+        border-bottom: 1px solid var(--ucp-border);
+    }
+
+    .messages-table td {
+        display: grid;
+        grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        border: 0;
+    }
+
+    .messages-table td::before {
+        content: attr(data-label);
+        color: var(--ucp-muted);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+    }
+
+    .messages-table .message-actions {
+        display: flex;
+        justify-content: end;
+    }
+
+    .messages-conversation li {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messages-page * {
+        scroll-behavior: auto;
+    }
+}

@@ -1,0 +1,37 @@
+{
+    "name": "Example.manifestName",
+    "version": "1.0.0",
+    "description": "Example.manifestDescription",
+    "platform": {
+        "fusiongen": ">=3.0.0-dev",
+        "php": ">=8.2.0",
+        "codeigniter": ">=4.7.0,<5.0.0"
+    },
+    "requires": {
+        "admin": ">=2.6.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Example.permissionView"
+        },
+        "manage": {
+            "default": false,
+            "description": "Example.permissionManage"
+        }
+    },
+    "admin": [
+        {
+            "label": "Example.adminSection",
+            "icon": "boxes-stacked",
+            "links": [
+                {
+                    "label": "Example.adminLink",
+                    "icon": "screwdriver-wrench",
+                    "route": "example.admin.index",
+                    "permission": "manage"
+                }
+            ]
+        }
+    ]
+}

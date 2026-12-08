@@ -1,0 +1,32 @@
+.page-changelog .changelog-form {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.14);
+    border: 1px solid #1b2530;
+}
+
+.page-changelog .changelog-form .nice_button {
+    justify-self: start;
+}
+
+.page-changelog .changelog-groups {
+    display: grid;
+    gap: 1rem;
+}
+
+.page-changelog .changelog-day {
+    padding: 1rem;
+    background: rgba(15, 21, 28, 0.8);
+    border-left: 3px solid #3b82c4;
+}
+
+.page-changelog .changelog-day ul {
+    padding-left: 1.25rem;
+}
+
+.page-changelog .changelog-day li small {
+    display: block;
+    opacity: 0.75;
+}

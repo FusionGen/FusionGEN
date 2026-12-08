@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+$lang = [];
+$lang['manifestName'] = 'Encadré : À la une';
+$lang['manifestDescription'] = 'Affiche des contenus multilingues à la une dans un encadré rotatif.';
+$lang['permissionView'] = 'Afficher l’encadré à la une.';
+$lang['permissionViewAdmin'] = 'Ouvrir l’administration des contenus à la une.';
+$lang['permissionAdd'] = 'Créer des contenus à la une.';
+$lang['permissionEdit'] = 'Modifier et réorganiser les contenus à la une.';
+$lang['permissionRemove'] = 'Supprimer des contenus à la une.';
+$lang['adminSection'] = 'Site web';
+$lang['adminLink'] = 'À la une';
+$lang['rotationSeconds'] = 'Rotation automatique en secondes (0 la désactive)';
+$lang['cacheSeconds'] = 'Durée du cache des données structurées en secondes';
+$lang['maxItems'] = 'Nombre maximal d’éléments affichés';
+$lang['empty'] = 'Aucun contenu à la une n’est disponible.';
+$lang['pagination'] = 'Navigation des contenus à la une';
+$lang['showItem'] = 'Afficher le contenu à la une %d';
+$lang['loading'] = 'Chargement...';
+$lang['unavailable'] = 'Les contenus à la une sont actuellement indisponibles.';
+$lang['adminTitle'] = 'Gérer les contenus à la une';
+$lang['newItem'] = 'Créer un contenu à la une';
+$lang['preview'] = 'Aperçu';
+$lang['title'] = 'Titre';
+$lang['contents'] = 'Contenu';
+$lang['actions'] = 'Actions';
+$lang['moveUp'] = 'Déplacer vers le haut';
+$lang['moveDown'] = 'Déplacer vers le bas';
+$lang['edit'] = 'Modifier';
+$lang['delete'] = 'Supprimer';
+$lang['confirmDeleteTitle'] = 'Supprimer ce contenu ?';
+$lang['confirmDelete'] = 'Cette action est irréversible.';
+$lang['confirmDeleteButton'] = 'Supprimer';
+$lang['cancel'] = 'Annuler';
+$lang['noItems'] = 'Aucun contenu à la une n’a été créé.';
+$lang['moveFailed'] = 'Le contenu à la une n’a pas pu être déplacé.';
+$lang['editItem'] = 'Modifier le contenu à la une';
+$lang['image'] = 'URL de l’image';
+$lang['imageHelp'] = 'Utilisez une URL d’image HTTPS ou un chemin local commençant par /.';
+$lang['back'] = 'Retour';
+$lang['save'] = 'Enregistrer';
+$lang['invalidImage'] = 'Saisissez une URL HTTPS valide ou un chemin GIF, JPEG, PNG ou WebP local.';
+$lang['created'] = 'Le contenu à la une a été créé.';
+$lang['updated'] = 'Le contenu à la une a été mis à jour.';
+$lang['deleted'] = 'Le contenu à la une a été supprimé.';
+$lang['saveFailed'] = 'Le contenu à la une n’a pas pu être enregistré.';
+$lang['invalidDeletion'] = 'La confirmation de suppression est invalide.';
+$lang['deleteFailed'] = 'Le contenu à la une n’a pas pu être supprimé.';
+
+return $lang;

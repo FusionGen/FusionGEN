@@ -1,0 +1,43 @@
+.analytics-consent {
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(4, 11, 18, 0.72);
+}
+
+.analytics-consent.is-hidden {
+    display: none;
+}
+
+.analytics-consent__panel {
+    width: min(100%, 42rem);
+    padding: 1.5rem;
+    border: 1px solid rgba(116, 157, 185, 0.45);
+    border-radius: 0.35rem;
+    color: #d5e8f5;
+    background: #101c25;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.55);
+}
+
+.analytics-consent__panel h2 {
+    margin-top: 0;
+}
+
+.analytics-consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.analytics-preferences {
+    margin-left: 0.5rem;
+    border: 0;
+    color: #425b6c;
+    background: transparent;
+    text-decoration: underline;
+}

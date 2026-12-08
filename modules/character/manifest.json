@@ -1,0 +1,11 @@
+{
+    "name": "Character.manifestName",
+    "version": "1.6.0",
+    "description": "Character.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Character.permissionView"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+.page-content {
+    color: #6a7278;
+    line-height: 1.75;
+}
+
+.page-content a {
+    color: #99b3d4;
+}
+
+.page-content a:hover,
+.page-content a:focus-visible {
+    color: #e0f0ff;
+}

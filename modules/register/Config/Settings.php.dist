@@ -1,0 +1,11 @@
+<?php
+
+// Copy to Settings.php and adjust through the module configuration UI if needed.
+return [
+    'email_activation' => false,
+    'battle_net' => false,
+    'battle_net_scheme' => 'sph',
+    'activation_lifetime' => 86400,
+    'request_threshold' => 30,
+    'block_duration' => 3600,
+];

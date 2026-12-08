@@ -1,0 +1,20 @@
+.vote-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.vote-card {
+    border: 1px solid currentColor;
+    padding: 1rem;
+    text-align: center;
+}
+
+.vote-card img {
+    height: auto;
+    max-width: 100%;
+}
+
+.vote-disabled {
+    opacity: 0.65;
+}

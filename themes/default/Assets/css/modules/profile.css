@@ -1,0 +1,26 @@
+.page-profile .account-profile > article > header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.page-profile .account-profile > article > header img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.page-profile .account-profile dl {
+    display: grid;
+    grid-template-columns: minmax(10rem, auto) 1fr;
+    gap: 0.5rem 1rem;
+}
+
+.page-profile .account-profile section + section {
+    margin-top: 2rem;
+}
+
+.page-profile .account-profile .nice_table {
+    width: 100%;
+}

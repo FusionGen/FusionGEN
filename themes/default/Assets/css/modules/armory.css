@@ -1,0 +1,35 @@
+.page-armory .armory-search-form {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) repeat(2, minmax(9rem, auto)) auto;
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.page-armory .armory-search-form label,
+.page-armory .armory-search-form input,
+.page-armory .armory-search-form select {
+    width: 100%;
+}
+
+.page-armory #armory-status {
+    margin: 1rem 0;
+}
+
+.page-armory #armory-results {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.page-armory #armory-results li {
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.14);
+    border: 1px solid #1b2530;
+}
+
+@media (max-width: 767.98px) {
+    .page-armory .armory-search-form {
+        grid-template-columns: 1fr;
+    }
+}

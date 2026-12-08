@@ -1,0 +1,11 @@
+{
+    "name": "SideboxCustom.manifestName",
+    "version": "1.2.0",
+    "description": "SideboxCustom.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxCustom.permissionView"
+        }
+    }
+}

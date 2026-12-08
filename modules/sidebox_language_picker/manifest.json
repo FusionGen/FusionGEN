@@ -1,0 +1,11 @@
+{
+    "name": "SideboxLanguagePicker.manifestName",
+    "version": "1.2.0",
+    "description": "SideboxLanguagePicker.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxLanguagePicker.permissionView"
+        }
+    }
+}

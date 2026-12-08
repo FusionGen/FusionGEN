@@ -1,0 +1,143 @@
+.levelup-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.levelup-header h1,
+.levelup-header p,
+.levelup-characters h2,
+.levelup-realm h3 {
+    margin-top: 0;
+}
+
+.levelup-balance {
+    min-width: 7rem;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0.45rem;
+    text-align: center;
+}
+
+.levelup-balance dt {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.levelup-balance dd {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.levelup-status:empty {
+    display: none;
+}
+
+.levelup-status[data-state='success'] {
+    color: #48c78e;
+}
+
+.levelup-status[data-state='error'] {
+    color: #ff6b7a;
+}
+
+.levelup-realm + .levelup-realm {
+    margin-top: 1.5rem;
+}
+
+.levelup-character-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.levelup-character-grid form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0.45rem;
+}
+
+.levelup-character-copy {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 0.15rem;
+}
+
+.levelup-character-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.levelup-character-copy span,
+.levelup-character-state {
+    font-size: 0.8rem;
+    opacity: 0.72;
+}
+
+.levelup-character-state[data-online='true'] {
+    color: #ff6b7a;
+}
+
+.levelup-character-state[data-online='false'] {
+    color: #48c78e;
+}
+
+.levelup-character-grid label,
+.levelup-character-grid button,
+.levelup-maximum {
+    grid-column: 1 / -1;
+}
+
+.levelup-character-grid label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.levelup-maximum,
+.levelup-empty {
+    margin: 0;
+    padding: 0.75rem;
+    text-align: center;
+    opacity: 0.72;
+}
+
+@media (max-width: 62rem) {
+    .levelup-character-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 38rem) {
+    .levelup-header {
+        flex-direction: column;
+    }
+
+    .levelup-balance {
+        width: 100%;
+    }
+
+    .levelup-character-grid label {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .levelup-page *,
+    .levelup-page *::before,
+    .levelup-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

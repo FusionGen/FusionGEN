@@ -1,0 +1,88 @@
+.sidebox-info-login__form,
+.sidebox-info-login__account {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sidebox-info-login__field {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.sidebox-info-login__field span {
+    color: #7f97aa;
+    font-size: 0.8rem;
+}
+
+.sidebox-info-login__field input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #263745;
+    border-radius: 0.2rem;
+    color: #baddf4;
+    background: rgba(0, 0, 0, 0.32);
+}
+
+.sidebox-info-login__captcha {
+    width: 100%;
+    height: auto;
+    border: 1px solid #263745;
+}
+
+.sidebox-info-login__submit,
+.sidebox-info-login__logout button {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #315c8a;
+    border-radius: 0.2rem;
+    color: #d9efff;
+    background: linear-gradient(#315f86, #244760);
+}
+
+.sidebox-info-login__recovery,
+.sidebox-info-login__username,
+.sidebox-info-login__account-link {
+    margin: 0;
+    text-align: center;
+}
+
+.sidebox-info-login__remember {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.sidebox-info-login__account-link {
+    display: block;
+}
+
+.sidebox-info-login__error {
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(201, 97, 97, 0.45);
+    color: #e9a1a1;
+    background: rgba(92, 24, 24, 0.22);
+}
+
+.sidebox-info-login__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem 0.75rem;
+    margin: 0;
+}
+
+.sidebox-info-login__details dt,
+.sidebox-info-login__details dd {
+    margin: 0;
+}
+
+.sidebox-info-login__details dd {
+    color: #baddf4;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+.sidebox-info-login__logout {
+    margin: 0;
+}

@@ -1,0 +1,26 @@
+{
+    "name": "Messages.manifestName",
+    "version": "1.1.0",
+    "description": "Messages.manifestDescription",
+    "requires": {
+        "ucp": ">=1.13.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Messages.permissionView"
+        },
+        "compose": {
+            "default": true,
+            "description": "Messages.permissionCompose"
+        },
+        "reply": {
+            "default": true,
+            "description": "Messages.permissionReply"
+        },
+        "delete": {
+            "default": true,
+            "description": "Messages.permissionDelete"
+        }
+    }
+}

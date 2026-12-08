@@ -1,0 +1,26 @@
+.page-register .page-subbody {
+    width: 100%;
+}
+
+.page-register .register-input-label {
+    width: 9.5rem;
+    justify-content: center;
+}
+
+.page-register .register-captcha-refresh {
+    width: auto;
+    max-width: 45%;
+    white-space: normal;
+}
+
+.page-register .register-field-status {
+    position: static;
+    transform: none;
+}
+
+@media screen and (max-width: 575px) {
+    .page-register .register-input-label {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

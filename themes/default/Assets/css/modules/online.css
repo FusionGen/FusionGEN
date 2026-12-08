@@ -1,0 +1,27 @@
+.page-online .accordion-button {
+    display: block;
+    text-align: center;
+}
+
+.page-online .accordion-button::after {
+    display: inline-block;
+    margin-left: 1rem;
+    vertical-align: bottom;
+}
+
+.page-online .nice_table tbody td {
+    font-weight: initial !important;
+}
+
+.page-online .online-table th button {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+}
+
+.page-online .online-table th button:hover,
+.page-online .online-table th button:focus-visible {
+    text-decoration: underline;
+}

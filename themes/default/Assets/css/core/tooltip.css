@@ -1,0 +1,81 @@
+#fusion_tooltip, .fusion_tooltip {
+    background-color:#070c21;
+    background-color: rgba(7,12,33,0.9);
+    border:1px solid #777777;
+    border-top:1px solid #cfcfcf;
+    -webkit-box-shadow: 0px 0px 3px #000;
+    -moz-box-shadow: 0px 0px 3px #000;
+    box-shadow: 0px 0px 3px #000;
+    color: #fff;
+    max-width: min(420px, calc(100vw - 36px));
+    pointer-events: none;
+    position: fixed;
+    z-index: 9999999;
+    padding:1rem;
+}
+
+.item-tooltip {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 350px;
+}
+
+.item-tooltip__icon {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #806b32;
+    object-fit: cover;
+}
+
+.item-tooltip__content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.item-tooltip__transmog {
+    color: #e060df;
+    font-weight: 700;
+}
+
+.item-tooltip__name {
+    font-size: 16px;
+}
+
+.item-tooltip__left {
+    float: left;
+}
+
+.item-tooltip__right {
+    float: right;
+}
+
+.item-tooltip__speed {
+    margin-left: 15px;
+}
+
+.item-tooltip__clear {
+    clear: both;
+}
+
+.character-tooltip {
+    display: flex;
+    gap: 0.75rem;
+    min-width: 230px;
+}
+
+.character-tooltip__portrait {
+    width: 56px;
+    height: 56px;
+    border: 2px solid #7c6f45;
+    object-fit: cover;
+}
+
+.character-tooltip > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.character-tooltip__name {
+    font-size: 1.1rem;
+}

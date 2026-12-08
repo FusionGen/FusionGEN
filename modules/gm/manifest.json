@@ -1,0 +1,56 @@
+{
+    "name": "Gm.manifestName",
+    "version": "1.4.1",
+    "description": "Gm.manifestDescription",
+    "requires": {
+        "admin": ">=2.9.0"
+    },
+    "permissions": {
+        "view": {
+            "default": false,
+            "description": "Gm.permissionView"
+        },
+        "view_tickets": {
+            "default": false,
+            "description": "Gm.permissionViewTickets"
+        },
+        "manage_tickets": {
+            "default": false,
+            "description": "Gm.permissionManageTickets"
+        },
+        "view_bans": {
+            "default": false,
+            "description": "Gm.permissionViewBans"
+        },
+        "manage_bans": {
+            "default": false,
+            "description": "Gm.permissionManageBans"
+        }
+    },
+    "admin": [
+        {
+            "label": "Gm.adminSection",
+            "icon": "shield",
+            "links": [
+                {
+                    "label": "Gm.dashboard",
+                    "icon": "gauge",
+                    "route": "gm.index",
+                    "permission": "view"
+                },
+                {
+                    "label": "Gm.tickets",
+                    "icon": "messages",
+                    "route": "gm.tickets.index",
+                    "permission": "view_tickets"
+                },
+                {
+                    "label": "Gm.bans",
+                    "icon": "lock",
+                    "route": "gm.bans.index",
+                    "permission": "view_bans"
+                }
+            ]
+        }
+    ]
+}

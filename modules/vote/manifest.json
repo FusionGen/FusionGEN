@@ -1,0 +1,44 @@
+{
+    "name": "Vote.manifestName",
+    "version": "1.4.0",
+    "description": "Vote.manifestDescription",
+    "requires": {
+        "admin": ">=2.6.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Vote.permissionView"
+        },
+        "view_admin": {
+            "default": false,
+            "description": "Vote.permissionViewAdmin"
+        },
+        "create": {
+            "default": false,
+            "description": "Vote.permissionCreate"
+        },
+        "edit": {
+            "default": false,
+            "description": "Vote.permissionEdit"
+        },
+        "delete": {
+            "default": false,
+            "description": "Vote.permissionDelete"
+        }
+    },
+    "admin": [
+        {
+            "label": "Vote.adminSection",
+            "icon": "rectangle-ad",
+            "links": [
+                {
+                    "label": "Vote.topsites",
+                    "icon": "rectangle-ad",
+                    "route": "vote.admin.index",
+                    "permission": "view_admin"
+                }
+            ]
+        }
+    ]
+}

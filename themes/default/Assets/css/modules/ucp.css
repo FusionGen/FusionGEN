@@ -1,0 +1,37 @@
+.page-ucp .ucp-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    gap: 2rem;
+}
+
+.page-ucp .ucp-page {
+    --ucp-accent: #6fa9cf;
+    --ucp-accent-strong: #315f7d;
+    --ucp-border: rgb(147 184 209 / 18%);
+    --ucp-panel: rgb(7 12 18 / 78%);
+    --ucp-panel-raised: rgb(113 160 191 / 7%);
+    --ucp-muted: #91aabd;
+}
+
+.page-ucp .ucp-layout > section {
+    min-width: 0;
+}
+
+.page-ucp .ucp-layout form {
+    margin-bottom: 1.5rem;
+}
+
+.page-ucp .ucp-table-scroll {
+    overflow-x: auto;
+}
+
+.page-ucp .ucp-account-group + .ucp-account-group::before {
+    color: inherit;
+    content: ', ';
+}
+
+@media (max-width: 767.98px) {
+    .page-ucp .ucp-layout {
+        grid-template-columns: 1fr;
+    }
+}

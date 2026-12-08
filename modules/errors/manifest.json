@@ -1,0 +1,11 @@
+{
+    "name": "Errors.manifestName",
+    "version": "3.0.0",
+    "description": "Errors.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Errors.permissionView"
+        }
+    }
+}

@@ -1,0 +1,48 @@
+.sidebox-poll-admin__create {
+    margin-bottom: 1rem;
+}
+
+.sidebox-poll-admin__answers {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sidebox-poll-admin__answer {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--admin-border, rgba(255, 255, 255, 0.1));
+    border-radius: 0.25rem;
+}
+
+.sidebox-poll-admin__answers .admin-field {
+    grid-template-columns: minmax(6rem, 0.25fr) minmax(0, 1fr);
+}
+
+.sidebox-poll-admin__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.sidebox-poll-admin__lifecycle {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.sidebox-poll-admin__lifecycle button {
+    align-self: end;
+}
+
+@media (max-width: 48rem) {
+    .sidebox-poll-admin__answers .admin-field {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebox-poll-admin__lifecycle {
+        grid-template-columns: 1fr;
+    }
+}

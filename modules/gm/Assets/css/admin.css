@@ -1,0 +1,105 @@
+.gm-realm-grid,
+.gm-action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.gm-realm-card {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+}
+
+.gm-realm-card h2,
+.gm-realm-card p {
+    margin: 0;
+}
+
+.gm-ticket-count {
+    color: var(--admin-accent-strong);
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.gm-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.gm-section-header h2 {
+    margin: 0;
+}
+
+.gm-inline-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+}
+
+.gm-inline-form .admin-field {
+    margin: 0;
+}
+
+.gm-details {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+}
+
+.gm-details > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.35fr) 1fr;
+    gap: 1rem;
+}
+
+.gm-details dt {
+    color: var(--admin-muted);
+    font-weight: 700;
+}
+
+.gm-details dd {
+    margin: 0;
+}
+
+.gm-message dd {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.gm-online {
+    color: var(--admin-success);
+}
+
+.gm-offline {
+    color: var(--admin-muted);
+}
+
+.gm-action-status:empty {
+    display: none;
+}
+
+.gm-action-status[data-state='error'] {
+    color: var(--admin-danger);
+}
+
+.gm-action-status[data-state='success'] {
+    color: var(--admin-success);
+}
+
+@media (max-width: 700px) {
+    .gm-section-header,
+    .gm-inline-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .gm-details > div {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+}

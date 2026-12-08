@@ -1,0 +1,9 @@
+{
+    "name": "Theme.manifestName",
+    "version": "2.9.1",
+    "description": "Theme.manifestDescription",
+    "area": "frontend",
+    "author": "FusionGEN",
+    "website": "https://fusiongen.net/",
+    "screenshot": "images/screenshot.png"
+}

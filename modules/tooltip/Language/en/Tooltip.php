@@ -1,0 +1,75 @@
+<?php
+
+$lang['loading'] = 'Loading...';
+$lang['no_item'] = 'No item or realm specified!';
+$lang['view_item'] = 'View item';
+$lang['armory'] = 'Armory';
+$lang['unknown_item'] = 'Unknown item';
+$lang['meta'] = 'Meta Socket';
+$lang['red'] = 'Red Socket';
+$lang['yellow'] = 'Yellow Socket';
+$lang['blue'] = 'Blue Socket';
+$lang['prismatic'] = 'Prismatic Socket';
+$lang['hydraulic'] = 'Hydraulic Socket';
+$lang['cogwheel'] = 'Cogwheel Socket';
+$lang['relic_iron'] = 'Iron Artifact Relic Slot';
+$lang['relic_blood'] = 'Blood Artifact Relic Slot';
+$lang['relic_shadow'] = 'Shadow Artifact Relic Slot';
+$lang['relic_fel'] = 'Fel Artifact Relic Slot';
+$lang['relic_arcane'] = 'Arcane Artifact Relic Slot';
+$lang['relic_frost'] = 'Frost Artifact Relic Slot';
+$lang['relic_fire'] = 'Fire Artifact Relic Slot';
+$lang['relic_water'] = 'Water Artifact Relic Slot';
+$lang['relic_life'] = 'Life Artifact Relic Slot';
+$lang['relic_storm'] = 'Storm Artifact Relic Slot';
+$lang['relic_holy'] = 'Holy Artifact Relic Slot';
+$lang['red_punchcard'] = 'Red Punchcard Socket';
+$lang['yellow_punchcard'] = 'Yellow Punchcard Socket';
+$lang['blue_punchcard'] = 'Blue Punchcard Socket';
+$lang['domination'] = 'Domination Socket';
+$lang['tinker'] = 'Tinker Socket';
+$lang['primordial'] = 'Primordial Socket';
+$lang['restores'] = 'Equip: Restores';
+$lang['increases'] = 'Equip: Increases your';
+$lang['by'] = 'by';
+$lang['armor'] = 'Armor';
+$lang['damage'] = 'Damage';
+$lang['speed'] = 'Speed';
+$lang['holy'] = 'Holy Resistance';
+$lang['nature'] = 'Nature Resistance';
+$lang['fire'] = 'Fire Resistance';
+$lang['frost'] = 'Frost Resistance';
+$lang['shadow'] = 'Shadow Resistance';
+$lang['arcane'] = 'Arcane Resistance';
+$lang['durability'] = 'Durability';
+$lang['requires_level'] = 'Requires Level';
+$lang['requires_spell'] = 'Requires spell';
+$lang['classes'] = 'Classes';
+$lang['races'] = 'Races';
+$lang['item_level'] = 'Item Level';
+$lang['stack_count'] = 'Stack count';
+$lang['container_slots'] = 'Bag slots';
+$lang['duration'] = 'Duration';
+$lang['seconds'] = 'seconds';
+$lang['socket_bonus'] = 'Socket Bonus';
+$lang['unknown_effect'] = 'Unknown effect';
+$lang['dps'] = 'damage per second';
+$lang['unique_equipped'] = 'Unique-Equipped';
+$lang['unique'] = 'Unique';
+$lang['heroic'] = 'Heroic';
+$lang['account_bound'] = 'Account Bound';
+$lang['transmogrified_to'] = 'Transmogrified to:';
+$lang['invalid_transmog'] = 'Invalid transmogrification item.';
+$lang['realm_not_found'] = 'Realm not found';
+$lang['unavailable'] = 'Item data is currently unavailable.';
+
+$lang['unknown_character'] = 'Unknown character';
+$lang['level'] = 'Level';
+$lang['zone'] = 'Zone';
+$lang['manifestName'] = 'Item tooltip';
+
+$lang['manifestDescription'] = 'Displays localized item tooltips for the armory and character viewer.';
+
+$lang['permissionView'] = 'Load public item tooltips.';
+
+return $lang;

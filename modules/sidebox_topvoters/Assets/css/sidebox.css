@@ -1,0 +1,103 @@
+.sidebox-topvoters .sidebox-head {
+    display: none;
+}
+
+.sidebox-topvoters .sidebox-body {
+    padding: 0;
+}
+
+.sidebox-topvoters__widget {
+    position: relative;
+    padding-top: 3.8rem;
+    overflow: hidden;
+}
+
+.sidebox-topvoters__gift {
+    position: absolute;
+    top: -3.7rem;
+    left: 50%;
+    width: 119px;
+    height: 119px;
+    transform: translateX(-50%);
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sidebox-topvoters__header {
+    padding: 1rem 0.75rem 0.75rem;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(83, 125, 158, 0.16), transparent);
+}
+
+.sidebox-topvoters__header h3,
+.sidebox-topvoters__header p {
+    margin: 0;
+}
+
+.sidebox-topvoters__header h3 {
+    color: #d8c19f;
+    font-size: 1rem;
+}
+
+.sidebox-topvoters__header p {
+    margin-top: 0.2rem;
+    color: #778894;
+    font-size: 0.72rem;
+}
+
+.sidebox-topvoters__accounts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebox-topvoters__accounts li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sidebox-topvoters__rank {
+    display: grid;
+    width: 1.35rem;
+    height: 1.35rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    color: #8997a1;
+    font-size: 0.7rem;
+}
+
+.sidebox-topvoters__accounts li:first-child .sidebox-topvoters__rank {
+    border-color: #d9b55b;
+    color: #ffe097;
+}
+
+.sidebox-topvoters__accounts a {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebox-topvoters__votes {
+    color: #8997a1;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+.sidebox-topvoters__empty {
+    margin: 0;
+    padding: 1.2rem 0.75rem;
+    text-align: center;
+}
+
+.sidebox-topvoters__footer {
+    padding: 0.75rem;
+    color: #8997a1;
+    font-size: 0.72rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.18);
+}

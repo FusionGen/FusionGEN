@@ -1,0 +1,23 @@
+{
+    "name": "SideboxShoutbox.manifestName",
+    "version": "3.0.0",
+    "description": "SideboxShoutbox.manifestDescription",
+    "author": {
+        "name": "FusionGEN",
+        "website": "https://fusiongen.net"
+    },
+    "permissions": {
+        "shout": {
+            "default": true,
+            "description": "SideboxShoutbox.permissionShout"
+        },
+        "removeShout": {
+            "default": false,
+            "description": "SideboxShoutbox.permissionRemoveShout"
+        },
+        "shoutAsStaff": {
+            "default": false,
+            "description": "SideboxShoutbox.permissionShoutAsStaff"
+        }
+    }
+}

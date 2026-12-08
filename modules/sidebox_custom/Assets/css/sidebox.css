@@ -1,0 +1,18 @@
+.sidebox-custom .sidebox-body {
+    overflow-wrap: anywhere;
+}
+
+.sidebox-custom .sidebox-body img,
+.sidebox-custom .sidebox-body video,
+.sidebox-custom .sidebox-body iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+.sidebox-custom .sidebox-body > :first-child {
+    margin-top: 0;
+}
+
+.sidebox-custom .sidebox-body > :last-child {
+    margin-bottom: 0;
+}

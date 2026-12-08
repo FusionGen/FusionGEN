@@ -1,0 +1,22 @@
+.page-character .character-profile__header {
+    color: #7f97aa;
+}
+
+.page-character .character-profile__name,
+.page-character .character-equipment__character-name {
+    color: #baddf4;
+}
+
+.page-character .character-details .section-body {
+    overflow: hidden;
+    border: 1px solid rgba(105, 148, 184, 0.18);
+    border-radius: 0.25rem;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.page-character .character-details .section-header {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    color: #baddf4;
+    background: rgba(63, 107, 143, 0.16);
+}

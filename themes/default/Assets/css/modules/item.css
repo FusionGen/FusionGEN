@@ -1,0 +1,14 @@
+.page-item #item_space {
+    max-width: 34rem;
+    margin: 0 auto;
+    background: rgba(15, 21, 28, 0.9);
+    border-color: #1b2530;
+}
+
+.page-item #item_space > .align-self-center {
+    padding-top: 1.25rem;
+}
+
+.page-item #item-tooltip:empty {
+    min-height: 1rem;
+}

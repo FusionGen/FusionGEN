@@ -1,0 +1,30 @@
+.page-pvp_statistics .pvp-realm-navigation .nav {
+    gap: 0.5rem;
+}
+
+.page-pvp_statistics .pvp-realm-select {
+    display: none;
+    margin-bottom: 1rem;
+}
+
+.page-pvp_statistics .pvp-statistics-section + .pvp-statistics-section {
+    margin-top: 2rem;
+}
+
+.page-pvp_statistics .pvp-statistics-section h2 {
+    margin-bottom: 1rem;
+}
+
+.page-pvp_statistics .nice_table {
+    width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .page-pvp_statistics .pvp-realm-navigation .nav {
+        display: none;
+    }
+
+    .page-pvp_statistics .pvp-realm-select {
+        display: block;
+    }
+}

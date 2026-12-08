@@ -1,0 +1,12 @@
+<?php
+
+return [
+    'use_own_smtp_settings' => false,
+    'sender' => '',
+    'protocol' => 'smtp',
+    'host' => '',
+    'username' => '',
+    'password' => '',
+    'port' => 25,
+    'crypto' => 'tls',
+];

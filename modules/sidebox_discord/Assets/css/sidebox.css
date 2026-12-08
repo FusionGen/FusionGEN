@@ -1,0 +1,32 @@
+.widget-discord {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.widget-discord__invite {
+    display: block;
+}
+
+.widget-discord img,
+.widget-discord__banner,
+.widget-discord__frame {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+}
+
+.widget-discord__banner {
+    height: auto;
+}
+
+.widget-discord__frame {
+    min-height: 31.25rem;
+}
+
+.widget-discord__empty {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}

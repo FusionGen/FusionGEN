@@ -1,0 +1,15 @@
+{
+    "name": "Recruitafriend.manifestName",
+    "version": "1.0.0",
+    "description": "Recruitafriend.manifestDescription",
+    "requires": {
+        "ucp": ">=1.13.0",
+        "register": ">=1.0.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Recruitafriend.permissionView"
+        }
+    }
+}

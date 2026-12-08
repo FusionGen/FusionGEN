@@ -1,0 +1,10 @@
+# This repository root is never a webroot. Configure the webserver to use
+# FusionGEN's public/ directory. Failing closed prevents accidental CI3 boot.
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>

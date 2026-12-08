@@ -1,0 +1,15 @@
+.example-page {
+    display: grid;
+    gap: 1rem;
+}
+
+.example-form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 32rem;
+}
+
+.example-result,
+.example-status {
+    min-height: 1.5rem;
+}

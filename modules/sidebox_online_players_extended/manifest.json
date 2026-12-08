@@ -1,0 +1,11 @@
+{
+    "name": "SideboxOnlinePlayersExtended.manifestName",
+    "version": "1.3.2",
+    "description": "SideboxOnlinePlayersExtended.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxOnlinePlayersExtended.permissionView"
+        }
+    }
+}

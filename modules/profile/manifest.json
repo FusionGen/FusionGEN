@@ -1,0 +1,15 @@
+{
+    "name": "Profile.manifestName",
+    "version": "1.2.1",
+    "description": "Profile.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Profile.permissionView"
+        },
+        "viewCharInfos": {
+            "default": false,
+            "description": "Profile.permissionViewCharInfos"
+        }
+    }
+}

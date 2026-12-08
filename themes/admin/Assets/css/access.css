@@ -1,0 +1,137 @@
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.admin-access-page {
+    min-height: 100vh;
+    margin: 0;
+    color: #e7e7e7;
+    background:
+        radial-gradient(circle at top, rgba(0, 136, 204, 0.18), transparent 36rem),
+        #171717;
+}
+
+.admin-access-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.admin-access-card {
+    width: 100%;
+    max-width: 30rem;
+    padding: 2rem;
+    border: 1px solid #363a3e;
+    border-radius: 0.5rem;
+    background: #1d2127;
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+}
+
+.admin-access-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    margin: 0 auto 1.25rem;
+    color: #0088cc;
+    font-size: 4rem;
+}
+
+.admin-access-brand img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.admin-access-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.admin-access-header h1 {
+    margin: 0 0 0.625rem;
+    color: #fff;
+    font-size: 1.6rem;
+}
+
+.admin-access-header p {
+    margin: 0;
+    color: #a6aab1;
+    line-height: 1.55;
+}
+
+.admin-access-alert {
+    margin-bottom: 1.25rem;
+}
+
+.admin-access-alert p {
+    margin: 0;
+}
+
+.admin-access-alert p + p {
+    margin-top: 0.375rem;
+}
+
+.admin-access-field {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.admin-access-field > span {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #d7d7d7;
+    font-weight: 600;
+}
+
+.admin-access-field .form-control {
+    min-height: 2.75rem;
+    color: #f4f4f4;
+    border-color: #454a50;
+    background: #252a30;
+}
+
+.admin-access-field .form-control:focus {
+    border-color: #0088cc;
+    background: #252a30;
+    box-shadow: 0 0 0 0.2rem rgba(0, 136, 204, 0.2);
+}
+
+.admin-access-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+}
+
+.admin-access-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+    color: #a6aab1;
+    text-decoration: none;
+}
+
+.admin-access-home:hover,
+.admin-access-home:focus-visible {
+    color: #fff;
+}
+
+@media (max-width: 36rem) {
+    .admin-access-card {
+        padding: 1.5rem;
+    }
+}

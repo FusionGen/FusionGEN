@@ -1,0 +1,11 @@
+{
+    "name": "Guild.manifestName",
+    "version": "1.3.0",
+    "description": "Guild.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Guild.permissionView"
+        }
+    }
+}

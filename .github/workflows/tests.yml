@@ -1,0 +1,71 @@
+name: FusionGEN contracts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        php: ['8.2', '8.4']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@44454db4f0199b8b9685a5d763dc37cbf79108e1 # 2.36.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, gd, gmp, intl, mbstring, mysqli, soap, xml, zip
+          coverage: none
+      - run: composer install --no-interaction --no-progress --no-scripts --no-plugins --classmap-authoritative
+      - run: composer validate --strict
+      - run: composer audit --locked --no-interaction
+      - run: composer check-platform-reqs --lock
+      - run: php tools/run_contracts.php
+
+  database:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['mysql:8.4', 'mariadb:10.11']
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      database:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-only-password
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pfixture-only-password || mariadb-admin ping -h 127.0.0.1 -pfixture-only-password"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@44454db4f0199b8b9685a5d763dc37cbf79108e1 # 2.36.0
+        with:
+          php-version: '8.2'
+          extensions: curl, gd, gmp, intl, mbstring, mysqli, soap, xml, zip
+          coverage: none
+      - run: sudo apt-get update && sudo apt-get install --yes mariadb-client
+      - run: composer install --no-interaction --no-progress --no-scripts --no-plugins --classmap-authoritative
+      - run: php tests/run_database_contracts.php --local-copy
+        env:
+          FG_TEST_DB_HOST: 127.0.0.1
+          FG_TEST_DB_USER: root
+          FG_TEST_DB_PASSWORD: fixture-only-password
+          FG_TEST_DB_PORT: 3306

@@ -1,0 +1,11 @@
+{
+    "name": "Online.manifestName",
+    "version": "1.1.0",
+    "description": "Online.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Online.permissionView"
+        }
+    }
+}

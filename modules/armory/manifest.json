@@ -1,0 +1,11 @@
+{
+    "name": "Armory.manifestName",
+    "version": "1.2.0",
+    "description": "Armory.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Armory.permissionView"
+        }
+    }
+}

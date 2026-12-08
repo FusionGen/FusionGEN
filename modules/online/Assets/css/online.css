@@ -1,0 +1,20 @@
+.online-table {
+    width: 100%;
+}
+
+.online-table tbody td {
+    font-weight: initial !important;
+}
+
+.online-table th button {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+}
+
+.online-table th button:hover,
+.online-table th button:focus-visible {
+    text-decoration: underline;
+}

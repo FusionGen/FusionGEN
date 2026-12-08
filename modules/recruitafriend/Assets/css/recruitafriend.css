@@ -1,0 +1,23 @@
+.raf-page .raf-header,
+.raf-page .raf-panel {
+    margin-bottom: 1.5rem;
+}
+
+.raf-page .raf-copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.raf-page .raf-copy-row input {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.raf-page .raf-copy-row button {
+    flex: 0 0 auto;
+}
+
+.raf-page .raf-table {
+    width: 100%;
+}

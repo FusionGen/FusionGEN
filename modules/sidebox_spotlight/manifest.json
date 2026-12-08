@@ -1,0 +1,48 @@
+{
+    "name": "SideboxSpotlight.manifestName",
+    "version": "1.0.1",
+    "description": "SideboxSpotlight.manifestDescription",
+    "requires": {
+        "admin": ">=2.6.0"
+    },
+    "author": {
+        "name": "FusionGEN",
+        "website": "https://fusiongen.net"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxSpotlight.permissionView"
+        },
+        "view_admin": {
+            "default": false,
+            "description": "SideboxSpotlight.permissionViewAdmin"
+        },
+        "add": {
+            "default": false,
+            "description": "SideboxSpotlight.permissionAdd"
+        },
+        "edit": {
+            "default": false,
+            "description": "SideboxSpotlight.permissionEdit"
+        },
+        "remove": {
+            "default": false,
+            "description": "SideboxSpotlight.permissionRemove"
+        }
+    },
+    "admin": [
+        {
+            "label": "SideboxSpotlight.adminSection",
+            "icon": "cursor",
+            "links": [
+                {
+                    "label": "SideboxSpotlight.adminLink",
+                    "icon": "sidebar-flip",
+                    "route": "sidebox_spotlight.admin.index",
+                    "permission": "view_admin"
+                }
+            ]
+        }
+    ]
+}

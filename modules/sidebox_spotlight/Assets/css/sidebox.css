@@ -1,0 +1,88 @@
+.spotlight {
+    width: 100%;
+    min-width: 0;
+}
+
+.spotlight-items,
+.spotlight-item {
+    width: 100%;
+}
+
+.spotlight-item {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.spotlight-item[hidden] {
+    display: none;
+}
+
+.spotlight .item-image {
+    display: block;
+    width: 100%;
+    height: 6.25rem;
+    border: 1px solid #5a5449;
+    border-radius: 0.2rem;
+    box-shadow: 0 0 0.45rem #5a5449;
+    object-fit: cover;
+    object-position: center;
+}
+
+.spotlight .item-title {
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.spotlight .item-contents,
+.spotlight-error {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.spotlight .item-contents {
+    color: inherit;
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.2;
+    opacity: 0.65;
+}
+
+.spotlight .spotlight-pagination {
+    display: flex;
+    width: 100%;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    justify-content: center;
+}
+
+.spotlight-pagination__button {
+    width: 0.8rem;
+    height: 0.8rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.2rem;
+    background: #3a3730;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.spotlight-pagination__button:hover,
+.spotlight-pagination__button:focus-visible,
+.spotlight-pagination__button.is-active {
+    background: #797367;
+    transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spotlight-pagination__button {
+        transition: none;
+    }
+}

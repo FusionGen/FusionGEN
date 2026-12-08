@@ -1,0 +1,8 @@
+[data-news-image-preview] img {
+    width: 100%;
+    max-width: 12rem;
+    height: 8rem;
+    object-fit: cover;
+    border: 1px solid rgba(105, 148, 184, 0.25);
+    border-radius: 0.25rem;
+}

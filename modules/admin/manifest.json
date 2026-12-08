@@ -1,0 +1,204 @@
+{
+    "name": "Admin.manifestName",
+    "version": "2.19.2",
+    "description": "Admin.manifestDescription",
+    "requires": {
+        "auth": ">=1.8.0"
+    },
+    "permissions": {
+        "view_dashboard": {
+            "default": false,
+            "description": "Admin.permissionViewDashboard"
+        },
+        "manage_theme": {
+            "default": false,
+            "description": "Admin.permissionManageTheme"
+        },
+        "manage_modules": {
+            "default": false,
+            "description": "Admin.permissionManageModules"
+        },
+        "manage_module_configs": {
+            "default": false,
+            "description": "Admin.permissionManageModuleConfigs"
+        },
+        "manage_realms": {
+            "default": false,
+            "description": "Admin.permissionManageRealms"
+        },
+        "manage_settings": {
+            "default": false,
+            "description": "Admin.permissionManageSettings"
+        },
+        "manage_acl": {
+            "default": false,
+            "description": "Admin.permissionManageAcl"
+        },
+        "manage_accounts": {
+            "default": false,
+            "description": "Admin.permissionManageAccounts"
+        },
+        "reset_admin_pins": {
+            "default": false,
+            "description": "Admin.permissionResetAdminPins"
+        },
+        "manage_menu": {
+            "default": false,
+            "description": "Admin.permissionManageMenu"
+        },
+        "manage_sideboxes": {
+            "default": false,
+            "description": "Admin.permissionManageSideboxes"
+        },
+        "manage_slider": {
+            "default": false,
+            "description": "Admin.permissionManageSlider"
+        },
+        "view_logs": {
+            "default": false,
+            "description": "Admin.permissionViewLogs"
+        },
+        "manage_email": {
+            "default": false,
+            "description": "Admin.permissionManageEmail"
+        },
+        "manage_cache": {
+            "default": false,
+            "description": "Admin.permissionManageCache"
+        },
+        "view_sessions": {
+            "default": false,
+            "description": "Admin.permissionViewSessions"
+        },
+        "manage_backups": {
+            "default": false,
+            "description": "Admin.permissionManageBackups"
+        },
+        "manage_updates": {
+            "default": false,
+            "description": "Admin.manageUpdatesDescription"
+        }
+    },
+    "admin": [
+        {
+            "label": "Admin.systemSection",
+            "icon": "gear",
+            "links": [
+                {
+                    "label": "Admin.dashboardTitle",
+                    "icon": "dashboard",
+                    "route": "admin.dashboard",
+                    "permission": "view_dashboard"
+                },
+                {
+                    "label": "Admin.settingsHeading",
+                    "icon": "sliders",
+                    "route": "admin.settings.index",
+                    "permission": "manage_settings"
+                },
+                {
+                    "label": "Admin.realmHeading",
+                    "icon": "server",
+                    "route": "admin.realms.index",
+                    "permission": "manage_realms"
+                },
+                {
+                    "label": "Admin.moduleHeading",
+                    "icon": "cubes",
+                    "route": "admin.modules.index",
+                    "permission": "manage_modules"
+                },
+                {
+                    "label": "Admin.themeHeading",
+                    "icon": "palette",
+                    "route": "admin.theme.index",
+                    "permission": "manage_theme"
+                },
+                {
+                    "label": "Admin.cacheTitle",
+                    "icon": "database",
+                    "route": "admin.cache.index",
+                    "permission": "manage_cache"
+                },
+                {
+                    "label": "Admin.backupsTitle",
+                    "icon": "archive",
+                    "route": "admin.backups.index",
+                    "permission": "manage_backups"
+                },
+                {
+                    "label": "Admin.updatesTitle",
+                    "icon": "download",
+                    "route": "admin.updates.index",
+                    "permission": "manage_updates"
+                }
+            ]
+        },
+        {
+            "label": "Admin.contentSection",
+            "icon": "layout",
+            "links": [
+                {
+                    "label": "Admin.menuTitle",
+                    "icon": "menu",
+                    "route": "admin.menu.index",
+                    "permission": "manage_menu"
+                },
+                {
+                    "label": "Admin.sideboxesTitle",
+                    "icon": "columns",
+                    "route": "admin.sideboxes.index",
+                    "permission": "manage_sideboxes"
+                },
+                {
+                    "label": "Admin.slidesTitle",
+                    "icon": "image",
+                    "route": "admin.slides.index",
+                    "permission": "manage_slider"
+                }
+            ]
+        },
+        {
+            "label": "Admin.usersSection",
+            "icon": "users",
+            "links": [
+                {
+                    "label": "Admin.accountsTitle",
+                    "icon": "user",
+                    "route": "admin.accounts.index",
+                    "permission": "manage_accounts"
+                },
+                {
+                    "label": "Admin.aclTitle",
+                    "icon": "shield",
+                    "route": "admin.acl.index",
+                    "permission": "manage_acl"
+                },
+                {
+                    "label": "Admin.sessionsTitle",
+                    "icon": "activity",
+                    "route": "admin.sessions.index",
+                    "permission": "view_sessions"
+                }
+            ]
+        },
+        {
+            "label": "Admin.logsSection",
+            "icon": "list",
+            "links": [
+                {
+                    "label": "Admin.logsTitle",
+                    "icon": "file-text",
+                    "route": "admin.logs.index",
+                    "permission": "view_logs"
+                },
+                {
+                    "label": "Admin.emailTitle",
+                    "icon": "mail",
+                    "route": "admin.email.index",
+                    "permission": "manage_email"
+                }
+            ]
+        }
+    ]
+}

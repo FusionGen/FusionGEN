@@ -1,0 +1,43 @@
+.sidebox-donation-goal {
+    text-align: center;
+}
+
+.sidebox-donation-goal h3 {
+    margin: 0 0 0.75rem;
+    color: #baddf4;
+    font-size: 1rem;
+}
+
+.sidebox-donation-goal p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.25rem 0;
+}
+
+.sidebox-donation-goal__bar {
+    display: block;
+    width: 100%;
+    height: 0.75rem;
+    margin-top: 0.85rem;
+    overflow: hidden;
+    appearance: none;
+    border: 1px solid rgba(105, 148, 184, 0.25);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.sidebox-donation-goal__bar::-webkit-progress-bar {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.sidebox-donation-goal__bar::-webkit-progress-value {
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3f789f, #65b8d5);
+    box-shadow: 0 0 0.8rem rgba(90, 180, 214, 0.45);
+}
+
+.sidebox-donation-goal__bar::-moz-progress-bar {
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3f789f, #65b8d5);
+    box-shadow: 0 0 0.8rem rgba(90, 180, 214, 0.45);
+}

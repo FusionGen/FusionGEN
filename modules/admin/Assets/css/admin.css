@@ -1,0 +1,21 @@
+.admin-chart-canvas {
+    display: block;
+    width: 100%;
+    min-height: 15rem;
+}
+
+.admin-dashboard-metrics > div {
+    display: flex;
+}
+
+.admin-dashboard-metrics .admin-card {
+    width: 100%;
+}
+
+.admin-update-widget-message {
+    min-height: 1.5rem;
+}
+
+.admin-update-error {
+    color: var(--admin-danger);
+}

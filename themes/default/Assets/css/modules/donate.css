@@ -1,0 +1,14 @@
+.page-donate .module-donate > header,
+.page-donate .donate-panel > header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.page-donate .donate-package,
+.page-donate .donate-package-form {
+    height: 100%;
+}
+
+.page-donate .donate-notice {
+    margin-bottom: 1rem;
+}

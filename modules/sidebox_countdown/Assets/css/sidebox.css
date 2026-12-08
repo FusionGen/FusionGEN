@@ -1,0 +1,55 @@
+.sidebox-countdown {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sidebox-countdown__message,
+.sidebox-countdown__state {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.sidebox-countdown__units {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+    gap: 0.4rem;
+}
+
+.sidebox-countdown__unit {
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(105, 148, 184, 0.26);
+    border-radius: 0.3rem;
+    background: linear-gradient(
+        180deg,
+        rgba(63, 107, 143, 0.2),
+        rgba(4, 10, 16, 0.48)
+    );
+    text-align: center;
+}
+
+.sidebox-countdown__unit strong {
+    padding: 0.55rem 0.2rem 0.35rem;
+    color: #d9efff;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: color 160ms ease;
+}
+
+.sidebox-countdown__unit small {
+    padding: 0.3rem 0.15rem;
+    background: rgba(0, 0, 0, 0.24);
+    color: #91b6d1;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebox-countdown__unit strong {
+        transition: none;
+    }
+}

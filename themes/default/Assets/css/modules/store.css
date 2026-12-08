@@ -1,0 +1,14 @@
+.page-store .store-panel__header {
+    margin-bottom: 1.5rem;
+}
+
+.page-store .store-balance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.page-store .store-cart {
+    background: rgba(0, 0, 0, 0.14);
+    border: 1px solid #1b2530;
+}

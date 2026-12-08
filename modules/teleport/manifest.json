@@ -1,0 +1,45 @@
+{
+    "name": "Teleport.manifestName",
+    "version": "1.4.1",
+    "description": "Teleport.manifestDescription",
+    "requires": {
+        "admin": ">=2.6.0",
+        "ucp": ">=1.13.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Teleport.permissionView"
+        },
+        "view_admin": {
+            "default": false,
+            "description": "Teleport.permissionViewAdmin"
+        },
+        "add": {
+            "default": false,
+            "description": "Teleport.permissionAdd"
+        },
+        "edit": {
+            "default": false,
+            "description": "Teleport.permissionEdit"
+        },
+        "remove": {
+            "default": false,
+            "description": "Teleport.permissionRemove"
+        }
+    },
+    "admin": [
+        {
+            "label": "Teleport.adminSection",
+            "icon": "map",
+            "links": [
+                {
+                    "label": "Teleport.adminLink",
+                    "icon": "location-crosshairs",
+                    "route": "teleport.admin.index",
+                    "permission": "view_admin"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+/*-------------------------------------------------------------------------*/
+/* 01. Import parts
+/*-------------------------------------------------------------------------*/
+@charset "UTF-8";
+
+/* Theme fonts */
+@import url('./fonts/fonts.css');
+
+/* Theme globals */
+@import url('./global/form.css');
+@import url('./global/alert.css');
+@import url('./global/popup.css');
+@import url('./global/realm.css');
+@import url('./global/video.css');
+@import url('./global/tables.css');
+@import url('./global/blockui.css');
+@import url('./global/divider.css');
+@import url('./parts/page.css');
+@import url('./global/general.css');
+@import url('./global/tooltip.css');
+@import url('./global/separator.css');
+@import url('./global/utilities.css');
+
+/* Theme plugins */
+@import url('./plugins/jquery.icheck.css');
+@import url('./plugins/jquery.selectbox.css');
+
+/* Theme parts */
+@import url('./parts/banner.css');
+@import url('./parts/footer.css');
+@import url('./parts/header.css');
+@import url('./parts/slider.css');
+@import url('./parts/topbar.css');
+@import url('./parts/content.css');
+@import url('./parts/sidebox.css');
+@import url('./parts/widgets.css');
+@import url('./parts/welcome_box.css');
+@import url('./parts/notifications.css');
+@import url('./parts/analytics.css');
+@import url('./parts/sidebox_menu.css');
+
+/* Native CI4 compatibility for the original FusionGEN markup. */
+.section-topbar .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.section-topbar .logout-form {
+    margin: 0;
+}
+
+.section-topbar .logout-form .nav-link {
+    border: 0;
+    background: transparent;
+}
+
+.sidebox-language-picker__option {
+    border: 0;
+    color: inherit;
+    background: transparent;
+}
+
+.navigation-icon {
+    min-width: 1.1em;
+    margin-right: 0.35rem;
+    text-align: center;
+}

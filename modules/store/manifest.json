@@ -1,0 +1,74 @@
+{
+    "name": "Store.manifestName",
+    "version": "4.9.0",
+    "description": "Store.manifestDescription",
+    "requires": {
+        "admin": ">=2.6.0"
+    },
+    "author": {
+        "name": "FusionGEN",
+        "website": "https://fusiongen.net"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Store.permissionView"
+        },
+        "view_orders": {
+            "default": false,
+            "description": "Store.permissionViewOrders"
+        },
+        "refund_orders": {
+            "default": false,
+            "description": "Store.permissionRefundOrders"
+        },
+        "view_items": {
+            "default": false,
+            "description": "Store.permissionViewItems"
+        },
+        "add_items": {
+            "default": false,
+            "description": "Store.permissionAddItems"
+        },
+        "remove_items": {
+            "default": false,
+            "description": "Store.permissionRemoveItems"
+        },
+        "edit_items": {
+            "default": false,
+            "description": "Store.permissionEditItems"
+        },
+        "add_groups": {
+            "default": false,
+            "description": "Store.permissionAddGroups"
+        },
+        "remove_groups": {
+            "default": false,
+            "description": "Store.permissionRemoveGroups"
+        },
+        "edit_groups": {
+            "default": false,
+            "description": "Store.permissionEditGroups"
+        }
+    },
+    "admin": [
+        {
+            "label": "Store.adminSection",
+            "icon": "store",
+            "links": [
+                {
+                    "label": "Store.adminItems",
+                    "icon": "tags",
+                    "route": "store.admin.items",
+                    "permission": "view_items"
+                },
+                {
+                    "label": "Store.adminOrders",
+                    "icon": "cart-shopping",
+                    "route": "store.admin.orders",
+                    "permission": "view_orders"
+                }
+            ]
+        }
+    ]
+}

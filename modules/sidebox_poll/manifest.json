@@ -1,0 +1,48 @@
+{
+    "name": "SideboxPoll.moduleName",
+    "version": "3.2.0",
+    "description": "SideboxPoll.moduleDescription",
+    "requires": {
+        "admin": ">=2.6.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxPoll.permissionViewDescription"
+        },
+        "vote": {
+            "default": true,
+            "description": "SideboxPoll.permissionVoteDescription"
+        },
+        "manage": {
+            "default": false,
+            "description": "SideboxPoll.permissionManageDescription"
+        },
+        "create": {
+            "default": false,
+            "description": "SideboxPoll.permissionCreateDescription"
+        },
+        "edit": {
+            "default": false,
+            "description": "SideboxPoll.permissionEditDescription"
+        },
+        "delete": {
+            "default": false,
+            "description": "SideboxPoll.permissionDeleteDescription"
+        }
+    },
+    "admin": [
+        {
+            "label": "SideboxPoll.adminTitle",
+            "icon": "poll",
+            "links": [
+                {
+                    "label": "SideboxPoll.adminTitle",
+                    "icon": "poll",
+                    "route": "admin.sidebox_poll.index",
+                    "permission": "manage"
+                }
+            ]
+        }
+    ]
+}

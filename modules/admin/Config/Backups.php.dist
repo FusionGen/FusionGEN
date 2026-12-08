@@ -1,0 +1,11 @@
+<?php
+
+return [
+    // Seed defaults for CMS only. Per-database policies are edited at /admin/backups.
+    // Native executable only (no shell command). Empty = XAMPP/system client auto-detection.
+    'dump_binary' => '',
+    'dump_timeout_seconds' => 3600,
+    'automatic' => true,
+    'interval_hours' => 12,
+    'max_keep' => 6,
+];

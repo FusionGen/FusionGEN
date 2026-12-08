@@ -1,0 +1,11 @@
+{
+    "name": "SideboxToppvp.manifestName",
+    "version": "1.3.0",
+    "description": "SideboxToppvp.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "SideboxToppvp.permissionView"
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "name": "Ucp.manifestName",
+    "version": "1.16.3",
+    "description": "Ucp.manifestDescription",
+    "requires": {
+        "admin": ">=2.6.0",
+        "auth": ">=1.9.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Ucp.permissionView"
+        },
+        "update_account": {
+            "default": true,
+            "description": "Ucp.permissionUpdateAccount"
+        },
+        "change_expansion": {
+            "default": true,
+            "description": "Ucp.permissionChangeExpansion"
+        },
+        "use_staff_avatars": {
+            "default": false,
+            "description": "Ucp.permissionUseStaffAvatars"
+        },
+        "manage_menu": {
+            "default": false,
+            "description": "Ucp.permissionManageMenu"
+        }
+    },
+    "admin": [
+        {
+            "label": "Ucp.adminSection",
+            "icon": "user",
+            "links": [
+                {
+                    "label": "Ucp.ucpMenuTitle",
+                    "icon": "list",
+                    "route": "ucp.admin.menu.index",
+                    "permission": "manage_menu"
+                }
+            ]
+        }
+    ]
+}

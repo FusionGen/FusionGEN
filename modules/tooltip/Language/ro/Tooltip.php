@@ -1,0 +1,75 @@
+<?php
+
+$lang['loading'] = 'Se încarcă...';
+$lang['no_item'] = 'Niciun articol sau tărâm specificat!';
+$lang['view_item'] = 'Vizualizează articolul';
+$lang['armory'] = 'Arsenal';
+$lang['unknown_item'] = 'Articol necunoscut';
+$lang['meta'] = 'Soclu meta';
+$lang['red'] = 'Soclu roșu';
+$lang['yellow'] = 'Soclu galben';
+$lang['blue'] = 'Soclu albastru';
+$lang['prismatic'] = 'Soclu prismatic';
+$lang['hydraulic'] = 'Soclu hidraulic';
+$lang['cogwheel'] = 'Soclu cu roată dințată';
+$lang['relic_iron'] = 'Slot relicvă artefact de fier';
+$lang['relic_blood'] = 'Slot relicvă artefact de sânge';
+$lang['relic_shadow'] = 'Slot relicvă artefact de umbră';
+$lang['relic_fel'] = 'Slot relicvă artefact fel';
+$lang['relic_arcane'] = 'Slot relicvă artefact arcan';
+$lang['relic_frost'] = 'Slot relicvă artefact de îngheț';
+$lang['relic_fire'] = 'Slot relicvă artefact de foc';
+$lang['relic_water'] = 'Slot relicvă artefact de apă';
+$lang['relic_life'] = 'Slot relicvă artefact de viață';
+$lang['relic_storm'] = 'Slot relicvă artefact de furtună';
+$lang['relic_holy'] = 'Slot relicvă artefact sfânt';
+$lang['red_punchcard'] = 'Soclu roșu pentru cartelă perforată';
+$lang['yellow_punchcard'] = 'Soclu galben pentru cartelă perforată';
+$lang['blue_punchcard'] = 'Soclu albastru pentru cartelă perforată';
+$lang['domination'] = 'Soclu de dominație';
+$lang['tinker'] = 'Soclu de meșterire';
+$lang['primordial'] = 'Soclu primordial';
+$lang['restores'] = 'Echipare: Restaurează';
+$lang['increases'] = 'Echipare: Îți mărește';
+$lang['by'] = 'cu';
+$lang['armor'] = 'Armură';
+$lang['damage'] = 'Daune';
+$lang['speed'] = 'Viteză';
+$lang['holy'] = 'Rezistență la sacru';
+$lang['nature'] = 'Rezistență la natură';
+$lang['fire'] = 'Rezistență la foc';
+$lang['frost'] = 'Rezistență la îngheț';
+$lang['shadow'] = 'Rezistență la umbră';
+$lang['arcane'] = 'Rezistență la arcane';
+$lang['durability'] = 'Durabilitate';
+$lang['requires_level'] = 'Necesită Nivel';
+$lang['requires_spell'] = 'Necesită vraja';
+$lang['classes'] = 'Clase';
+$lang['races'] = 'Rase';
+$lang['item_level'] = 'Nivel Articol';
+$lang['stack_count'] = 'Mărimea stivei';
+$lang['container_slots'] = 'Sloturi în geantă';
+$lang['duration'] = 'Durată';
+$lang['seconds'] = 'secunde';
+$lang['socket_bonus'] = 'Bonus de soclu';
+$lang['unknown_effect'] = 'Efect necunoscut';
+$lang['dps'] = 'daune pe secundă';
+$lang['unique_equipped'] = 'Unic-echipat';
+$lang['unique'] = 'Unic';
+$lang['heroic'] = 'Eroic';
+$lang['account_bound'] = 'Legat de cont';
+$lang['transmogrified_to'] = 'Transmogrificat în:';
+$lang['invalid_transmog'] = 'Obiect de transmogrificare nevalid.';
+$lang['realm_not_found'] = 'Tărâm negăsit';
+$lang['unavailable'] = 'Datele obiectului sunt indisponibile momentan.';
+
+$lang['unknown_character'] = 'Personaj necunoscut';
+$lang['level'] = 'Nivel';
+$lang['zone'] = 'Zonă';
+$lang['manifestName'] = 'Indiciu obiect';
+
+$lang['manifestDescription'] = 'Modul FusionGEN nativ pentru Indiciu obiect.';
+
+$lang['permissionView'] = 'Permite „Vizualizare” în Indiciu obiect.';
+
+return $lang;

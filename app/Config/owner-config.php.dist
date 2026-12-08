@@ -1,0 +1,7 @@
+<?php
+
+/** Created by the installer. Do not commit owner-config.php. */
+return [
+    'accountId' => 0,
+    'username' => '',
+];

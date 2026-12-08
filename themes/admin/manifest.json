@@ -1,0 +1,9 @@
+{
+    "name": "AdminTheme.manifestName",
+    "version": "3.4.3",
+    "description": "AdminTheme.manifestDescription",
+    "area": "admin",
+    "author": "FusionGEN",
+    "website": "https://fusiongen.net/",
+    "screenshot": "images/fusiongen.png"
+}

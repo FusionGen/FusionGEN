@@ -1,0 +1,11 @@
+{
+    "name": "Item.manifestName",
+    "version": "1.1.0",
+    "description": "Item.manifestDescription",
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Item.permissionView"
+        }
+    }
+}

@@ -1,0 +1,83 @@
+.sidebox-toppvp .sidebox-body {
+    padding: 0;
+}
+
+.sidebox-toppvp__realm-name {
+    margin: 0;
+    padding: 0.8rem;
+    color: #baddf4;
+    font-size: 1rem;
+    text-align: center;
+    background: rgba(63, 107, 143, 0.1);
+}
+
+.sidebox-toppvp__players {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebox-toppvp__players li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.sidebox-toppvp__players li:last-child {
+    border-bottom: 0;
+}
+
+.sidebox-toppvp__rank,
+.sidebox-toppvp__kills {
+    color: #6f8292;
+    font-size: 0.8rem;
+}
+
+.sidebox-toppvp__kills {
+    white-space: nowrap;
+}
+
+.sidebox-toppvp__empty {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+}
+
+.sidebox-toppvp__loading,
+.sidebox-toppvp__error {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+}
+
+.sidebox-toppvp__loading {
+    color: #6f8292;
+}
+
+.sidebox-toppvp__error {
+    color: #c77;
+}
+
+.sidebox-toppvp__navigation {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 2.5rem;
+    align-items: center;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.sidebox-toppvp__navigation button {
+    min-height: 2.5rem;
+    border: 0;
+    color: #baddf4;
+    font-size: 1.35rem;
+    background: transparent;
+}
+
+.sidebox-toppvp__navigation button:hover,
+.sidebox-toppvp__navigation button:focus-visible {
+    background: rgba(90, 152, 198, 0.12);
+}

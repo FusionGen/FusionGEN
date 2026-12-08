@@ -1,0 +1,56 @@
+{
+    "name": "Changelog.manifestName",
+    "version": "1.2.0",
+    "description": "Changelog.manifestDescription",
+    "requires": {
+        "admin": ">=2.6.0"
+    },
+    "permissions": {
+        "view": {
+            "default": true,
+            "description": "Changelog.permissionView"
+        },
+        "add_category": {
+            "default": false,
+            "description": "Changelog.permissionAddCategory"
+        },
+        "edit_category": {
+            "default": false,
+            "description": "Changelog.permissionEditCategory"
+        },
+        "delete_category": {
+            "default": false,
+            "description": "Changelog.permissionDeleteCategory"
+        },
+        "add_change": {
+            "default": false,
+            "description": "Changelog.permissionAddChange"
+        },
+        "edit_change": {
+            "default": false,
+            "description": "Changelog.permissionEditChange"
+        },
+        "delete_change": {
+            "default": false,
+            "description": "Changelog.permissionDeleteChange"
+        },
+        "view_admin": {
+            "default": false,
+            "description": "Changelog.permissionViewAdmin"
+        }
+    },
+    "admin": [
+        {
+            "label": "Changelog.adminSection",
+            "icon": "sitemap",
+            "links": [
+                {
+                    "label": "Changelog.adminLink",
+                    "icon": "screwdriver-wrench",
+                    "route": "changelog.admin.index",
+                    "permission": "view_admin"
+                }
+            ]
+        }
+    ]
+}
