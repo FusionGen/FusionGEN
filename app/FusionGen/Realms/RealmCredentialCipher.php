@@ -70,9 +70,32 @@ final class RealmCredentialCipher
         return str_starts_with($value, self::PREFIX);
     }
 
+    /** Reads one encrypted field, optionally falling back to another field's own context. */
+    public function decryptField(array $row, int $realmId, string $field, ?string $fallback = null): string
+    {
+        $this->context($realmId, $field);
+        if ($fallback !== null) {
+            $this->context($realmId, $fallback);
+        }
+        $value = $row[$field] ?? null;
+        if (($value === null || $value === '') && $fallback !== null) {
+            $field = $fallback;
+            $value = $row[$field] ?? null;
+        }
+        if ($value !== null && !is_string($value)) {
+            throw new RuntimeException('A realm credential has an invalid value.');
+        }
+
+        return $this->decrypt($value, $realmId, $field);
+    }
+
     private function context(int $realmId, string $field): string
     {
         if ($realmId <= 0 || !in_array($field, [
+            'username',
+            'console_username',
+            'override_username_char',
+            'override_username_world',
             'password',
             'console_password',
             'override_password_char',

@@ -65,6 +65,8 @@ try {
     $installer->initialize();
     $row = $db->table('account_data')->where('id', 999001)->get()->getRowArray();
     if ((int) $row['vp'] !== 42 || (int) $row['dp'] !== 17) throw new RuntimeException('Resuming installer changed balances.');
+    require __DIR__ . '/Support/realm_username_encryption.php';
+    testRealmUsernameEncryption($db, $config, $name);
     echo "Fresh database installation passed: complete schema, latest migration, safe resume and preserved balances.\n";
 } finally {
     $db?->close();

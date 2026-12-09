@@ -37,24 +37,24 @@ final class InstallerRealmRepository
         $this->database->transStart();
         $this->database->table('realms')->insert([
             'hostname' => $realm['hostname'],
-            'username' => $realm['char_username'],
+            'username' => null,
             'password' => null,
             'char_database' => $realm['char_database'],
             'world_database' => $realm['world_database'],
             'cap' => $realm['cap'],
             'expansion' => $realm['expansion'],
             'realmName' => $realm['realm_name'],
-            'console_username' => $realm['console_username'] === '' ? null : $realm['console_username'],
+            'console_username' => null,
             'console_password' => null,
             'console_port' => $realm['console_port'] === '' ? null : $realm['console_port'],
             'emulator' => $realm['emulator'],
             'realm_port' => $realm['realm_port'],
             'override_port_world' => $realm['world_port'],
-            'override_username_world' => $realm['world_username'],
+            'override_username_world' => null,
             'override_password_world' => null,
             'override_hostname_world' => $realm['world_hostname'],
             'override_port_char' => $realm['char_port'],
-            'override_username_char' => $realm['char_username'],
+            'override_username_char' => null,
             'override_password_char' => null,
             'override_hostname_char' => $realm['char_hostname'],
         ]);
@@ -84,6 +84,16 @@ final class InstallerRealmRepository
                 $realmId,
                 'console_password',
             );
+        }
+        foreach ([
+            'username' => 'char_username',
+            'override_username_char' => 'char_username',
+            'override_username_world' => 'world_username',
+            'console_username' => 'console_username',
+        ] as $column => $field) {
+            $encrypted[$column] = (string) $realm[$field] === ''
+                ? null
+                : $this->credentials->encrypt((string) $realm[$field], $realmId, $column);
         }
         $this->database->table('realms')->where('id', $realmId)->update($encrypted);
         $this->database->transComplete();

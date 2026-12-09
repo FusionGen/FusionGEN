@@ -66,9 +66,9 @@ final class RealmCharacterDatabase
             return $this->connections[$identity] = $connection;
         } catch (Throwable $exception) {
             $this->rememberFailure($failureKey);
-            log_message('error', 'Character database connection for realm {realm} failed: {message}', [
+            log_message('error', 'Character database connection for realm {realm} failed: {type}', [
                 'realm' => $realm->id,
-                'message' => $exception->getMessage(),
+                'type' => get_debug_type($exception),
             ]);
 
             throw new RuntimeException('Character database is unavailable.', 0, $exception);
@@ -79,7 +79,10 @@ final class RealmCharacterDatabase
     private function connectionConfiguration(array $realm, int $realmId): array
     {
         $hostname = $this->overrideOrBase($realm, 'hostname');
-        $username = $this->overrideOrBase($realm, 'username');
+        $username = $this->requiredString(
+            $this->credentials->decryptField($realm, $realmId, 'override_username_char', 'username'),
+            'username',
+        );
         $password = $this->password($realm, $realmId, 'char');
         $database = $this->requiredString($realm['char_database'] ?? null, 'characters database');
 

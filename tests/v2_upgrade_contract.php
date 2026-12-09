@@ -53,7 +53,9 @@ try {
     $source->table('acl_roles_permissions')->insert(['role_name'=>'fixture_role','permission_name'=>'fixture_read','module'=>'forum','value'=>1]);
     $source->table('acl_account_groups')->insert(['account_id'=>1001,'group_id'=>9]);
     $source->table('realms')->insert(['id'=>1,'realmName'=>'Fixture realm','emulator'=>'trinity_rbac_soap',
-        'char_database'=>$prefix.'_characters','world_database'=>$prefix.'_world','password'=>'fixture-secret']);
+        'char_database'=>$prefix.'_characters','world_database'=>$prefix.'_world','password'=>'fixture-secret',
+        'username'=>'fixture-base', 'override_username_char'=>'fixture-char',
+        'override_username_world'=>'fixture-world', 'console_username'=>'fixture-console']);
     $source->table('pages')->insert(['id'=>1,'identifier'=>'fixture','name'=>'{"german":"Übersicht","english":"Overview"}', 'content'=>'<p>Fixture content</p>']);
     $source->table('pages')->insert(['id'=>2,'identifier'=>'canonical','name'=>'{"de":"Bewahren","en":"Keep"}', 'content'=>'{"de":"Inhalt"}']);
     $source->query('CREATE TABLE custom_rewards (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, payload VARBINARY(20) NULL) ENGINE=MyISAM');
@@ -83,6 +85,13 @@ try {
     $cipher = (new FusionGen\Installation\V2UpgradeMigrator($target, substr($privateConfig['encryption']['key'],7)))->cipher();
     $realm = $target->table('realms')->get()->getRowArray();
     $check($cipher->decrypt($realm['password'],1,'password') === 'fixture-secret', 'Realm credentials cannot be decrypted');
+    foreach (['username'=>'fixture-base', 'override_username_char'=>'fixture-char',
+        'override_username_world'=>'fixture-world', 'console_username'=>'fixture-console'] as $field=>$username) {
+        $check($cipher->isEncrypted($realm[$field]) && $cipher->decrypt($realm[$field],1,$field) === $username,
+            'Upgraded realm username cannot be decrypted: '.$field);
+    }
+    $check($source->table('realms')->where('id',1)->get()->getRowArray()['username'] === 'fixture-base',
+        'Upgrade changed the source realm username');
     $runner = new CodeIgniter\Database\MigrationRunner(new Config\Migrations(), $target);
     $runner->setNamespace('App');
     $history = array_map([$runner, 'getObjectUid'], $runner->getHistory('default'));

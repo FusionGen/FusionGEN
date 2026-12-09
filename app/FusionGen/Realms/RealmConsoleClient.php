@@ -63,9 +63,9 @@ final class RealmConsoleClient
                 $command,
             );
         } catch (Throwable $exception) {
-            log_message('error', 'Console command failed for realm {realm}: {message}', [
+            log_message('error', 'Console command failed for realm {realm}: {type}', [
                 'realm' => $realm->id,
-                'message' => $exception->getMessage(),
+                'type' => get_debug_type($exception),
             ]);
 
             throw new RuntimeException('The realm console rejected the delivery command.', 0, $exception);
@@ -198,7 +198,7 @@ final class RealmConsoleClient
         $port = filter_var($row['console_port'] ?? null, FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1, 'max_range' => 65_535],
         ]);
-        $username = trim((string) ($row['console_username'] ?? ''));
+        $username = trim($this->credentials->decryptField($row, $realm->id, 'console_username'));
         $password = $this->credentials->decrypt(
             is_string($row['console_password'] ?? null) ? $row['console_password'] : null,
             $realm->id,

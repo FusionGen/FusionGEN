@@ -22,11 +22,13 @@ final class DatabaseBackupCatalog
                 $field = 'override_password_' . $role;
                 $encrypted = (string) (($realm[$field] ?? '') ?: ($realm['password'] ?? ''));
                 $passwordField = !empty($realm[$field]) ? $field : 'password';
+                $usernameField = !empty($realm['override_username_' . $role]) ? 'override_username_' . $role : 'username';
+                $encryptedUsername = (string) ($realm[$usernameField] ?? '');
                 $id = (int) $realm['id'];
                 $this->add([
                     'DBDriver' => 'MySQLi',
                     'hostname' => (string) (($realm['override_hostname_' . $role] ?? '') ?: $realm['hostname']),
-                    'username' => (string) (($realm['override_username_' . $role] ?? '') ?: $realm['username']),
+                    'username' => fn (): string => ($this->decrypt)($encryptedUsername, $id, $usernameField),
                     'port' => (int) (($realm['override_port_' . $role] ?? 0) ?: 3306),
                     'database' => (string) ($realm[$role . '_database'] ?? ''),
                     'password' => fn (): string => ($this->decrypt)($encrypted, $id, $passwordField),
@@ -64,7 +66,9 @@ final class DatabaseBackupCatalog
         if (($config['DBDriver'] ?? '') !== 'MySQLi' || !empty($config['DSN']) || !empty($config['failover'])) {
             throw new RuntimeException('backup_connection_unsupported');
         }
-        if (is_callable($config['password'] ?? null)) $config['password'] = ($config['password'])();
+        foreach (['username', 'password'] as $field) {
+            if (is_callable($config[$field] ?? null)) $config[$field] = ($config[$field])();
+        }
         return $config;
     }
 }

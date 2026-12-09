@@ -448,8 +448,8 @@ final class InstallerController extends Controller
                     $input['console_password'],
                 );
             } catch (Throwable $exception) {
-                log_message('warning', 'Installer realm console probe failed without blocking realm setup: {message}', [
-                    'message' => $exception->getMessage(),
+                log_message('warning', 'Installer realm console probe failed without blocking realm setup: {type}', [
+                    'type' => get_debug_type($exception),
                 ]);
                 $consoleProbeFailed = true;
             }

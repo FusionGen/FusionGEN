@@ -170,9 +170,9 @@ final class RealmAdminController extends Controller
             $this->console->probe($realm);
             $session->setFlashdata('realm_message', $this->text('consoleTestSucceeded'));
         } catch (Throwable $exception) {
-            log_message('error', 'Realm console probe failed for realm {realm}: {message}', [
+            log_message('error', 'Realm console probe failed for realm {realm}: {type}', [
                 'realm' => $id,
-                'message' => $exception->getMessage(),
+                'type' => get_debug_type($exception),
             ]);
             $session->setFlashdata('realm_message', $this->text('consoleTestFailed'));
         }

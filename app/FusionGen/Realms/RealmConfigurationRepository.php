@@ -68,16 +68,16 @@ final class RealmConfigurationRepository
             'realm_name' => (string) ($realm['realmName'] ?? ''),
             'hostname' => (string) ($realm['hostname'] ?? ''),
             'char_hostname' => (string) ($realm['override_hostname_char'] ?: $realm['hostname'] ?? ''),
-            'char_username' => (string) ($realm['override_username_char'] ?: $realm['username'] ?? ''),
+            'char_username' => $this->credentials->decryptField($realm, $id, 'override_username_char', 'username'),
             'char_port' => (string) ($realm['override_port_char'] ?: '3306'),
             'char_database' => (string) ($realm['char_database'] ?? ''),
             'world_hostname' => (string) ($realm['override_hostname_world'] ?: $realm['hostname'] ?? ''),
-            'world_username' => (string) ($realm['override_username_world'] ?: $realm['username'] ?? ''),
+            'world_username' => $this->credentials->decryptField($realm, $id, 'override_username_world', 'username'),
             'world_port' => (string) ($realm['override_port_world'] ?: '3306'),
             'world_database' => (string) ($realm['world_database'] ?? ''),
             'cap' => (string) ($realm['cap'] ?? ''),
             'expansion' => (string) ($realm['expansion'] ?? '2'),
-            'console_username' => (string) ($realm['console_username'] ?? ''),
+            'console_username' => $this->credentials->decryptField($realm, $id, 'console_username'),
             'console_port' => (string) ($realm['console_port'] ?? ''),
             'emulator' => (string) ($realm['emulator'] ?? ''),
             'realm_port' => (string) ($realm['realm_port'] ?? ''),
@@ -134,20 +134,16 @@ final class RealmConfigurationRepository
         $values = [
             'realmName' => $input['realm_name'],
             'hostname' => $input['hostname'],
-            'username' => $input['char_username'],
             'char_database' => $input['char_database'],
             'world_database' => $input['world_database'],
             'cap' => (int) $input['cap'],
             'expansion' => (int) $input['expansion'],
-            'console_username' => $this->nullable($input['console_username']),
             'console_port' => $this->nullableInt($input['console_port']),
             'emulator' => $input['emulator'],
             'realm_port' => (int) $input['realm_port'],
             'override_port_world' => (int) $input['world_port'],
-            'override_username_world' => $input['world_username'],
             'override_hostname_world' => $input['world_hostname'],
             'override_port_char' => (int) $input['char_port'],
-            'override_username_char' => $input['char_username'],
             'override_hostname_char' => $input['char_hostname'],
         ];
         return $values;
@@ -171,6 +167,16 @@ final class RealmConfigurationRepository
                     ? null
                     : $this->credentials->encrypt($input[$field], $id, $column);
             }
+        }
+        foreach ([
+            'username' => 'char_username',
+            'override_username_char' => 'char_username',
+            'override_username_world' => 'world_username',
+            'console_username' => 'console_username',
+        ] as $column => $field) {
+            $values[$column] = $input[$field] === ''
+                ? null
+                : $this->credentials->encrypt($input[$field], $id, $column);
         }
 
         return $values;

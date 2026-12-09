@@ -23,7 +23,21 @@ The native realm registry reads the CMS `realms` table and creates separate CI4 
   owner permissions are persisted from valid native module manifests during
   the final locked installation step.
 * `RealmRegistry` reads realm descriptors. `RealmCharacterDatabase` and `RealmWorldDatabase` provide the corresponding game database access using explicit emulator definitions. There is no `get_instance()` fallback.
-* Realm database and console passwords are encrypted at rest with CI4 Encryption (OpenSSL AES-256-CTR plus SHA-512 authentication). The random 256-bit key lives only in ignored `app/Config/connections.php`; ciphertext is bound to its realm ID and column, and plaintext runtime fallback is rejected. The credential migration is irreversible by rollback and must be preceded by a database and key backup. Never log DSNs, passwords or console credentials.
+* Realm database and console usernames and passwords are encrypted at rest with CI4 Encryption (OpenSSL AES-256-CTR plus SHA-512 authentication). The random 256-bit key lives only in ignored `app/Config/connections.php`; ciphertext is bound to its realm ID and column, and plaintext runtime fallback is rejected. The credential migrations are irreversible by rollback and must be preceded by a database and key backup. Never log DSNs, usernames, passwords or console credentials.
+
+Migration `2026-12-09-000001` expands all four realm username columns to `TEXT`
+and encrypts existing nonempty values with the existing installation key. It
+validates already-encrypted values without encrypting them again. Installers,
+realm administration, game-database connections, console transport, and backup
+workers use the same field-bound cipher. Only the authorized realm edit form
+receives decrypted usernames; public realm descriptors and backup listings do
+not include them. Backups decrypt credentials only when resolving a target.
+
+The CMS and shared authentication connection credentials in non-public,
+Git-ignored `app/Config/connections.php` remain ordinary PHP configuration, not
+encrypted realm records. The key must be backed up securely with the database;
+copying that configuration also copies the installation key. A database-only
+disclosure is different from a compromise of both the database and this file.
 * Use CI4 connections, Query Builder, and repositories. Preserve raw SQL only when documented as emulator-specific and bind every value.
 * Migrate the CMS schema using CI4 migrations. Do not attempt to run game-server schemas through CMS migrations; their ownership remains with the selected emulator/server distribution.
 

@@ -28,7 +28,7 @@ final class DatabaseConnectionTester
 
             return DatabaseConnectionResult::connected();
         } catch (Throwable $exception) {
-            log_message('error', 'Installer database connection test failed: {message}', ['message' => $exception->getMessage()]);
+            log_message('error', 'Installer database connection test failed: {type}', ['type' => get_debug_type($exception)]);
 
             return DatabaseConnectionResult::failed($this->classify($exception));
         } finally {

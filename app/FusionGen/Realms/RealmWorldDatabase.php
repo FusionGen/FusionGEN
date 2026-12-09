@@ -63,7 +63,7 @@ final class RealmWorldDatabase
             return $this->connections[$identity] = $connection;
         } catch (Throwable $exception) {
             $this->rememberFailure($failureKey);
-            log_message('error', 'World database connection for realm {realm} failed: {message}', ['realm' => $realm->id, 'message' => $exception->getMessage()]);
+            log_message('error', 'World database connection for realm {realm} failed: {type}', ['realm' => $realm->id, 'type' => get_debug_type($exception)]);
 
             throw new RuntimeException('World database is unavailable.', 0, $exception);
         }
@@ -75,7 +75,10 @@ final class RealmWorldDatabase
         return [
             'DSN' => '',
             'hostname' => $this->overrideOrBase($realm, 'hostname'),
-            'username' => $this->overrideOrBase($realm, 'username'),
+            'username' => $this->requiredString(
+                $this->credentials->decryptField($realm, $realmId, 'override_username_world', 'username'),
+                'username',
+            ),
             'password' => $this->password($realm, $realmId, 'world'),
             'database' => $this->requiredString($realm['world_database'] ?? null, 'world database'),
             'DBDriver' => 'MySQLi',

@@ -82,7 +82,7 @@ final class V2UpgradeMigrator
         $class = 'App\\Database\\Migrations\\' . $short;
         $forge = Database::forge($this->target);
         $migration = match ($short) {
-            'EncryptRealmCredentials' => new $class($forge, $this->cipher()),
+            'EncryptRealmCredentials', 'EncryptRealmUsernames' => new $class($forge, $this->cipher()),
             'CreateDailyVisitorStatistics' => new $class($forge, base64_decode($this->key, true)),
             'RenameModModuleToGm' => new $class($forge, false),
             'RepairOwnerGroupMembership' => new $class($forge, 0),
