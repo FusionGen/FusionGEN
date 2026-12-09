@@ -34,21 +34,21 @@ $lang['totpRecoveryCodesRegeneratedSubject'] = 'New TOTP recovery codes were gen
 $lang['totpRecoveryCodesRegeneratedMessage'] = "A new set of TOTP recovery codes was generated at %s UTC.\n"
     . "IP address: %s\nDevice: %s\n\nAll previous recovery codes are now invalid. "
     . 'If this was not you, secure your account immediately.';
-$lang['adminPinCreatedSubject'] = 'Your ACP security PIN was created';
-$lang['adminPinCreatedMessage'] = "Your ACP security PIN was created at %s UTC.\n"
+$lang['adminPinCreatedSubject'] = 'Your ACP security password was created';
+$lang['adminPinCreatedMessage'] = "Your ACP security password was created at %s UTC.\n"
     . "IP address: %s\nDevice: %s\n\n"
     . 'If this was not you, change your account password and contact the site owner immediately.';
-$lang['adminPinChangedSubject'] = 'Your ACP security PIN was changed';
-$lang['adminPinChangedMessage'] = "Your ACP security PIN was changed at %s UTC.\n"
+$lang['adminPinChangedSubject'] = 'Your ACP security password was changed';
+$lang['adminPinChangedMessage'] = "Your ACP security password was changed at %s UTC.\n"
     . "IP address: %s\nDevice: %s\n\n"
     . 'If this was not you, change your account password and contact the site owner immediately.';
-$lang['adminPinResetSubject'] = 'Your ACP security PIN was reset';
-$lang['adminPinResetMessage'] = "Your ACP security PIN was reset at %s UTC.\n"
+$lang['adminPinResetSubject'] = 'Your ACP security password was reset';
+$lang['adminPinResetMessage'] = "Your ACP security password was reset at %s UTC.\n"
     . "IP address: %s\nDevice: %s\n\n"
     . 'If this was not you, change your account password and contact the site owner immediately.';
-$lang['adminPinResetByAdministratorSubject'] = 'Your ACP security PIN was reset by an administrator';
-$lang['adminPinResetByAdministratorMessage'] = "An administrator reset your ACP security PIN at %s UTC.\n"
-    . "Request IP: %s\nAdministrator device: %s\n\nYou must create a new PIN before accessing the ACP. "
+$lang['adminPinResetByAdministratorSubject'] = 'Your ACP security password was reset by an administrator';
+$lang['adminPinResetByAdministratorMessage'] = "An administrator reset your ACP security password at %s UTC.\n"
+    . "Request IP: %s\nAdministrator device: %s\n\nYou must create a new ACP password before accessing the ACP. "
     . 'If you did not expect this, contact the site owner immediately.';
 $lang['suspiciousPasswordAttemptsSubject'] = 'Suspicious password attempts were blocked';
 $lang['suspiciousPasswordAttemptsMessage'] = "Repeated failed password attempts were blocked at %s UTC.\n"

@@ -100,7 +100,7 @@ Keep these values ready:
 - world database connection for every realm;
 - emulator/core used by each realm;
 - optional SOAP or RA console details;
-- initial owner account and ACP PIN.
+- initial owner account and ACP password.
 
 ## 4. Writable paths
 
@@ -358,7 +358,9 @@ the security settings.
 ### Owner
 
 Select or create the initial owner according to the installer fields and set the
-personal 6–12 digit ACP PIN. Keep the account password and ACP PIN separate.
+separate ACP password with 8–128 characters (letters, numbers, spaces and symbols).
+Existing numeric PINs remain valid for unlocking until changed. Keep the account
+password and ACP password separate.
 
 ### Finish
 
@@ -389,7 +391,7 @@ After a successful installation:
 7. remove module-directory write access when ACP ZIP uploads are not used;
 8. test mail-based password recovery;
 9. configure and test the selected CAPTCHA provider;
-10. verify login, registration, UCP, ACP PIN, TOTP, realms, modules, themes,
+10. verify login, registration, UCP, ACP password, TOTP, realms, modules, themes,
     backups, and update checks;
 11. review logs for warnings without exposing them publicly;
 12. create and test an off-server backup.

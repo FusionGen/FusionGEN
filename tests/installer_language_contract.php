@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 $root = __DIR__ . '/../app/Language/';
 $required = [
+    'placeholderHost', 'placeholderUser', 'placeholderPassword',
+    'placeholderCmsDatabase', 'placeholderAuthDatabase', 'placeholderCharacterDatabase',
+    'placeholderWorldDatabase', 'placeholderSourceDatabase', 'placeholderOwnerUsername',
+    'placeholderAdminPassword', 'placeholderAdminPasswordConfirm', 'placeholderRealmHost',
+    'placeholderRealmName', 'placeholderConsoleUsername', 'placeholderConsolePassword',
+    'placeholderSiteTitle', 'placeholderSiteDescription',
     'databaseTitle', 'testSaveConnections', 'finishTitle', 'activateLock', 'installTitle', 'serverChecks',
     'ownerTitle', 'ownerExplanation', 'realmsTitle', 'schemaBeforeRealms', 'settingsTitle', 'saveSettings',
     'connectionCredentialsRejected', 'connectionDatabaseMissing', 'connectionDatabaseAccessDenied',

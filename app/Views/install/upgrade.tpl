@@ -38,15 +38,15 @@
                     <fieldset class="col-lg-4">
                         <legend class="h5">{if $prefix == 'source'}{lang('upgradeSource', 'installer')}{elseif $prefix == 'cms'}{lang('upgradeTarget', 'installer')}{else}{lang('authentication', 'installer')}{/if}</legend>
                         <label class="form-label" for="{$prefix}-host">{lang('host', 'installer')}</label>
-                        <input class="form-control mb-3" id="{$prefix}-host" name="{$prefix}_hostname" maxlength="253" required autocomplete="off">
+                        <input class="form-control mb-3" id="{$prefix}-host" name="{$prefix}_hostname" placeholder="{lang('placeholderHost', 'installer')}" maxlength="253" required autocomplete="off">
                         <label class="form-label" for="{$prefix}-port">{lang('port', 'installer')}</label>
                         <input class="form-control mb-3" id="{$prefix}-port" name="{$prefix}_port" value="3306" type="number" min="1" max="65535" required>
                         <label class="form-label" for="{$prefix}-db">{lang('database', 'installer')}</label>
-                        <input class="form-control mb-3" id="{$prefix}-db" name="{$prefix}_database" maxlength="64" required autocomplete="off">
+                        <input class="form-control mb-3" id="{$prefix}-db" name="{$prefix}_database" placeholder="{if $prefix == 'source'}{lang('placeholderSourceDatabase', 'installer')}{elseif $prefix == 'cms'}{lang('placeholderCmsDatabase', 'installer')}{else}{lang('placeholderAuthDatabase', 'installer')}{/if}" maxlength="64" required autocomplete="off">
                         <label class="form-label" for="{$prefix}-user">{lang('user', 'installer')}</label>
-                        <input class="form-control mb-3" id="{$prefix}-user" name="{$prefix}_username" maxlength="128" required autocomplete="off">
+                        <input class="form-control mb-3" id="{$prefix}-user" name="{$prefix}_username" placeholder="{lang('placeholderUser', 'installer')}" maxlength="128" required autocomplete="off">
                         <label class="form-label" for="{$prefix}-password">{lang('password', 'installer')}</label>
-                        <input class="form-control mb-3" id="{$prefix}-password" name="{$prefix}_password" type="password" maxlength="255" autocomplete="new-password">
+                        <input class="form-control mb-3" id="{$prefix}-password" name="{$prefix}_password" placeholder="{lang('placeholderPassword', 'installer')}" type="password" maxlength="255" autocomplete="new-password">
                     </fieldset>
                 {/foreach}
             </div>

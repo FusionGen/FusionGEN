@@ -257,9 +257,9 @@
                     <form action="{$adminPinChangeUrl}" method="post">
                         <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
                         <p><label>{$text.currentPassword}<input name="current_password" type="password" autocomplete="current-password" minlength="6" maxlength="{$passwordMaximumLength}" required></label></p>
-                        <p><label>{$text.currentAdminPin}<input name="current_pin" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]+" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
-                        <p><label>{$text.newAdminPin}<input name="new_pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
-                        <p><label>{$text.confirmAdminPin}<input name="new_pin_confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
+                        <p><label>{$text.currentAdminPin}<input name="current_pin" type="password" autocomplete="current-password" minlength="1" maxlength="{$adminPinMaximumLength}" required></label></p>
+                        <p><label>{$text.newAdminPin}<input name="new_pin" type="password" autocomplete="new-password" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
+                        <p><label>{$text.confirmAdminPin}<input name="new_pin_confirm" type="password" autocomplete="new-password" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
                         <button type="submit">{$text.changeAdminPin}</button>
                     </form>
 
@@ -270,8 +270,8 @@
                             <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
                             <p><label>{$text.currentPassword}<input name="current_password" type="password" autocomplete="current-password" minlength="6" maxlength="{$passwordMaximumLength}" required></label></p>
                             <p><label>{$text.totpCode}<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{literal}{6}{/literal}" maxlength="6"></label></p>
-                            <p><label>{$text.newAdminPin}<input name="new_pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
-                            <p><label>{$text.confirmAdminPin}<input name="new_pin_confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
+                            <p><label>{$text.newAdminPin}<input name="new_pin" type="password" autocomplete="new-password" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
+                            <p><label>{$text.confirmAdminPin}<input name="new_pin_confirm" type="password" autocomplete="new-password" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required></label></p>
                             <button type="submit">{$text.resetAdminPin}</button>
                         </form>
                     </details>

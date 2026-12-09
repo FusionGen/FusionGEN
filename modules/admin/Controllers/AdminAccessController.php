@@ -96,15 +96,13 @@ final class AdminAccessController extends Controller
         $principal = $context['principal'];
         $configured = $this->pins->isConfigured($principal);
         $input = [
-            'pin' => trim((string) $this->request->getPost('pin')),
-            'pin_confirm' => trim((string) $this->request->getPost('pin_confirm')),
+            'pin' => (string) $this->request->getPost('pin'),
+            'pin_confirm' => (string) $this->request->getPost('pin_confirm'),
             'current_password' => (string) $this->request->getPost('current_password'),
             'code' => trim((string) $this->request->getPost('code')),
         ];
         $rules = [
-            'pin' => 'required|regex_match[/^[0-9]{'
-                . $this->configuration->minimumPinLength . ','
-                . $this->configuration->maximumPinLength . '}$/D]',
+            'pin' => $this->configuration->credentialRules(!$configured),
         ];
         if (!$configured) {
             $rules['pin_confirm'] = 'required|matches[pin]';
@@ -167,7 +165,7 @@ final class AdminAccessController extends Controller
             'admin',
             'security',
             $configured ? 'admin_pin_verified' : 'admin_pin_created',
-            $configured ? 'ACP PIN verified.' : 'ACP PIN created.',
+            $configured ? 'ACP password verified.' : 'ACP password created.',
             [],
             userId: $principal->accountId,
             ip: $ip,
@@ -257,7 +255,7 @@ final class AdminAccessController extends Controller
                 'csrfHash' => csrf_hash(),
                 'errors' => $errors,
                 'hasErrors' => $errors !== [],
-                'pinMinimumLength' => $this->configuration->minimumPinLength,
+                'pinMinimumLength' => $configured ? 1 : $this->configuration->minimumPinLength,
                 'pinMaximumLength' => $this->configuration->maximumPinLength,
                 'passwordMaximumLength' => $this->passwordPolicy->maximumLength(),
                 'text' => $this->text(),
@@ -295,7 +293,8 @@ final class AdminAccessController extends Controller
         return [
             'pin' => [
                 'required' => (string) lang('Admin.adminPinInvalid'),
-                'regex_match' => (string) lang('Admin.adminPinInvalid'),
+                'min_length' => (string) lang('Admin.adminPinInvalid'),
+                'max_length' => (string) lang('Admin.adminPinInvalid'),
             ],
             'pin_confirm' => [
                 'required' => (string) lang('Admin.adminPinMismatch'),

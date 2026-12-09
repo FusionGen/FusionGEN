@@ -23,7 +23,7 @@
             </label>
             <label class="form-group admin-field">
                 <span>{$text.adminPin}</span>
-                <input name="admin_pin" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]+" minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" required>
+                <input name="admin_pin" type="password" autocomplete="current-password" minlength="1" maxlength="{$adminPinMaximumLength}" required>
             </label>
             <label class="form-group admin-field">
                 <span>{$text.totpCode}</span>

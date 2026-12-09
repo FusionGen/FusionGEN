@@ -112,21 +112,21 @@ $lang['permissionChangeExpansion'] = 'Permite „Modificare expansiune” în Pa
 
 $lang['permissionUseStaffAvatars'] = 'Permite „Utilizare echipă avatare” în Panou utilizator.';
 
-$lang['adminPinHeading'] = 'PIN de securitate ACP';
-$lang['adminPinDescription'] = 'Schimbă PIN-ul personal de administrare sau resetează-l după verificarea contului.';
-$lang['currentAdminPin'] = 'PIN ACP actual';
-$lang['newAdminPin'] = 'PIN ACP nou';
-$lang['confirmAdminPin'] = 'Confirmă noul PIN ACP';
-$lang['changeAdminPin'] = 'Schimbă PIN-ul ACP';
-$lang['forgotAdminPin'] = 'Ai uitat PIN-ul ACP?';
+$lang['adminPinHeading'] = 'Parolă de securitate ACP';
+$lang['adminPinDescription'] = 'Schimbă parola personală de administrare sau reseteaz-o după verificarea contului.';
+$lang['currentAdminPin'] = 'Parola ACP actuală';
+$lang['newAdminPin'] = 'Parolă ACP nouă';
+$lang['confirmAdminPin'] = 'Confirmă noua parolă ACP';
+$lang['changeAdminPin'] = 'Schimbă parola ACP';
+$lang['forgotAdminPin'] = 'Ai uitat parola ACP?';
 $lang['forgotAdminPinDescription'] = 'Confirmă parola contului. Dacă TOTP este activ, introdu și codul actual.';
-$lang['resetAdminPin'] = 'Verifică și setează PIN-ul nou';
-$lang['adminPinFirstAccess'] = 'PIN-ul personal va fi creat când deschizi prima pagină pentru care ai permisiune ACP.';
-$lang['adminPinNotConfigured'] = 'Acest cont nu are un PIN ACP configurat.';
-$lang['adminPinChanged'] = 'PIN-ul ACP a fost schimbat. Autentifică-te din nou pentru a continua.';
-$lang['adminPinInvalid'] = 'PIN-ul ACP trebuie să conțină între 6 și 12 cifre.';
-$lang['adminPinMismatch'] = 'PIN-urile ACP nu corespund.';
-$lang['adminPinVerificationFailed'] = 'Parola, PIN-ul ACP sau codul TOTP este incorect.';
+$lang['resetAdminPin'] = 'Verifică și setează parola nouă';
+$lang['adminPinFirstAccess'] = 'Parola ACP personală va fi creată când deschizi prima pagină pentru care ai permisiune ACP.';
+$lang['adminPinNotConfigured'] = 'Acest cont nu are o parolă ACP configurată.';
+$lang['adminPinChanged'] = 'Parola ACP a fost schimbată. Autentifică-te din nou pentru a continua.';
+$lang['adminPinInvalid'] = 'Parolele ACP noi trebuie să conțină între 8 și 128 de caractere. PIN-urile existente rămân valabile pentru deblocare.';
+$lang['adminPinMismatch'] = 'Parolele ACP nu corespund.';
+$lang['adminPinVerificationFailed'] = 'Parola contului, parola ACP sau codul TOTP este incorect.';
 
 $lang['permissionManageMenu'] = 'Gestionează navigarea dinamică UCP.';
 $lang['adminSection'] = 'Panou utilizator';

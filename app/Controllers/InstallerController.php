@@ -540,21 +540,20 @@ final class InstallerController extends Controller
 
         $input = [
             'username' => trim((string) $this->request->getPost('username')),
-            'admin_pin' => trim((string) $this->request->getPost('admin_pin')),
-            'admin_pin_confirm' => trim((string) $this->request->getPost('admin_pin_confirm')),
+            'admin_pin' => (string) $this->request->getPost('admin_pin'),
+            'admin_pin_confirm' => (string) $this->request->getPost('admin_pin_confirm'),
         ];
         $adminSecurity = config(AdminSecurity::class);
         $this->rememberInput('owner', ['username' => $input['username']]);
         if (!$this->validateData($input, [
             'username' => 'required|alpha_numeric|min_length[4]|max_length[32]',
-            'admin_pin' => 'required|regex_match[/^[0-9]{'
-                . $adminSecurity->minimumPinLength . ','
-                . $adminSecurity->maximumPinLength . '}$/D]',
+            'admin_pin' => $adminSecurity->credentialRules(),
             'admin_pin_confirm' => 'required|matches[admin_pin]',
         ], [
             'admin_pin' => [
                 'required' => (string) lang('Installer.adminPinInvalid'),
-                'regex_match' => (string) lang('Installer.adminPinInvalid'),
+                'min_length' => (string) lang('Installer.adminPinInvalid'),
+                'max_length' => (string) lang('Installer.adminPinInvalid'),
             ],
             'admin_pin_confirm' => [
                 'required' => (string) lang('Installer.adminPinMismatch'),

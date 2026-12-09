@@ -52,12 +52,12 @@
                 {/if}
                 <label class="form-group admin-access-field">
                     <span>{$text.adminPin}</span>
-                    <input class="form-control" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]+" minlength="{$pinMinimumLength}" maxlength="{$pinMaximumLength}" required autofocus>
+                    <input class="form-control" name="pin" type="password" autocomplete="{if $configured}current-password{else}new-password{/if}" minlength="{$pinMinimumLength}" maxlength="{$pinMaximumLength}" required autofocus>
                 </label>
                 {if !$configured}
                     <label class="form-group admin-access-field">
                         <span>{$text.adminPinConfirm}</span>
-                        <input class="form-control" name="pin_confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" minlength="{$pinMinimumLength}" maxlength="{$pinMaximumLength}" required>
+                        <input class="form-control" name="pin_confirm" type="password" autocomplete="new-password" minlength="{$pinMinimumLength}" maxlength="{$pinMaximumLength}" required>
                     </label>
                 {/if}
                 <button class="btn btn-primary admin-access-submit" type="submit">

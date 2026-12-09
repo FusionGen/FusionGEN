@@ -201,16 +201,14 @@ final class AccountAdminController extends Controller
         }
         $input = [
             'current_password' => (string) $this->request->getPost('current_password'),
-            'admin_pin' => trim((string) $this->request->getPost('admin_pin')),
+            'admin_pin' => (string) $this->request->getPost('admin_pin'),
             'confirm' => trim((string) $this->request->getPost('confirm')),
             'code' => trim((string) $this->request->getPost('code')),
         ];
         if (!$this->validateData($input, [
             'current_password' => 'required|min_length[6]|max_length['
                 . $this->passwordPolicy->maximumLength() . ']',
-            'admin_pin' => 'required|regex_match[/^[0-9]{'
-                . $this->adminSecurity->minimumPinLength . ','
-                . $this->adminSecurity->maximumPinLength . '}$/D]',
+            'admin_pin' => $this->adminSecurity->credentialRules(false),
             'confirm' => 'required|in_list[reset]',
             'code' => 'permit_empty|regex_match[/^[0-9]{6}$/D]',
         ])) {

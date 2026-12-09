@@ -127,11 +127,11 @@ $lang['language_es'] = 'Español';
 $lang['language_ro'] = 'Română';
 $lang['language_de'] = 'Deutsch';
 
-$lang['adminPin'] = 'PIN ACP du propriétaire';
-$lang['adminPinConfirm'] = 'Confirmer le PIN ACP du propriétaire';
-$lang['adminPinHelp'] = 'Utilise 6 à 12 chiffres. Ce PIN personnel protège l’accès à l’administration.';
-$lang['adminPinInvalid'] = 'Le PIN ACP doit contenir entre 6 et 12 chiffres.';
-$lang['adminPinMismatch'] = 'Les PIN ACP ne correspondent pas.';
+$lang['adminPin'] = 'Mot de passe ACP du propriétaire';
+$lang['adminPinConfirm'] = 'Confirmer le mot de passe ACP du propriétaire';
+$lang['adminPinHelp'] = 'Utilise un mot de passe distinct de 8 à 128 caractères. Lettres, chiffres, espaces et caractères spéciaux sont acceptés.';
+$lang['adminPinInvalid'] = 'Les nouveaux mots de passe ACP doivent contenir entre 8 et 128 caractères. Les anciens codes PIN restent valables pour le déverrouillage.';
+$lang['adminPinMismatch'] = 'Les mots de passe ACP ne correspondent pas.';
 
 $lang['schemaIssuesHeading'] = 'Le royaume a été enregistré avec des avertissements de compatibilité du schéma.';
 $lang['schemaCompatible'] = 'L’émulateur sélectionné correspond aux schémas des bases personnages et monde.';
@@ -190,5 +190,23 @@ $lang['upgradePhase_balances'] = 'Vérification des soldes';
 $lang['upgradePhase_ready'] = 'Vérifié';
 $lang['upgradePhase_activated'] = 'Activé';
 $lang['upgradePhase_failed'] = 'Arrêté';
+
+$lang['placeholderHost'] = 'p. ex. localhost ou db.example.com';
+$lang['placeholderUser'] = 'p. ex. cms_user';
+$lang['placeholderPassword'] = 'Mot de passe de la base de données';
+$lang['placeholderCmsDatabase'] = 'p. ex. fusiongen';
+$lang['placeholderAuthDatabase'] = 'p. ex. auth';
+$lang['placeholderCharacterDatabase'] = 'p. ex. characters';
+$lang['placeholderWorldDatabase'] = 'p. ex. world';
+$lang['placeholderSourceDatabase'] = 'p. ex. fusiongen_v2_copy';
+$lang['placeholderOwnerUsername'] = 'Nom d’un compte de jeu existant';
+$lang['placeholderAdminPassword'] = '8–128 caractères ; lettres, chiffres et symboles';
+$lang['placeholderAdminPasswordConfirm'] = 'Répète ton mot de passe ACP';
+$lang['placeholderRealmHost'] = 'p. ex. realm.example.com';
+$lang['placeholderRealmName'] = 'p. ex. Mon royaume';
+$lang['placeholderConsoleUsername'] = 'Nom du compte console';
+$lang['placeholderConsolePassword'] = 'Mot de passe du compte console';
+$lang['placeholderSiteTitle'] = 'p. ex. Ma communauté';
+$lang['placeholderSiteDescription'] = 'Une courte présentation de ta communauté';
 
 return $lang;

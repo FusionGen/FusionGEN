@@ -15,7 +15,7 @@ final class AdminPinResetOwner extends BaseCommand
     protected $group = 'FusionGEN';
     protected $name = 'admin-pin:reset-owner';
     protected $usage = 'admin-pin:reset-owner';
-    protected $description = 'Invalidate the owner ACP PIN and all owner sessions.';
+    protected $description = 'Invalidate the owner ACP password and all owner sessions.';
 
     public function run(array $params)
     {
@@ -32,7 +32,7 @@ final class AdminPinResetOwner extends BaseCommand
         }
         $expected = 'RESET ' . $ownerId;
         $confirmation = CLI::prompt(
-            'Type "' . $expected . '" to invalidate the owner ACP PIN',
+            'Type "' . $expected . '" to invalidate the owner ACP password',
         );
         if (!hash_equals($expected, $confirmation)) {
             CLI::error('Confirmation did not match. Nothing was changed.');
@@ -50,17 +50,17 @@ final class AdminPinResetOwner extends BaseCommand
                 'admin',
                 'security',
                 'owner_admin_pin_cli_reset',
-                'The owner ACP PIN was invalidated through the local CLI.',
+                'The owner ACP password was invalidated through the local CLI.',
                 ['target_account_id' => $ownerId],
             );
         } catch (Throwable $exception) {
-            CLI::error('The owner ACP PIN could not be reset: ' . $exception->getMessage());
+            CLI::error('The owner ACP password could not be reset: ' . $exception->getMessage());
 
             return EXIT_ERROR;
         }
 
         CLI::write(
-            'Owner ACP PIN invalidated. A new PIN is required on the next ACP visit.',
+            'Owner ACP password invalidated. A new ACP password is required on the next ACP visit.',
             'green',
         );
 

@@ -6,13 +6,16 @@ namespace FusionGen\Administration;
 
 use RuntimeException;
 
-/** Hashes the low-entropy PIN together with the installation secret. */
+/**
+ * Hashes ACP passwords (and legacy PINs) with the installation secret.
+ * HMAC preserves the complete input even with bcrypt's 72-byte input limit.
+ */
 final class AdminPinHasher
 {
     public function __construct(private readonly string $secret)
     {
         if (strlen($secret) < 32) {
-            throw new RuntimeException('The ACP PIN pepper is unavailable.');
+            throw new RuntimeException('The ACP password pepper is unavailable.');
         }
     }
 
@@ -20,7 +23,7 @@ final class AdminPinHasher
     {
         $hash = password_hash($this->peppered($pin), $this->algorithm());
         if (!is_string($hash)) {
-            throw new RuntimeException('The ACP PIN could not be hashed.');
+            throw new RuntimeException('The ACP password could not be hashed.');
         }
 
         return $hash;

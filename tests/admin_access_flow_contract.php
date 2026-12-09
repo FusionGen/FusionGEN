@@ -167,8 +167,8 @@ $data = [
     'scriptUrl' => '/assets/modules/admin/js/access.js',
     'csrfName' => 'csrf_test',
     'csrfHash' => 'safe-token',
-    'pinMinimumLength' => 6,
-    'pinMaximumLength' => 12,
+    'pinMinimumLength' => 8,
+    'pinMaximumLength' => 128,
     'passwordMaximumLength' => 16,
     'homeUrl' => '/',
     'text' => [
@@ -191,7 +191,7 @@ try {
     $smarty->assign($data + ['configured' => false]);
     $setup = $smarty->fetch('access.tpl');
     $smarty->clearAllAssign();
-    $smarty->assign($data + ['configured' => true]);
+    $smarty->assign(array_replace($data, ['configured' => true, 'pinMinimumLength' => 1]));
     $unlock = $smarty->fetch('access.tpl');
 } finally {
     foreach (glob($compileDirectory . DIRECTORY_SEPARATOR . '*') ?: [] as $file) {
@@ -212,7 +212,18 @@ foreach (['name="current_password"', 'name="pin_confirm"', 'name="code"'] as $fi
         throw new RuntimeException('The returning ACP PIN form exposes a setup-only field: ' . $field);
     }
 }
-foreach ([$setup, $unlock] as $page) {
+foreach ([[$setup, 8, 'new-password'], [$unlock, 1, 'current-password']] as [$page, $minimum, $autocomplete]) {
+    $document = new DOMDocument();
+    @$document->loadHTML($page);
+    $xpath = new DOMXPath($document);
+    $credential = $xpath->query('//input[@name="pin"]')->item(0);
+    if (!$credential instanceof DOMElement || $credential->hasAttribute('pattern')
+        || $credential->hasAttribute('inputmode')
+        || $credential->getAttribute('minlength') !== (string) $minimum
+        || $credential->getAttribute('maxlength') !== '128'
+        || $credential->getAttribute('autocomplete') !== $autocomplete) {
+        throw new RuntimeException('ACP setup and legacy unlock forms have inconsistent password constraints.');
+    }
     foreach (['data-token-url="/admin/access/token"', 'data-account-id="7"',
         'data-access-error', '<script src="/assets/modules/admin/js/access.js" defer>'] as $expected) {
         if (!str_contains($page, $expected)) {

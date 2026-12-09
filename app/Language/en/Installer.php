@@ -127,11 +127,11 @@ $lang['language_es'] = 'Español';
 $lang['language_ro'] = 'Română';
 $lang['language_de'] = 'Deutsch';
 
-$lang['adminPin'] = 'Owner ACP PIN';
-$lang['adminPinConfirm'] = 'Confirm owner ACP PIN';
-$lang['adminPinHelp'] = 'Use 6 to 12 digits. This personal PIN protects access to the administration panel.';
-$lang['adminPinInvalid'] = 'The ACP PIN must contain 6 to 12 digits.';
-$lang['adminPinMismatch'] = 'The ACP PINs do not match.';
+$lang['adminPin'] = 'Owner ACP password';
+$lang['adminPinConfirm'] = 'Confirm owner ACP password';
+$lang['adminPinHelp'] = 'Use a separate password with 8 to 128 characters. Letters, numbers, spaces and special characters are supported.';
+$lang['adminPinInvalid'] = 'Use 8 to 128 characters for a new ACP password. Existing PINs remain valid for unlocking.';
+$lang['adminPinMismatch'] = 'The ACP passwords do not match.';
 
 $lang['schemaIssuesHeading'] = 'The realm was saved with schema compatibility warnings.';
 $lang['schemaCompatible'] = 'The selected emulator matches the character and world database schemas.';
@@ -190,5 +190,23 @@ $lang['upgradePhase_balances'] = 'Checking balances';
 $lang['upgradePhase_ready'] = 'Verified';
 $lang['upgradePhase_activated'] = 'Activated';
 $lang['upgradePhase_failed'] = 'Stopped';
+
+$lang['placeholderHost'] = 'e.g. localhost or db.example.com';
+$lang['placeholderUser'] = 'e.g. cms_user';
+$lang['placeholderPassword'] = 'Database password';
+$lang['placeholderCmsDatabase'] = 'e.g. fusiongen';
+$lang['placeholderAuthDatabase'] = 'e.g. auth';
+$lang['placeholderCharacterDatabase'] = 'e.g. characters';
+$lang['placeholderWorldDatabase'] = 'e.g. world';
+$lang['placeholderSourceDatabase'] = 'e.g. fusiongen_v2_copy';
+$lang['placeholderOwnerUsername'] = 'Existing game account username';
+$lang['placeholderAdminPassword'] = '8–128 characters; letters, numbers and symbols';
+$lang['placeholderAdminPasswordConfirm'] = 'Repeat your ACP password';
+$lang['placeholderRealmHost'] = 'e.g. realm.example.com';
+$lang['placeholderRealmName'] = 'e.g. My Realm';
+$lang['placeholderConsoleUsername'] = 'Console account username';
+$lang['placeholderConsolePassword'] = 'Console account password';
+$lang['placeholderSiteTitle'] = 'e.g. My Community';
+$lang['placeholderSiteDescription'] = 'A short introduction to your community';
 
 return $lang;

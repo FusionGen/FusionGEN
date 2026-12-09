@@ -112,21 +112,21 @@ $lang['permissionChangeExpansion'] = 'Autorise « Modification extension » dans
 
 $lang['permissionUseStaffAvatars'] = 'Autorise « Utiliser équipe avatars » dans Espace utilisateur.';
 
-$lang['adminPinHeading'] = 'PIN de sécurité ACP';
-$lang['adminPinDescription'] = 'Modifie ton PIN d’administration personnel ou réinitialise-le après vérification du compte.';
-$lang['currentAdminPin'] = 'PIN ACP actuel';
-$lang['newAdminPin'] = 'Nouveau PIN ACP';
-$lang['confirmAdminPin'] = 'Confirmer le nouveau PIN ACP';
-$lang['changeAdminPin'] = 'Modifier le PIN ACP';
-$lang['forgotAdminPin'] = 'PIN ACP oublié ?';
+$lang['adminPinHeading'] = 'Mot de passe de sécurité ACP';
+$lang['adminPinDescription'] = 'Modifie ton mot de passe d’administration personnel ou réinitialise-le après vérification du compte.';
+$lang['currentAdminPin'] = 'Mot de passe ACP actuel';
+$lang['newAdminPin'] = 'Nouveau mot de passe ACP';
+$lang['confirmAdminPin'] = 'Confirmer le nouveau mot de passe ACP';
+$lang['changeAdminPin'] = 'Modifier le mot de passe ACP';
+$lang['forgotAdminPin'] = 'Mot de passe ACP oublié ?';
 $lang['forgotAdminPinDescription'] = 'Confirme le mot de passe du compte. Si TOTP est actif, saisis aussi le code actuel.';
-$lang['resetAdminPin'] = 'Vérifier et définir le nouveau PIN';
-$lang['adminPinFirstAccess'] = 'Ton PIN personnel sera créé lors du premier accès à une page pour laquelle tu as une permission ACP.';
-$lang['adminPinNotConfigured'] = 'Aucun PIN ACP n’est configuré pour ce compte.';
-$lang['adminPinChanged'] = 'Ton PIN ACP a été modifié. Reconnecte-toi pour continuer.';
-$lang['adminPinInvalid'] = 'Le PIN ACP doit contenir entre 6 et 12 chiffres.';
-$lang['adminPinMismatch'] = 'Les PIN ACP ne correspondent pas.';
-$lang['adminPinVerificationFailed'] = 'Le mot de passe, le PIN ACP ou le code TOTP est incorrect.';
+$lang['resetAdminPin'] = 'Vérifier et définir le nouveau mot de passe';
+$lang['adminPinFirstAccess'] = 'Ton mot de passe ACP sera créé lors du premier accès à une page pour laquelle tu as une permission ACP.';
+$lang['adminPinNotConfigured'] = 'Aucun mot de passe ACP n’est configuré pour ce compte.';
+$lang['adminPinChanged'] = 'Ton mot de passe ACP a été modifié. Reconnecte-toi pour continuer.';
+$lang['adminPinInvalid'] = 'Les nouveaux mots de passe ACP doivent contenir entre 8 et 128 caractères. Les anciens codes PIN restent valables pour le déverrouillage.';
+$lang['adminPinMismatch'] = 'Les mots de passe ACP ne correspondent pas.';
+$lang['adminPinVerificationFailed'] = 'Le mot de passe du compte, le mot de passe ACP ou le code TOTP est incorrect.';
 
 $lang['permissionManageMenu'] = 'Gérer la navigation dynamique de l’UCP.';
 $lang['adminSection'] = 'Espace utilisateur';

@@ -84,7 +84,7 @@
                                 <div class="row g-3">
                                     <div class="col-md-8">
                                         <label class="form-label" for="{$databaseType}-hostname">{lang('host', 'installer')}</label>
-                                        <input class="form-control" id="{$databaseType}-hostname" name="{$databaseType}_hostname" value="{$input[$hostnameField]}" autocomplete="off" required maxlength="253">
+                                        <input class="form-control" id="{$databaseType}-hostname" name="{$databaseType}_hostname" placeholder="{lang('placeholderHost', 'installer')}" value="{$input[$hostnameField]}" autocomplete="off" required maxlength="253">
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label" for="{$databaseType}-port">{lang('port', 'installer')}</label>
@@ -92,15 +92,15 @@
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label" for="{$databaseType}-username">{lang('user', 'installer')}</label>
-                                        <input class="form-control" id="{$databaseType}-username" name="{$databaseType}_username" value="{$input[$usernameField]}" autocomplete="off" required maxlength="128">
+                                        <input class="form-control" id="{$databaseType}-username" name="{$databaseType}_username" placeholder="{lang('placeholderUser', 'installer')}" value="{$input[$usernameField]}" autocomplete="off" required maxlength="128">
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label" for="{$databaseType}-password">{lang('password', 'installer')}</label>
-                                        <input class="form-control" id="{$databaseType}-password" name="{$databaseType}_password" type="password" value="{$input[$passwordField]}" autocomplete="new-password" maxlength="255">
+                                        <input class="form-control" id="{$databaseType}-password" name="{$databaseType}_password" placeholder="{lang('placeholderPassword', 'installer')}" type="password" value="{$input[$passwordField]}" autocomplete="new-password" maxlength="255">
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label" for="{$databaseType}-database">{lang('database', 'installer')}</label>
-                                        <input class="form-control" id="{$databaseType}-database" name="{$databaseType}_database" value="{$input[$databaseField]}" autocomplete="off" required maxlength="128">
+                                        <input class="form-control" id="{$databaseType}-database" name="{$databaseType}_database" placeholder="{if $databaseType == 'char'}{lang('placeholderCharacterDatabase', 'installer')}{else}{lang('placeholderWorldDatabase', 'installer')}{/if}" value="{$input[$databaseField]}" autocomplete="off" required maxlength="128">
                                     </div>
                                 </div>
                             </div>
@@ -133,12 +133,12 @@
                 <div class="row g-3">
                     <div class="col-12">
                         <label class="form-label" for="realm-hostname">{lang('realmHost', 'installer')}</label>
-                        <input class="form-control" id="realm-hostname" name="hostname" value="{$input.hostname}" autocomplete="off" required maxlength="253">
+                        <input class="form-control" id="realm-hostname" name="hostname" placeholder="{lang('placeholderRealmHost', 'installer')}" value="{$input.hostname}" autocomplete="off" required maxlength="253">
                         <div class="form-text">{lang('realmHostHelp', 'installer')}</div>
                     </div>
                     <div class="col-lg-6">
                         <label class="form-label" for="realm-name">{lang('realmName', 'installer')}</label>
-                        <input class="form-control" id="realm-name" name="realm_name" value="{$input.realm_name}" required maxlength="255">
+                        <input class="form-control" id="realm-name" name="realm_name" placeholder="{lang('placeholderRealmName', 'installer')}" value="{$input.realm_name}" required maxlength="255">
                     </div>
                     <div class="col-lg-6">
                         <label class="form-label" for="realm-emulator">{lang('emulator', 'installer')}</label>
@@ -180,11 +180,11 @@
                 <div class="row g-3">
                     <div class="col-md-5">
                         <label class="form-label" for="console-username">{lang('consoleUser', 'installer')}</label>
-                        <input class="form-control" id="console-username" name="console_username" value="{$input.console_username}" autocomplete="off" maxlength="128">
+                        <input class="form-control" id="console-username" name="console_username" placeholder="{lang('placeholderConsoleUsername', 'installer')}" value="{$input.console_username}" autocomplete="off" maxlength="128">
                     </div>
                     <div class="col-md-5">
                         <label class="form-label" for="console-password">{lang('consolePassword', 'installer')}</label>
-                        <input class="form-control" id="console-password" name="console_password" type="password" value="{$input.console_password}" autocomplete="new-password" maxlength="255">
+                        <input class="form-control" id="console-password" name="console_password" placeholder="{lang('placeholderConsolePassword', 'installer')}" type="password" value="{$input.console_password}" autocomplete="new-password" maxlength="255">
                     </div>
                     <div class="col-md-2">
                         <label class="form-label" for="console-port">{lang('consolePort', 'installer')}</label>

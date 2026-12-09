@@ -127,11 +127,11 @@ $lang['language_es'] = 'Español';
 $lang['language_ro'] = 'Română';
 $lang['language_de'] = 'Deutsch';
 
-$lang['adminPin'] = 'PIN ACP del propietario';
-$lang['adminPinConfirm'] = 'Confirmar PIN ACP del propietario';
-$lang['adminPinHelp'] = 'Usa entre 6 y 12 dígitos. Este PIN personal protege el acceso a la administración.';
-$lang['adminPinInvalid'] = 'El PIN ACP debe contener entre 6 y 12 dígitos.';
-$lang['adminPinMismatch'] = 'Los PIN ACP no coinciden.';
+$lang['adminPin'] = 'Contraseña ACP del propietario';
+$lang['adminPinConfirm'] = 'Confirmar contraseña ACP del propietario';
+$lang['adminPinHelp'] = 'Usa una contraseña independiente de 8 a 128 caracteres. Se admiten letras, números, espacios y caracteres especiales.';
+$lang['adminPinInvalid'] = 'Las contraseñas ACP nuevas deben contener entre 8 y 128 caracteres. Los PIN existentes siguen siendo válidos para desbloquear.';
+$lang['adminPinMismatch'] = 'Las contraseñas ACP no coinciden.';
 
 $lang['schemaIssuesHeading'] = 'El reino se guardó con advertencias de compatibilidad del esquema.';
 $lang['schemaCompatible'] = 'El emulador seleccionado coincide con los esquemas de las bases de personajes y mundo.';
@@ -190,5 +190,23 @@ $lang['upgradePhase_balances'] = 'Verificando saldos';
 $lang['upgradePhase_ready'] = 'Verificado';
 $lang['upgradePhase_activated'] = 'Activado';
 $lang['upgradePhase_failed'] = 'Detenido';
+
+$lang['placeholderHost'] = 'p. ej. localhost o db.example.com';
+$lang['placeholderUser'] = 'p. ej. cms_user';
+$lang['placeholderPassword'] = 'Contraseña de la base de datos';
+$lang['placeholderCmsDatabase'] = 'p. ej. fusiongen';
+$lang['placeholderAuthDatabase'] = 'p. ej. auth';
+$lang['placeholderCharacterDatabase'] = 'p. ej. characters';
+$lang['placeholderWorldDatabase'] = 'p. ej. world';
+$lang['placeholderSourceDatabase'] = 'p. ej. fusiongen_v2_copy';
+$lang['placeholderOwnerUsername'] = 'Usuario de una cuenta de juego existente';
+$lang['placeholderAdminPassword'] = '8–128 caracteres; letras, números y símbolos';
+$lang['placeholderAdminPasswordConfirm'] = 'Repite tu contraseña ACP';
+$lang['placeholderRealmHost'] = 'p. ej. realm.example.com';
+$lang['placeholderRealmName'] = 'p. ej. Mi reino';
+$lang['placeholderConsoleUsername'] = 'Usuario de la cuenta de consola';
+$lang['placeholderConsolePassword'] = 'Contraseña de la cuenta de consola';
+$lang['placeholderSiteTitle'] = 'p. ej. Mi comunidad';
+$lang['placeholderSiteDescription'] = 'Una breve presentación de tu comunidad';
 
 return $lang;

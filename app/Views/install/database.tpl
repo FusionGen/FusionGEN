@@ -33,7 +33,7 @@
                         <div class="row g-3">
                             <div class="col-md-8">
                                 <label class="form-label" for="{$prefix}-hostname">{lang('host', 'installer')}</label>
-                                <input class="form-control" id="{$prefix}-hostname" name="{$prefix}_hostname" value="{$connection.hostname}" autocomplete="off" required maxlength="253">
+                                <input class="form-control" id="{$prefix}-hostname" name="{$prefix}_hostname" placeholder="{lang('placeholderHost', 'installer')}" value="{$connection.hostname}" autocomplete="off" required maxlength="253">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label" for="{$prefix}-port">{lang('port', 'installer')}</label>
@@ -41,18 +41,18 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label" for="{$prefix}-username">{lang('user', 'installer')}</label>
-                                <input class="form-control" id="{$prefix}-username" name="{$prefix}_username" value="{$connection.username}" autocomplete="off" required maxlength="128">
+                                <input class="form-control" id="{$prefix}-username" name="{$prefix}_username" placeholder="{lang('placeholderUser', 'installer')}" value="{$connection.username}" autocomplete="off" required maxlength="128">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label" for="{$prefix}-password">{lang('password', 'installer')}</label>
-                                <input class="form-control" id="{$prefix}-password" name="{$prefix}_password" type="password" value="{$connection.password}" autocomplete="new-password" maxlength="255" aria-describedby="{$prefix}-password-help">
+                                <input class="form-control" id="{$prefix}-password" name="{$prefix}_password" placeholder="{lang('placeholderPassword', 'installer')}" type="password" value="{$connection.password}" autocomplete="new-password" maxlength="255" aria-describedby="{$prefix}-password-help">
                             </div>
                             <div class="col-12">
                                 <small class="form-text" id="{$prefix}-password-help">{lang('passwordOptional', 'installer')}</small>
                             </div>
                             <div class="col-12">
                                 <label class="form-label" for="{$prefix}-database">{lang('database', 'installer')}</label>
-                                <input class="form-control" id="{$prefix}-database" name="{$prefix}_database" value="{$connection.database}" autocomplete="off" required maxlength="128">
+                                <input class="form-control" id="{$prefix}-database" name="{$prefix}_database" placeholder="{if $prefix == 'cms'}{lang('placeholderCmsDatabase', 'installer')}{else}{lang('placeholderAuthDatabase', 'installer')}{/if}" value="{$connection.database}" autocomplete="off" required maxlength="128">
                             </div>
                         </div>
                     </fieldset>

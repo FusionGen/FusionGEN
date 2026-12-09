@@ -428,14 +428,14 @@ try {
         'totpQrCodeUrl' => '/ucp/security/totp-qr',
         'enableUrl' => '/ucp/security/enable',
         'disableUrl' => '/ucp/security/disable',
-        'hasAdminPin' => false,
+        'hasAdminPin' => true,
         'adminPinChangeUrl' => '/ucp/security/admin-pin',
         'adminPinResetUrl' => '/ucp/security/admin-pin/reset',
         'csrfName' => 'csrf_token',
         'csrfHash' => 'token',
         'passwordMaximumLength' => 16,
-        'adminPinMinimumLength' => 6,
-        'adminPinMaximumLength' => 12,
+        'adminPinMinimumLength' => 8,
+        'adminPinMaximumLength' => 128,
         'sessionRegistryAvailable' => true,
         'revokeOtherSessionsUrl' => '/ucp/security/sessions/revoke-others',
         'deviceSessions' => [
@@ -474,6 +474,19 @@ try {
         || str_contains($security, '<unsafe-device>')
     ) {
         throw new RuntimeException('UCP security view integration is incomplete.');
+    }
+    $document = new DOMDocument();
+    @$document->loadHTML($security);
+    $xpath = new DOMXPath($document);
+    foreach ($xpath->query('//input[@name="current_pin" or @name="new_pin" or @name="new_pin_confirm"]') as $field) {
+        if ($field->hasAttribute('pattern') || $field->hasAttribute('inputmode')
+            || $field->getAttribute('maxlength') !== '128'
+            || $field->getAttribute('minlength') !== ($field->getAttribute('name') === 'current_pin' ? '1' : '8')) {
+            throw new RuntimeException('UCP ACP password forms must support free-form passwords and legacy PINs.');
+        }
+    }
+    if ($xpath->query('//input[@name="new_pin"]')->length !== 2) {
+        throw new RuntimeException('Both ACP password change and reset forms must be rendered.');
     }
 } finally {
     foreach (glob($compile . DIRECTORY_SEPARATOR . '*') ?: [] as $file) {

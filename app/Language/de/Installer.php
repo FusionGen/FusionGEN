@@ -127,11 +127,11 @@ $lang['language_es'] = 'Español';
 $lang['language_ro'] = 'Română';
 $lang['language_de'] = 'Deutsch';
 
-$lang['adminPin'] = 'ACP-PIN des Owners';
-$lang['adminPinConfirm'] = 'ACP-PIN des Owners bestätigen';
-$lang['adminPinHelp'] = 'Verwende 6 bis 12 Ziffern. Dieser persönliche PIN schützt den Zugang zum Adminpanel.';
-$lang['adminPinInvalid'] = 'Der ACP-PIN muss aus 6 bis 12 Ziffern bestehen.';
-$lang['adminPinMismatch'] = 'Die ACP-PINs stimmen nicht überein.';
+$lang['adminPin'] = 'ACP-Passwort des Owners';
+$lang['adminPinConfirm'] = 'ACP-Passwort des Owners bestätigen';
+$lang['adminPinHelp'] = 'Verwende ein separates Passwort mit 8 bis 128 Zeichen. Buchstaben, Zahlen, Leerzeichen und Sonderzeichen sind erlaubt.';
+$lang['adminPinInvalid'] = 'Neue ACP-Passwörter benötigen 8 bis 128 Zeichen. Bestehende PINs bleiben zum Entsperren gültig.';
+$lang['adminPinMismatch'] = 'Die ACP-Passwörter stimmen nicht überein.';
 
 $lang['schemaIssuesHeading'] = 'Der Realm wurde mit Warnungen zur Schemakompatibilität gespeichert.';
 $lang['schemaCompatible'] = 'Der ausgewählte Emulator passt zu den Schemata der Charakter- und Weltdatenbank.';
@@ -190,5 +190,23 @@ $lang['upgradePhase_balances'] = 'Guthaben prüfen';
 $lang['upgradePhase_ready'] = 'Geprüft';
 $lang['upgradePhase_activated'] = 'Aktiviert';
 $lang['upgradePhase_failed'] = 'Gestoppt';
+
+$lang['placeholderHost'] = 'z. B. localhost oder db.example.com';
+$lang['placeholderUser'] = 'z. B. cms_user';
+$lang['placeholderPassword'] = 'Datenbank-Passwort';
+$lang['placeholderCmsDatabase'] = 'z. B. fusiongen';
+$lang['placeholderAuthDatabase'] = 'z. B. auth';
+$lang['placeholderCharacterDatabase'] = 'z. B. characters';
+$lang['placeholderWorldDatabase'] = 'z. B. world';
+$lang['placeholderSourceDatabase'] = 'z. B. fusiongen_v2_copy';
+$lang['placeholderOwnerUsername'] = 'Benutzername eines bestehenden Spielaccounts';
+$lang['placeholderAdminPassword'] = '8–128 Zeichen; Buchstaben, Zahlen und Sonderzeichen';
+$lang['placeholderAdminPasswordConfirm'] = 'ACP-Passwort wiederholen';
+$lang['placeholderRealmHost'] = 'z. B. realm.example.com';
+$lang['placeholderRealmName'] = 'z. B. Mein Realm';
+$lang['placeholderConsoleUsername'] = 'Benutzername des Konsolenaccounts';
+$lang['placeholderConsolePassword'] = 'Passwort des Konsolenaccounts';
+$lang['placeholderSiteTitle'] = 'z. B. Meine Community';
+$lang['placeholderSiteDescription'] = 'Eine kurze Beschreibung deiner Community';
 
 return $lang;

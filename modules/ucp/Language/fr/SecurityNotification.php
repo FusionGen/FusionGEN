@@ -34,22 +34,22 @@ $lang['totpRecoveryCodesRegeneratedSubject'] = 'De nouveaux codes de récupérat
 $lang['totpRecoveryCodesRegeneratedMessage'] = "De nouveaux codes de récupération TOTP ont été générés le %s UTC.\n"
     . "Adresse IP : %s\nAppareil : %s\n\nTous les anciens codes sont désormais invalides. "
     . 'Si ce n’était pas vous, sécurisez immédiatement votre compte.';
-$lang['adminPinCreatedSubject'] = 'Votre code PIN de sécurité ACP a été créé';
-$lang['adminPinCreatedMessage'] = "Votre code PIN de sécurité ACP a été créé le %s UTC.\n"
+$lang['adminPinCreatedSubject'] = 'Votre mot de passe de sécurité ACP a été créé';
+$lang['adminPinCreatedMessage'] = "Votre mot de passe de sécurité ACP a été créé le %s UTC.\n"
     . "Adresse IP : %s\nAppareil : %s\n\n"
     . 'Si ce n’était pas vous, modifiez votre mot de passe et contactez immédiatement le propriétaire du site.';
-$lang['adminPinChangedSubject'] = 'Votre code PIN de sécurité ACP a été modifié';
-$lang['adminPinChangedMessage'] = "Votre code PIN de sécurité ACP a été modifié le %s UTC.\n"
+$lang['adminPinChangedSubject'] = 'Votre mot de passe de sécurité ACP a été modifié';
+$lang['adminPinChangedMessage'] = "Votre mot de passe de sécurité ACP a été modifié le %s UTC.\n"
     . "Adresse IP : %s\nAppareil : %s\n\n"
     . 'Si ce n’était pas vous, modifiez votre mot de passe et contactez immédiatement le propriétaire du site.';
-$lang['adminPinResetSubject'] = 'Votre code PIN de sécurité ACP a été réinitialisé';
-$lang['adminPinResetMessage'] = "Votre code PIN de sécurité ACP a été réinitialisé le %s UTC.\n"
+$lang['adminPinResetSubject'] = 'Votre mot de passe de sécurité ACP a été réinitialisé';
+$lang['adminPinResetMessage'] = "Votre mot de passe de sécurité ACP a été réinitialisé le %s UTC.\n"
     . "Adresse IP : %s\nAppareil : %s\n\n"
     . 'Si ce n’était pas vous, modifiez votre mot de passe et contactez immédiatement le propriétaire du site.';
-$lang['adminPinResetByAdministratorSubject'] = 'Votre code PIN ACP a été réinitialisé par un administrateur';
-$lang['adminPinResetByAdministratorMessage'] = "Un administrateur a réinitialisé votre code PIN ACP le %s UTC.\n"
+$lang['adminPinResetByAdministratorSubject'] = 'Votre mot de passe ACP a été réinitialisé par un administrateur';
+$lang['adminPinResetByAdministratorMessage'] = "Un administrateur a réinitialisé votre mot de passe ACP le %s UTC.\n"
     . "IP de la demande : %s\nAppareil de l’administrateur : %s\n\n"
-    . "Vous devrez créer un nouveau code PIN avant d’accéder à l’ACP. "
+    . "Vous devrez créer un nouveau mot de passe avant d’accéder à l’ACP. "
     . 'Si vous ne vous y attendiez pas, contactez immédiatement le propriétaire du site.';
 $lang['suspiciousPasswordAttemptsSubject'] = 'Des tentatives suspectes de mot de passe ont été bloquées';
 $lang['suspiciousPasswordAttemptsMessage'] = "Des tentatives répétées de mot de passe ont été bloquées le %s UTC.\n"

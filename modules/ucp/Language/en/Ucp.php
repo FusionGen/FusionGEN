@@ -112,21 +112,21 @@ $lang['permissionChangeExpansion'] = 'Change the authenticated account expansion
 
 $lang['permissionUseStaffAvatars'] = 'Select avatars reserved for staff accounts.';
 
-$lang['adminPinHeading'] = 'ACP security PIN';
-$lang['adminPinDescription'] = 'Change your personal administration PIN or reset it after a secure account verification.';
-$lang['currentAdminPin'] = 'Current ACP PIN';
-$lang['newAdminPin'] = 'New ACP PIN';
-$lang['confirmAdminPin'] = 'Confirm new ACP PIN';
-$lang['changeAdminPin'] = 'Change ACP PIN';
-$lang['forgotAdminPin'] = 'Forgot your ACP PIN?';
+$lang['adminPinHeading'] = 'ACP security password';
+$lang['adminPinDescription'] = 'Change your personal administration password or reset it after secure account verification.';
+$lang['currentAdminPin'] = 'Current ACP password';
+$lang['newAdminPin'] = 'New ACP password';
+$lang['confirmAdminPin'] = 'Confirm new ACP password';
+$lang['changeAdminPin'] = 'Change ACP password';
+$lang['forgotAdminPin'] = 'Forgot your ACP password?';
 $lang['forgotAdminPinDescription'] = 'Confirm your account password. If TOTP is enabled, also enter the current code.';
-$lang['resetAdminPin'] = 'Verify and set new PIN';
-$lang['adminPinFirstAccess'] = 'Your personal PIN will be created when you first open a page for which you have ACP permission.';
-$lang['adminPinNotConfigured'] = 'No ACP PIN is configured for this account.';
-$lang['adminPinChanged'] = 'Your ACP PIN was changed. Sign in again to continue.';
-$lang['adminPinInvalid'] = 'The ACP PIN must contain 6 to 12 digits.';
-$lang['adminPinMismatch'] = 'The ACP PINs do not match.';
-$lang['adminPinVerificationFailed'] = 'The account password, ACP PIN or TOTP code is incorrect.';
+$lang['resetAdminPin'] = 'Verify and set new password';
+$lang['adminPinFirstAccess'] = 'Your personal ACP password will be created when you first open a page for which you have ACP permission.';
+$lang['adminPinNotConfigured'] = 'No ACP password is configured for this account.';
+$lang['adminPinChanged'] = 'Your ACP password was changed. Sign in again to continue.';
+$lang['adminPinInvalid'] = 'Use 8 to 128 characters for a new ACP password. Existing PINs remain valid for unlocking.';
+$lang['adminPinMismatch'] = 'The ACP passwords do not match.';
+$lang['adminPinVerificationFailed'] = 'The account password, ACP password or TOTP code is incorrect.';
 
 $lang['permissionManageMenu'] = 'Manage the dynamic UCP navigation.';
 $lang['adminSection'] = 'User control panel';

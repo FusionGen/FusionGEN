@@ -15,14 +15,14 @@
         <div class="installer-fieldset">
             <div class="mb-4">
                 <label class="form-label" for="site-title">{lang('siteTitle', 'installer')}</label>
-                <input class="form-control form-control-lg" id="site-title" name="title" value="{$input.title}" maxlength="120" required>
+                <input class="form-control form-control-lg" id="site-title" name="title" placeholder="{lang('placeholderSiteTitle', 'installer')}" value="{$input.title}" maxlength="120" required>
             </div>
             <div>
                 <label class="form-label" for="site-description">
                     {lang('description', 'installer')}
                     <span class="text-secondary">({lang('optional', 'installer')})</span>
                 </label>
-                <textarea class="form-control" id="site-description" name="description" rows="5" maxlength="1000">{$input.description}</textarea>
+                <textarea class="form-control" id="site-description" name="description" placeholder="{lang('placeholderSiteDescription', 'installer')}" rows="5" maxlength="1000">{$input.description}</textarea>
             </div>
         </div>
 

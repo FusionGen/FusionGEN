@@ -127,11 +127,11 @@ $lang['language_es'] = 'Español';
 $lang['language_ro'] = 'Română';
 $lang['language_de'] = 'Deutsch';
 
-$lang['adminPin'] = 'PIN ACP al proprietarului';
-$lang['adminPinConfirm'] = 'Confirmă PIN-ul ACP al proprietarului';
-$lang['adminPinHelp'] = 'Folosește între 6 și 12 cifre. Acest PIN personal protejează accesul la administrare.';
-$lang['adminPinInvalid'] = 'PIN-ul ACP trebuie să conțină între 6 și 12 cifre.';
-$lang['adminPinMismatch'] = 'PIN-urile ACP nu corespund.';
+$lang['adminPin'] = 'Parola ACP a proprietarului';
+$lang['adminPinConfirm'] = 'Confirmă parola ACP a proprietarului';
+$lang['adminPinHelp'] = 'Folosește o parolă separată de 8 până la 128 de caractere. Sunt acceptate litere, cifre, spații și caractere speciale.';
+$lang['adminPinInvalid'] = 'Parolele ACP noi trebuie să conțină între 8 și 128 de caractere. PIN-urile existente rămân valabile pentru deblocare.';
+$lang['adminPinMismatch'] = 'Parolele ACP nu corespund.';
 
 $lang['schemaIssuesHeading'] = 'Realmul a fost salvat cu avertismente de compatibilitate a schemei.';
 $lang['schemaCompatible'] = 'Emulatorul selectat corespunde schemelor bazelor de personaje și lume.';
@@ -190,5 +190,23 @@ $lang['upgradePhase_balances'] = 'Verificare solduri';
 $lang['upgradePhase_ready'] = 'Verificat';
 $lang['upgradePhase_activated'] = 'Activat';
 $lang['upgradePhase_failed'] = 'Oprit';
+
+$lang['placeholderHost'] = 'de ex. localhost sau db.example.com';
+$lang['placeholderUser'] = 'de ex. cms_user';
+$lang['placeholderPassword'] = 'Parola bazei de date';
+$lang['placeholderCmsDatabase'] = 'de ex. fusiongen';
+$lang['placeholderAuthDatabase'] = 'de ex. auth';
+$lang['placeholderCharacterDatabase'] = 'de ex. characters';
+$lang['placeholderWorldDatabase'] = 'de ex. world';
+$lang['placeholderSourceDatabase'] = 'de ex. fusiongen_v2_copy';
+$lang['placeholderOwnerUsername'] = 'Numele unui cont de joc existent';
+$lang['placeholderAdminPassword'] = '8–128 de caractere; litere, cifre și simboluri';
+$lang['placeholderAdminPasswordConfirm'] = 'Repetă parola ACP';
+$lang['placeholderRealmHost'] = 'de ex. realm.example.com';
+$lang['placeholderRealmName'] = 'de ex. Tărâmul meu';
+$lang['placeholderConsoleUsername'] = 'Numele contului de consolă';
+$lang['placeholderConsolePassword'] = 'Parola contului de consolă';
+$lang['placeholderSiteTitle'] = 'de ex. Comunitatea mea';
+$lang['placeholderSiteDescription'] = 'O scurtă prezentare a comunității tale';
 
 return $lang;

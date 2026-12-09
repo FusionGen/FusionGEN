@@ -647,11 +647,11 @@ final class SecurityController extends Controller
             'current_password' => (string) $this->request->getPost(
                 'current_password',
             ),
-            'current_pin' => trim((string) $this->request->getPost('current_pin')),
-            'new_pin' => trim((string) $this->request->getPost('new_pin')),
-            'new_pin_confirm' => trim((string) $this->request->getPost(
+            'current_pin' => (string) $this->request->getPost('current_pin'),
+            'new_pin' => (string) $this->request->getPost('new_pin'),
+            'new_pin_confirm' => (string) $this->request->getPost(
                 'new_pin_confirm',
-            )),
+            ),
             'code' => trim((string) $this->request->getPost('code')),
         ];
     }
@@ -659,9 +659,7 @@ final class SecurityController extends Controller
     /** @param array<string, string> $input */
     private function validateAdminPin(array $input, bool $requireCurrentPin): bool
     {
-        $pinRule = 'required|regex_match[/^[0-9]{'
-            . $this->adminSecurity->minimumPinLength . ','
-            . $this->adminSecurity->maximumPinLength . '}$/D]';
+        $pinRule = $this->adminSecurity->credentialRules();
         $rules = [
             'current_password' => 'required|min_length[6]|max_length['
                 . $this->passwordPolicy->maximumLength() . ']',
@@ -670,7 +668,7 @@ final class SecurityController extends Controller
             'code' => 'permit_empty|regex_match[/^[0-9]{6}$/D]',
         ];
         if ($requireCurrentPin) {
-            $rules['current_pin'] = $pinRule;
+            $rules['current_pin'] = $this->adminSecurity->credentialRules(false);
         }
 
         return $this->validateData($input, $rules, [
@@ -681,11 +679,13 @@ final class SecurityController extends Controller
             ],
             'current_pin' => [
                 'required' => (string) lang('Ucp.adminPinInvalid'),
-                'regex_match' => (string) lang('Ucp.adminPinInvalid'),
+                'min_length' => (string) lang('Ucp.adminPinInvalid'),
+                'max_length' => (string) lang('Ucp.adminPinInvalid'),
             ],
             'new_pin' => [
                 'required' => (string) lang('Ucp.adminPinInvalid'),
-                'regex_match' => (string) lang('Ucp.adminPinInvalid'),
+                'min_length' => (string) lang('Ucp.adminPinInvalid'),
+                'max_length' => (string) lang('Ucp.adminPinInvalid'),
             ],
             'new_pin_confirm' => [
                 'required' => (string) lang('Ucp.adminPinMismatch'),

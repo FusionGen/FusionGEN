@@ -19,16 +19,16 @@
             <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
             <div class="installer-fieldset">
                 <label class="form-label" for="owner-username">{lang('accountUsername', 'installer')}</label>
-                <input class="form-control form-control-lg" id="owner-username" name="username" value="{$username}" autocomplete="username" required minlength="4" maxlength="32">
+                <input class="form-control form-control-lg" id="owner-username" name="username" placeholder="{lang('placeholderOwnerUsername', 'installer')}" value="{$username}" autocomplete="username" required minlength="4" maxlength="32">
             </div>
             <div class="installer-fieldset">
                 <label class="form-label" for="owner-admin-pin">{lang('adminPin', 'installer')}</label>
-                <input class="form-control form-control-lg" id="owner-admin-pin" name="admin_pin" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" required minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}">
-                <div class="form-text">{lang('adminPinHelp', 'installer')}</div>
+                <input class="form-control form-control-lg" id="owner-admin-pin" name="admin_pin" placeholder="{lang('placeholderAdminPassword', 'installer')}" type="password" autocomplete="new-password" required minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" aria-describedby="owner-admin-password-help">
+                <div class="form-text" id="owner-admin-password-help">{lang('adminPinHelp', 'installer')}</div>
             </div>
             <div class="installer-fieldset">
                 <label class="form-label" for="owner-admin-pin-confirm">{lang('adminPinConfirm', 'installer')}</label>
-                <input class="form-control form-control-lg" id="owner-admin-pin-confirm" name="admin_pin_confirm" type="password" inputmode="numeric" autocomplete="new-password" pattern="[0-9]+" required minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}">
+                <input class="form-control form-control-lg" id="owner-admin-pin-confirm" name="admin_pin_confirm" placeholder="{lang('placeholderAdminPasswordConfirm', 'installer')}" type="password" autocomplete="new-password" required minlength="{$adminPinMinimumLength}" maxlength="{$adminPinMaximumLength}" aria-describedby="owner-admin-password-help">
             </div>
             <div class="installer-actions">
                 <button class="btn btn-primary btn-lg" type="submit">
