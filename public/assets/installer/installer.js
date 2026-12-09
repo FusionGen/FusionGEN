@@ -176,13 +176,14 @@
         element.classList.add('d-none');
     };
 
-    const showFeedback = () => {
+    const showFeedback = (status = null) => {
         const element = feedback();
         if (element === null) {
             return;
         }
 
-        element.textContent = body().dataset.ajaxError ?? '';
+        const code = Number.isInteger(status) && status >= 100 ? ` (HTTP ${status})` : '';
+        element.textContent = (body().dataset.ajaxError ?? '') + code;
         element.classList.remove('d-none');
         element.focus();
     };
@@ -282,18 +283,24 @@
                     ...(options.headers ?? {}),
                 },
             });
+            if (activeRequest !== requestController) return;
+            if (!response.headers.get('content-type')?.includes('text/html')) {
+                showFeedback(response.status);
+                return;
+            }
             const html = await response.text();
+            if (activeRequest !== requestController) return;
             const updated = updatePage(html, response.url, pushHistory);
 
             if (updated && !response.redirected && !response.ok) {
                 restorePasswordValues(passwords);
             }
-            if ((response.ok || response.redirected) && typeof passwordFormKey === 'string') {
+            if (updated && response.ok && typeof passwordFormKey === 'string') {
                 clearStoredPasswords(passwordFormKey);
             }
 
             if (!updated) {
-                if (response.redirected) {
+                if (response.ok && response.redirected) {
                     // Leaving the installer shell entirely only happens once the final step redirects to the live site.
                     clearStoredInput();
                     window.location.assign(response.url);
@@ -301,10 +308,12 @@
                     return;
                 }
 
-                replaceDocument(html);
+                // Keep the form and its input intact. Never inject an exception page,
+                // proxy response or raw PHP diagnostic into the installer document.
+                showFeedback(response.status);
             }
         } catch (error) {
-            if (!(error instanceof DOMException && error.name === 'AbortError')) {
+            if (activeRequest === requestController && !requestController.signal.aborted) {
                 showFeedback();
             }
         } finally {

@@ -10,7 +10,10 @@
         <div class="card mb-3"><div class="card-body" aria-live="polite" data-upgrade-progress>
             <p><strong>{lang('upgradeProgress', 'installer')}</strong></p>
             <p data-upgrade-phase>{$report.phaseLabel}: {$report.table} ({$report.index} / {$report.total})</p>
-            <p data-upgrade-message>{$upgradeMessage}</p>
+            <p data-upgrade-message role="alert" tabindex="-1"
+               data-request-error="{lang('ajaxError', 'installer')}"
+               data-failed-help="{lang('upgradeFailedHelp', 'installer')}">{$upgradeMessage}</p>
+            <button type="button" class="btn btn-outline-light" data-upgrade-reload hidden>{lang('upgradeReload', 'installer')}</button>
         </div></div>
         {if $report.phase == 'ready'}
             <div class="alert alert-success">{lang('upgradeReady', 'installer')}</div>

@@ -58,6 +58,6 @@
         </ol>
     </nav>
 
-    <div class="alert alert-danger d-none installer-ajax-error" role="alert" data-ajax-feedback></div>
+    <div class="alert alert-danger d-none installer-ajax-error" role="alert" tabindex="-1" data-ajax-feedback></div>
 
     <main id="installer-content" class="installer-card" tabindex="-1">
