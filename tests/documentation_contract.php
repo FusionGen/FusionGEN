@@ -27,14 +27,18 @@ if ($documentedModules !== $bundledModules
 $composer = json_decode((string) file_get_contents($root . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
 $officialRepository = 'https://github.com/FusionGen/FusionGEN';
 $cloneCommand = 'git clone --branch fgen_v3 --single-branch ' . $officialRepository . '.git fusiongen';
-if (!str_contains($readme, $cloneCommand) || !str_contains($installation, $cloneCommand)
+$development = (string) file_get_contents($root . '/docs/development/local-development.md');
+$v3Archive = $officialRepository . '/archive/refs/heads/fgen_v3.zip';
+if (!str_contains($readme, $v3Archive) || !str_contains($installation, $v3Archive)
+    || !str_contains($development, $cloneCommand)
     || ($composer['support']['source'] ?? '') !== $officialRepository
     || ($composer['support']['issues'] ?? '') !== $officialRepository . '/issues') {
     throw new RuntimeException('Installation and package metadata must use the official v3 repository and branch.');
 }
 foreach ([
-    '# Installation on Windows and Linux',
-    '## 5. Windows development setup',
+    '# Browser installation on shared hosting, Windows and Linux',
+    '### Shared hosting: upload and browser setup',
+    '## 5. Windows web-server setup',
     '### Apache on Windows',
     '### IIS',
     '## 6. Linux installation',
@@ -44,11 +48,28 @@ foreach ([
     'public/assets/modules/',
     'public/assets/themes/',
     'app/Config/connections.php',
+    'app/Config/connections.key.php',
 ] as $expected) {
     if (!str_contains($installation, $expected)) {
         throw new RuntimeException(
             'The installation guide is missing ' . $expected . '.',
         );
+    }
+}
+foreach ([$readme, $installation] as $operatorGuide) {
+    if (preg_match('/\b(?:php\s+)?spark\s+serve\b/i', $operatorGuide)
+        || str_contains($operatorGuide, '- Composer 2;')) {
+        throw new RuntimeException('Normal installation must not require the development server or Composer.');
+    }
+    foreach (['hosting', 'browser', 'public/', 'HTTPS', 'vendor/'] as $required) {
+        if (!str_contains($operatorGuide, $required)) {
+            throw new RuntimeException('Browser-first installation is missing ' . $required . '.');
+        }
+    }
+}
+foreach (['CI_ENVIRONMENT = development', 'php spark serve', 'Unsupported SSL request', 'passthru()'] as $required) {
+    if (!str_contains($development, $required)) {
+        throw new RuntimeException('Optional local development guide is missing ' . $required . '.');
     }
 }
 foreach (['chmod -R 777', 'DocumentRoot /var/www/fusiongen/public'] as $expected) {

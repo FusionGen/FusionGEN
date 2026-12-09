@@ -15,6 +15,7 @@ the documentation changes with the code it describes.
 
 ## Developers
 
+- [Optional local development](development/local-development.md)
 - [Architecture](development/architecture.md)
 - [Bundled module inventory](migration/02-module-inventory.md)
 - [Module development](development/module-development.md)

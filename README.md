@@ -163,10 +163,20 @@ and [`composer.lock`](composer.lock).
 
 ## Quick start
 
-```console
-git clone --branch fgen_v3 --single-branch https://github.com/FusionGen/FusionGEN.git fusiongen
-cd fusiongen
-```
+The standard installation runs in your browser on shared hosting, Apache,
+Nginx, or IIS. SSH, a command-line PHP runtime, Git, and Composer are not required.
+
+1. Download the matching official v3 package or the
+   [v3 source archive](https://github.com/FusionGen/FusionGEN/archive/refs/heads/fgen_v3.zip).
+2. Upload the complete application, including `vendor/` and hidden files, using
+   SFTP/FTP or the hosting file manager.
+3. Point the domain's document root to `public/` in the hosting panel and enable
+   HTTPS. Never expose the application root or its private configuration.
+4. Copy `.env.example` to `.env` outside the webroot and keep
+   `CI_ENVIRONMENT = production` on public hosting.
+5. Create an empty CMS database and its user in the hosting database panel.
+6. Set the required writable paths and open `https://your-domain.example/install`.
+   Follow the browser installer's requirements, database, realm, and owner steps.
 
 The repository and official release archives include the complete locked
 production dependency tree in `vendor/`; normal operators do not need Composer.
@@ -175,15 +185,7 @@ APIs. If a bundled dependency check fails, replace the complete `vendor/`
 directory with the one from the same FusionGEN release instead of mixing files
 from different versions.
 
-Copy `.env.example` to `.env`, select the development environment only on your
-trusted local machine, and start CI4's development server:
-
-```console
-php spark serve
-```
-
-Open the URL printed by the command. Until
-`writable/install/installed.lock` exists, FusionGEN directs browser requests to
+Until `writable/install/installed.lock` exists, FusionGEN directs browser requests to
 the installer. The installer creates the CMS connection, encryption material,
 realm records, site configuration, initial owner assignment, and schema.
 
@@ -195,6 +197,10 @@ connection configuration; realm/world/character connections belong to the CMS
 For Apache, Nginx, IIS, Linux permissions, Windows setup, production hardening,
 and the complete installer flow, follow the
 [installation guide](docs/installation/installation.md).
+
+Optional Git and local development workflows are documented separately in
+[local development](docs/development/local-development.md). They are not hosting
+requirements.
 
 ## Project layout
 

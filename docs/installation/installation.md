@@ -1,11 +1,14 @@
-# Installation on Windows and Linux
+# Browser installation on shared hosting, Windows and Linux
 
 Existing FusionGEN v2 installations can use the installer's separate
 [v2 database import mode](v2-upgrade.md). It migrates only a verified copy in an empty target database.
 
-This guide covers a local Windows development installation and production-style
-Apache or Nginx installations on Linux. FusionGEN reads the current request URL;
-you do not need to hardcode a domain for the installer.
+The standard installation uses your hosting provider's web server and the
+browser installer. It requires no SSH, command-line PHP, Git, Composer, or
+development server. Windows/IIS and self-managed Linux examples are included
+below; shared-hosting users normally configure these settings in their panel.
+FusionGEN reads the current request URL; you do not need to hardcode a domain
+for the installer.
 
 ## 1. Requirements
 
@@ -13,7 +16,6 @@ FusionGEN requires:
 
 - PHP 8.2 or newer;
 - MySQL or MariaDB with a dedicated CMS database;
-- Composer 2;
 - a web server whose document root can point to `public/`;
 - PHP extensions: cURL, Intl, MySQLi, OpenSSL, SOAP, mbstring, JSON, XML, ZIP,
   GMP, and GD.
@@ -23,25 +25,20 @@ is required by SRP-6 account credentials used by supported emulators. SOAP is
 required only by features or realms using a SOAP console, but it remains a
 declared application requirement.
 
-Verify the command-line PHP runtime before installation:
-
-```console
-php -v
-php -m
-composer --version
-```
-
-The PHP used by Composer, the shell, and the web server should be the same major
-and minor version and should load the same required extensions.
+Select the PHP version and extensions in the hosting panel. The browser
+installer checks the actual web PHP runtime, so shell commands are not needed
+to verify it. Ask the provider to enable missing requirements if the panel does
+not expose them. Disabled shell/process functions are not a reason to bypass
+host restrictions or to abandon the browser installer.
 
 ## 2. Obtain FusionGEN
 
-For a Git checkout:
-
-```console
-git clone --branch fgen_v3 --single-branch https://github.com/FusionGen/FusionGEN.git fusiongen
-cd fusiongen
-```
+Download a matching official v3 package or the
+[v3 source archive](https://github.com/FusionGen/FusionGEN/archive/refs/heads/fgen_v3.zip).
+Use the v3 archive explicitly; the repository's default branch or an older
+release may contain a different generation of FusionGEN. Extract it locally
+or with the hosting file manager and upload the complete tree, including
+`vendor/`, `.htaccess`, and `.env.example`.
 
 The Git repository and official release archives contain the complete locked
 production dependency tree in `vendor/`. Normal installations therefore do not
@@ -61,6 +58,29 @@ proxy or unusual deployment requires a fixed `app.baseURL`.
 Use `CI_ENVIRONMENT = development` only on a trusted local computer. Production
 uses `CI_ENVIRONMENT = production`. The `.env` file must remain outside the
 public document root and must never be committed.
+
+### Shared hosting: upload and browser setup
+
+1. Upload the application to a private application directory using SFTP/FTP or
+   the hosting file manager.
+2. In the domain/subdomain settings, set its document root to that directory's
+   `public/` folder. This is a filesystem setting, not a redirect to `/public`.
+3. Enable a valid HTTPS certificate for the domain in the hosting panel before
+   entering credentials. Production requests intentionally enforce HTTPS.
+4. Select the required PHP version/extensions and copy `.env.example` to `.env`
+   in the private application root. Keep production mode enabled.
+5. Create the empty CMS database and user in the database panel. Follow the
+   database and writable-path guidance below, then open the domain's `/install`
+   URL and complete the browser installer.
+
+If the provider cannot point the document root to `public/`, ask it to configure
+that boundary before installation. Do not solve this by exposing `app/`,
+`vendor/`, `.env`, or the private key files, or by removing the root access-denial
+rules. The self-managed server examples below are not commands that shared-hosting
+customers have to execute.
+
+For optional Git/developer workflows, see
+[local development](../development/local-development.md).
 
 ## 3. Create the CMS database
 
@@ -107,7 +127,7 @@ modules through the normal release process.
 The automatic updater performs a separate writeability preflight. Do not make
 the entire repository permanently world-writable to satisfy it.
 
-## 5. Windows development setup
+## 5. Windows web-server setup
 
 ### PHP and extensions
 
@@ -127,21 +147,9 @@ extension=soap
 extension=zip
 ```
 
-Some PHP builds compile JSON and XML support directly. Confirm actual loaded
-modules with `php -m` rather than adding duplicate directives. Restart Apache or
-PHP-FPM after changing `php.ini`.
-
-### Fast local server
-
-From the repository root:
-
-```console
-php spark serve
-```
-
-Open the address printed by the command. The CI4 development server routes the
-request through `public/index.php` and the installer opens automatically while
-`writable/install/installed.lock` is absent.
+Some PHP builds compile JSON and XML support directly. Use the browser
+installer's extension checks rather than adding duplicate directives. Restart
+Apache or PHP-FPM after changing `php.ini`.
 
 ### Apache on Windows
 
@@ -167,6 +175,10 @@ Enable `mod_rewrite`, restart Apache, and map the chosen local development name
 to `127.0.0.1` in the Windows hosts file if necessary. Do not configure the
 repository root as the document root.
 
+The HTTP example above is suitable for trusted local testing in development
+mode only. Public installations require a TLS-enabled virtual host. Do not
+disable production HTTPS enforcement to make an HTTP-only server work.
+
 The Windows account running Apache or IIS needs Modify permission on the
 writable paths listed above. Grant it only to the real service identity and only
 to those paths.
@@ -181,7 +193,7 @@ application-pool identity needs Modify permission on the same writable paths.
 ## 6. Linux installation
 
 Package names vary by distribution and PHP repository. Install PHP 8.2 or newer,
-PHP-FPM, Composer, the required extensions, and either Apache or Nginx. Verify
+PHP-FPM, the required extensions, and either Apache or Nginx. Verify
 the FPM pool uses the PHP version whose extensions you checked.
 
 Assuming the application is deployed to `/var/www/fusiongen`, a secure ownership
@@ -303,6 +315,9 @@ continuing.
 
 Enter the dedicated CMS database connection. FusionGEN writes the active
 connection configuration and generates the private application encryption key.
+The encrypted `app/Config/connections.php` and its separate
+`app/Config/connections.key.php` must both be backed up securely. Do not edit the
+encrypted envelope manually or replace a missing key with a newly generated one.
 Repeating the installer may replace previously generated installer configuration
 so a failed setup can be corrected.
 
@@ -389,6 +404,7 @@ Create a CMS and filesystem backup before an update. Preserve:
 ```text
 .env
 app/Config/connections.php
+app/Config/connections.key.php
 app/Config/fusion.php
 app/Config/mail.php
 app/Config/owner-config.php
@@ -417,10 +433,12 @@ the release instructions explicitly support that update path.
 - Do not manually copy or edit the generated published asset directories.
 - Clear the browser cache after asset URLs change.
 
-### Composer reports a missing extension
+### The browser installer reports a missing extension
 
-Install or enable the extension for the PHP binary running Composer. Also enable
-it for the web server/FPM runtime; those may use different `php.ini` files.
+Enable it for the domain's PHP runtime in the hosting panel or ask the provider.
+On a self-managed server, enable it for Apache/PHP-FPM and restart that service.
+CLI and web PHP can use different versions and `php.ini` files; a working local
+shell command does not prove that the web extension is enabled.
 
 ### Installation completes without a lock
 
