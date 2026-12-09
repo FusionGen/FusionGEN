@@ -10,6 +10,38 @@
     cursor: pointer;
 }
 
+.page-auth .auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-left: 0;
+}
+
+/* The shared auth rule sets width:auto; Bootstrap's appearance:none then
+   collapses the unchecked control to its border. Keep a native, visible box. */
+.page-auth .auth-remember input[type='checkbox'] {
+    appearance: auto;
+    flex: 0 0 1.15rem;
+    float: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: #6fa9cf;
+    background-image: none;
+    cursor: pointer;
+}
+
+.page-auth .auth-remember input[type='checkbox']:focus-visible {
+    /* Override the legacy theme-wide outline:none !important reset. */
+    outline: 2px solid #6fa9cf !important;
+    outline-offset: 3px;
+}
+
+.page-auth .auth-remember .form-check-label {
+    margin: 0;
+    cursor: pointer;
+}
+
 .page-auth .auth-field-status:not(:empty) {
     color: #dc3545;
 }

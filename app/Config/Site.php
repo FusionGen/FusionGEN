@@ -23,6 +23,8 @@ class Site extends BaseConfig
     public bool $voteReminder = false;
     public bool $hasSmtp = false;
     public bool $cacheEnabled = true;
+    public bool $minifyCss = false;
+    public bool $minifyJs = false;
     public bool $disableVisitorGraph = false;
     public bool $cdnEnabled = false;
     public string $cdnUrl = '';
@@ -83,6 +85,8 @@ class Site extends BaseConfig
         $this->voteReminder = $this->boolean($site, 'vote_reminder', $this->voteReminder);
         $this->hasSmtp = $this->boolean($site, 'has_smtp', $this->hasSmtp);
         $this->cacheEnabled = $this->boolean($site, 'cache_enabled', $this->cacheEnabled);
+        $this->minifyCss = $this->boolean($site, 'minify_css', $this->minifyCss);
+        $this->minifyJs = $this->boolean($site, 'minify_js', $this->minifyJs);
         $this->disableVisitorGraph = $this->boolean($site, 'disable_visitor_graph', $this->disableVisitorGraph);
         $this->cdnEnabled = $this->boolean($site, 'cdn_enabled', $this->cdnEnabled);
         $this->cdnUrl = $this->validatedCdnUrl($site);

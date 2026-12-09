@@ -21,6 +21,7 @@ final class FusionGenSmartySecurity extends Security
         'ifclose',
         'include',
         'lang',
+        'minify',
         'ldelim',
         'literal',
         'literalclose',
@@ -31,6 +32,7 @@ final class FusionGenSmartySecurity extends Security
         't',
     ];
     public $allowed_modifiers = [
+        'array',
         'cat',
         'count',
         'date_format',

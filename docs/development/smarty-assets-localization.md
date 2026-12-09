@@ -39,6 +39,46 @@ JavaScript must use same-origin URLs supplied by PHP, preserve CSRF tokens on
 mutations, handle non-2xx responses, and update the DOM with `textContent` and
 node creation. Do not inject untrusted strings with `innerHTML`.
 
+## CSS and JavaScript minification
+
+ACP **Settings → Performance** provides independent **Minify CSS** and
+**Minify JavaScript** switches (`minify_css` and `minify_js` in `fusion.php`).
+Both default to off for existing installations. No Node.js, shell command or
+scheduled job is needed on the web server.
+
+Normal registry-generated theme and module URLs automatically use compressed,
+content-addressed copies when enabled. Originals are never overwritten. Already
+minified vendor files are served unchanged. A failed cache write/compression
+falls back to the original file. The data-cache switch is independent.
+
+Templates can also explicitly combine files using the legacy-shaped tag:
+
+```smarty
+{minify files=array($assets['js/first.js'], $assets['js/second.js'])
+        type='js' output='cache/data/minify/all.min.js' disable=false}
+{minify files=[$assets['css/first.css'], $assets['css/second.css']]
+        type='css' disable=false}
+```
+
+`disable=true` emits the original ordered tags. ACP settings still control
+whether minification is enabled. `output` is an optional cache identity hint,
+not an arbitrary filesystem write destination: bundles use hashed names under
+`public/assets/minify/`. Native single-file copies remain beside their published
+originals so JavaScript loader-relative paths continue to work.
+
+CSS bundle URL references are rebased. Local published CSS imports are compressed
+recursively with cycle/depth limits; their content changes invalidate the parent
+cache. Imports remain separate stylesheet/cascade boundaries. Module/loader-based
+JavaScript also remains a separate script. Template declarations do not add
+`defer` or `async`, so execution timing stays with the template author.
+
+Only files confined to published `assets/themes/` and `assets/modules/` can be
+read. Remote URLs are emitted unchanged, never fetched by PHP, and do not receive
+additional CSP permissions. Bundles and individual copies use the configured CDN
+base URL; it must mirror/pull generated files as well as original assets.
+License notices are retained. Versioned cache files remain available for older
+open pages; do not overwrite or edit them as source files.
+
 ## Sideboxes
 
 Sideboxes are independent modules. The theme renders their wrapper, title, and

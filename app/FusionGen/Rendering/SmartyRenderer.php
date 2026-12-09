@@ -3,6 +3,7 @@
 namespace FusionGen\Rendering;
 
 use FusionGen\Localization\LanguagePhrase;
+use FusionGen\Assets\AssetMinifier;
 use FusionGen\Sideboxes\RenderedSidebox;
 use FusionGen\Themes\ThemeModuleViewResolver;
 use RuntimeException;
@@ -14,6 +15,7 @@ final class SmartyRenderer
     public function __construct(
         private readonly string $compileDirectory,
         private readonly ?ThemeModuleViewResolver $themeModuleViews = null,
+        private readonly ?AssetMinifier $minifier = null,
     ) {
     }
 
@@ -75,6 +77,10 @@ final class SmartyRenderer
         };
         $smarty->registerPlugin(Smarty::PLUGIN_FUNCTION, 't', $translate);
         $smarty->registerPlugin(Smarty::PLUGIN_FUNCTION, 'lang', $translate);
+        $smarty->registerPlugin(Smarty::PLUGIN_FUNCTION, 'minify', function (array $params): string {
+            return (new MinifyTemplatePlugin($this->minifier))->render($params);
+        });
+        $smarty->registerPlugin(Smarty::PLUGIN_MODIFIER, 'array', static fn (...$values): array => $values);
         $smarty->registerPlugin(
             Smarty::PLUGIN_FUNCTION,
             'sidebox_content',

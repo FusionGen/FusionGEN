@@ -564,4 +564,8 @@ $lang['connectionsProtectionHelp'] = 'Criptează configurarea locală CMS/Auth f
 $lang['connectionsProtectionAction'] = 'Protejează configurarea';
 $lang['connectionsSaved'] = 'Configurarea privată este criptată și poate fi citită cu cheia instalării.';
 $lang['connectionsSaveFailed'] = 'Configurarea nu a putut fi protejată. Verificați permisiunile și restaurați cheia corespunzătoare dacă lipsește. Datele de acces existente nu au fost înlocuite.';
+$lang['enableCssMinify'] = 'Minifică CSS';
+$lang['enableJsMinify'] = 'Minifică JavaScript';
+$lang['minifyHelp'] = 'Comprimă fișierele CSS/JS locale și păstrează rezultatele versionate în cache. Fișierele furnizorilor deja minificate rămân neschimbate. Dezactivează opțiunea pentru a încărca originalele, care nu sunt modificate niciodată.';
+
 return $lang;

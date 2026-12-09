@@ -564,4 +564,8 @@ $lang['connectionsProtectionHelp'] = 'Chiffre la configuration locale CMS/Auth s
 $lang['connectionsProtectionAction'] = 'Protéger la configuration';
 $lang['connectionsSaved'] = 'La configuration privée est chiffrée et lisible avec sa clé d’installation.';
 $lang['connectionsSaveFailed'] = 'Protection impossible. Vérifiez les permissions et restaurez la clé correspondante si nécessaire. Les identifiants existants n’ont pas été remplacés.';
+$lang['enableCssMinify'] = 'Minifier le CSS';
+$lang['enableJsMinify'] = 'Minifier le JavaScript';
+$lang['minifyHelp'] = 'Compresse les fichiers CSS/JS locaux et met les résultats versionnés en cache. Les fichiers fournisseurs déjà minifiés restent inchangés. Désactive une option pour charger les originaux, qui ne sont jamais modifiés.';
+
 return $lang;

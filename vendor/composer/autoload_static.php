@@ -27,6 +27,11 @@ class ComposerStaticInit750763d56729277d475ff667bb254532
         array (
             'Psr\\Log\\' => 8,
         ),
+        'M' =>
+        array (
+            'MatthiasMullie\\PathConverter\\' => 29,
+            'MatthiasMullie\\Minify\\' => 22,
+        ),
         'L' =>
         array (
             'Laminas\\Escaper\\' => 16,
@@ -65,6 +70,14 @@ class ComposerStaticInit750763d56729277d475ff667bb254532
         'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
+        ),
+        'MatthiasMullie\\PathConverter\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/matthiasmullie/path-converter/src',
+        ),
+        'MatthiasMullie\\Minify\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/matthiasmullie/minify/src',
         ),
         'Laminas\\Escaper\\' =>
         array (
@@ -543,12 +556,14 @@ class ComposerStaticInit750763d56729277d475ff667bb254532
         'FusionGen\\Administration\\AdminPinRecord' => __DIR__ . '/../..' . '/app/FusionGen/Administration/AdminPinRecord.php',
         'FusionGen\\Administration\\AdminPinRepository' => __DIR__ . '/../..' . '/app/FusionGen/Administration/AdminPinRepository.php',
         'FusionGen\\Administration\\AdminPinService' => __DIR__ . '/../..' . '/app/FusionGen/Administration/AdminPinService.php',
+        'FusionGen\\Assets\\AssetMinifier' => __DIR__ . '/../..' . '/app/FusionGen/Assets/AssetMinifier.php',
         'FusionGen\\Assets\\AssetRegistry' => __DIR__ . '/../..' . '/app/FusionGen/Assets/AssetRegistry.php',
         'FusionGen\\Assets\\AssetRegistryRepository' => __DIR__ . '/../..' . '/app/FusionGen/Assets/AssetRegistryRepository.php',
         'FusionGen\\Assets\\AssetSubsetRegistry' => __DIR__ . '/../..' . '/app/FusionGen/Assets/AssetSubsetRegistry.php',
         'FusionGen\\Assets\\AssetSynchronizer' => __DIR__ . '/../..' . '/app/FusionGen/Assets/AssetSynchronizer.php',
         'FusionGen\\Assets\\AssetUrlGenerator' => __DIR__ . '/../..' . '/app/FusionGen/Assets/AssetUrlGenerator.php',
         'FusionGen\\Assets\\CdnUrlPolicy' => __DIR__ . '/../..' . '/app/FusionGen/Assets/CdnUrlPolicy.php',
+        'FusionGen\\Assets\\SafeCssMinifier' => __DIR__ . '/../..' . '/app/FusionGen/Assets/SafeCssMinifier.php',
         'FusionGen\\Audit\\AccountActivityEvent' => __DIR__ . '/../..' . '/app/FusionGen/Audit/AccountActivityEvent.php',
         'FusionGen\\Audit\\AccountActivityLogger' => __DIR__ . '/../..' . '/app/FusionGen/Audit/AccountActivityLogger.php',
         'FusionGen\\Audit\\AccountActivityRepository' => __DIR__ . '/../..' . '/app/FusionGen/Audit/AccountActivityRepository.php',
@@ -602,6 +617,7 @@ class ComposerStaticInit750763d56729277d475ff667bb254532
         'FusionGen\\Captcha\\FusionCaptchaRateLimitException' => __DIR__ . '/../..' . '/app/FusionGen/Captcha/FusionCaptchaRateLimitException.php',
         'FusionGen\\Captcha\\HttpCaptchaSiteverifyClient' => __DIR__ . '/../..' . '/app/FusionGen/Captcha/HttpCaptchaSiteverifyClient.php',
         'FusionGen\\Captcha\\ImageCaptchaChallenge' => __DIR__ . '/../..' . '/app/FusionGen/Captcha/ImageCaptchaChallenge.php',
+        'FusionGen\\Configuration\\EncryptedConnectionConfiguration' => __DIR__ . '/../..' . '/app/FusionGen/Configuration/EncryptedConnectionConfiguration.php',
         'FusionGen\\Configuration\\PhpArrayExporter' => __DIR__ . '/../..' . '/app/FusionGen/Configuration/PhpArrayExporter.php',
         'FusionGen\\Email\\EmailLogRepository' => __DIR__ . '/../..' . '/app/FusionGen/Email/EmailLogRepository.php',
         'FusionGen\\Email\\EmailMessage' => __DIR__ . '/../..' . '/app/FusionGen/Email/EmailMessage.php',
@@ -727,6 +743,7 @@ class ComposerStaticInit750763d56729277d475ff667bb254532
         'FusionGen\\Realms\\RealmWorldDatabase' => __DIR__ . '/../..' . '/app/FusionGen/Realms/RealmWorldDatabase.php',
         'FusionGen\\Rendering\\ErrorPageRenderer' => __DIR__ . '/../..' . '/app/FusionGen/Rendering/ErrorPageRenderer.php',
         'FusionGen\\Rendering\\FusionGenSmartySecurity' => __DIR__ . '/../..' . '/app/FusionGen/Rendering/FusionGenSmartySecurity.php',
+        'FusionGen\\Rendering\\MinifyTemplatePlugin' => __DIR__ . '/../..' . '/app/FusionGen/Rendering/MinifyTemplatePlugin.php',
         'FusionGen\\Rendering\\RenderedPage' => __DIR__ . '/../..' . '/app/FusionGen/Rendering/RenderedPage.php',
         'FusionGen\\Rendering\\SanitizedHtml' => __DIR__ . '/../..' . '/app/FusionGen/Rendering/SanitizedHtml.php',
         'FusionGen\\Rendering\\SmartyRenderer' => __DIR__ . '/../..' . '/app/FusionGen/Rendering/SmartyRenderer.php',
@@ -1015,6 +1032,17 @@ class ComposerStaticInit750763d56729277d475ff667bb254532
         'Laminas\\Escaper\\Exception\\ExceptionInterface' => __DIR__ . '/..' . '/laminas/laminas-escaper/src/Exception/ExceptionInterface.php',
         'Laminas\\Escaper\\Exception\\InvalidArgumentException' => __DIR__ . '/..' . '/laminas/laminas-escaper/src/Exception/InvalidArgumentException.php',
         'Laminas\\Escaper\\Exception\\RuntimeException' => __DIR__ . '/..' . '/laminas/laminas-escaper/src/Exception/RuntimeException.php',
+        'MatthiasMullie\\Minify\\CSS' => __DIR__ . '/..' . '/matthiasmullie/minify/src/CSS.php',
+        'MatthiasMullie\\Minify\\Exception' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exception.php',
+        'MatthiasMullie\\Minify\\Exceptions\\BasicException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/BasicException.php',
+        'MatthiasMullie\\Minify\\Exceptions\\FileImportException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/FileImportException.php',
+        'MatthiasMullie\\Minify\\Exceptions\\IOException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/IOException.php',
+        'MatthiasMullie\\Minify\\Exceptions\\PatternMatchException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/PatternMatchException.php',
+        'MatthiasMullie\\Minify\\JS' => __DIR__ . '/..' . '/matthiasmullie/minify/src/JS.php',
+        'MatthiasMullie\\Minify\\Minify' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Minify.php',
+        'MatthiasMullie\\PathConverter\\Converter' => __DIR__ . '/..' . '/matthiasmullie/path-converter/src/Converter.php',
+        'MatthiasMullie\\PathConverter\\ConverterInterface' => __DIR__ . '/..' . '/matthiasmullie/path-converter/src/ConverterInterface.php',
+        'MatthiasMullie\\PathConverter\\NoConverter' => __DIR__ . '/..' . '/matthiasmullie/path-converter/src/NoConverter.php',
         'Psr\\Log\\AbstractLogger' => __DIR__ . '/..' . '/psr/log/src/AbstractLogger.php',
         'Psr\\Log\\InvalidArgumentException' => __DIR__ . '/..' . '/psr/log/src/InvalidArgumentException.php',
         'Psr\\Log\\LogLevel' => __DIR__ . '/..' . '/psr/log/src/LogLevel.php',

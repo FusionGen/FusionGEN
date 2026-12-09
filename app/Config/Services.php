@@ -20,6 +20,7 @@ use FusionGen\Administration\AdminPinService;
 use FusionGen\Assets\AssetRegistryRepository;
 use FusionGen\Assets\AssetSynchronizer;
 use FusionGen\Assets\AssetUrlGenerator;
+use FusionGen\Assets\AssetMinifier;
 use FusionGen\Caching\FusionGenDataCache;
 use FusionGen\Captcha\CaptchaManager;
 use FusionGen\Captcha\FusionCaptchaChallenge;
@@ -1203,6 +1204,24 @@ class Services extends BaseService
             static::fusionGenConfiguration()->publicAssetsPath,
             ROOTPATH . 'modules',
             ROOTPATH . 'themes',
+            static::assetMinifier(),
+        );
+    }
+
+    public static function assetMinifier(bool $getShared = true): AssetMinifier
+    {
+        if ($getShared) {
+            return static::getSharedInstance('assetMinifier');
+        }
+        $site = config(Site::class);
+        $base = config(App::class)->baseURL;
+
+        return new AssetMinifier(
+            dirname(static::fusionGenConfiguration()->publicAssetsPath),
+            $base,
+            $site->cdnEnabled ? $site->cdnUrl : $base,
+            $site->minifyCss,
+            $site->minifyJs,
         );
     }
 
@@ -1216,6 +1235,7 @@ class Services extends BaseService
         return new SmartyRenderer(
             static::fusionGenConfiguration()->smartyCompilePath,
             static::themeModuleViewResolver(),
+            static::assetMinifier(),
         );
     }
 

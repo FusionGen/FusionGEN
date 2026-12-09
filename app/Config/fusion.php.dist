@@ -15,6 +15,8 @@ return [
     'vote_reminder' => false,
     'has_smtp' => false,
     'cache_enabled' => true,
+    'minify_css' => false,
+    'minify_js' => false,
     'disable_visitor_graph' => false,
     'cdn_enabled' => false,
     'cdn_url' => '',

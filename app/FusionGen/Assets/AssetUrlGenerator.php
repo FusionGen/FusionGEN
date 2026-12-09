@@ -13,6 +13,7 @@ final class AssetUrlGenerator
         private readonly ?string $publicAssetsPath = null,
         private readonly ?string $moduleSourceRoot = null,
         private readonly ?string $themeSourceRoot = null,
+        private readonly ?AssetMinifier $minifier = null,
     ) {
     }
 
@@ -114,11 +115,13 @@ final class AssetUrlGenerator
     /** @param array{public_path: string, version: string} $record */
     private function url(array $record): string
     {
-        return rtrim($this->baseUrl, '/')
+        $url = rtrim($this->baseUrl, '/')
             . '/'
             . ltrim($record['public_path'], '/')
             . '?v='
             . rawurlencode($record['version']);
+
+        return $this->minifier?->url($url) ?? $url;
     }
 
     /** @param array{public_path?: mixed, status?: mixed, mtime?: mixed, size?: mixed}|null $record */

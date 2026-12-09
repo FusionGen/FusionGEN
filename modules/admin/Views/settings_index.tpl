@@ -181,6 +181,15 @@
                         {lang('disableVisitorGraph', 'admin')}
                     </label>
                 </p>
+                <p>
+                    <input type="hidden" name="minify_css" value="0">
+                    <label><input type="checkbox" name="minify_css" value="1"{if $settings.site.minifyCss|default:false} checked{/if}> {lang('enableCssMinify', 'admin')}</label>
+                </p>
+                <p>
+                    <input type="hidden" name="minify_js" value="0">
+                    <label><input type="checkbox" name="minify_js" value="1"{if $settings.site.minifyJs|default:false} checked{/if}> {lang('enableJsMinify', 'admin')}</label>
+                    <small>{lang('minifyHelp', 'admin')}</small>
+                </p>
                 <button type="submit">{lang('savePerformanceSettings', 'admin')}</button>
             </form>
         </section>

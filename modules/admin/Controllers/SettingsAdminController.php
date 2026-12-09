@@ -155,8 +155,13 @@ final class SettingsAdminController extends Controller
 
     public function savePerformance(): ResponseInterface|string
     {
-        $input = $this->input(['cache_enabled', 'disable_visitor_graph']);
-        if (!$this->validateData($input, ['cache_enabled' => 'required|in_list[0,1]', 'disable_visitor_graph' => 'required|in_list[0,1]'])) {
+        $input = $this->input(['cache_enabled', 'disable_visitor_graph', 'minify_css', 'minify_js']);
+        if (!$this->validateData($input, [
+            'cache_enabled' => 'required|in_list[0,1]',
+            'disable_visitor_graph' => 'required|in_list[0,1]',
+            'minify_css' => 'required|in_list[0,1]',
+            'minify_js' => 'required|in_list[0,1]',
+        ])) {
             return $this->invalid();
         }
 
@@ -164,6 +169,8 @@ final class SettingsAdminController extends Controller
             $this->writer()->updateSite([
                 'cache_enabled' => $input['cache_enabled'] === '1',
                 'disable_visitor_graph' => $input['disable_visitor_graph'] === '1',
+                'minify_css' => $input['minify_css'] === '1',
+                'minify_js' => $input['minify_js'] === '1',
             ]);
             service('fusionDataCache')->clean();
         } catch (Throwable $exception) {
@@ -403,6 +410,8 @@ final class SettingsAdminController extends Controller
                 'voteReminder' => $site->voteReminder,
                 'hasSmtp' => $site->hasSmtp,
                 'cacheEnabled' => $site->cacheEnabled,
+                'minifyCss' => $site->minifyCss,
+                'minifyJs' => $site->minifyJs,
                 'disableVisitorGraph' => $site->disableVisitorGraph,
                 'cdnEnabled' => $site->cdnEnabled,
                 'cdnUrl' => $site->cdnUrl,
@@ -496,6 +505,8 @@ final class SettingsAdminController extends Controller
             'vote_reminder' => $site->voteReminder,
             'has_smtp' => $site->hasSmtp,
             'cache_enabled' => $site->cacheEnabled,
+            'minify_css' => $site->minifyCss,
+            'minify_js' => $site->minifyJs,
             'disable_visitor_graph' => $site->disableVisitorGraph,
             'cdn_enabled' => $site->cdnEnabled,
             'cdn_url' => $site->cdnUrl,

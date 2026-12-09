@@ -564,4 +564,8 @@ $lang['connectionsProtectionHelp'] = 'Encrypt the local CMS/Auth configuration w
 $lang['connectionsProtectionAction'] = 'Protect database configuration';
 $lang['connectionsSaved'] = 'The private database configuration is encrypted and readable with its installation key.';
 $lang['connectionsSaveFailed'] = 'The configuration could not be protected. Check private file permissions and restore the matching key if it is missing. Existing credentials were not replaced.';
+$lang['enableCssMinify'] = 'Minify CSS';
+$lang['enableJsMinify'] = 'Minify JavaScript';
+$lang['minifyHelp'] = 'Compresses local CSS/JS and caches versioned files automatically. Existing vendor min-files are kept. Disable either option to serve originals; original files are never changed.';
+
 return $lang;
