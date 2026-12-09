@@ -14,7 +14,8 @@ if (($argv[1] ?? '') !== '--integration' || !is_file($argv[2] ?? '')) {
     exit(0);
 }
 require __DIR__ . '/database_backups_contract.php';
-$configuration = require $argv[2];
+require_once __DIR__ . '/../app/FusionGen/Configuration/EncryptedConnectionConfiguration.php';
+$configuration = FusionGen\Configuration\EncryptedConnectionConfiguration::read($argv[2]);
 $config = $configuration['default'];
 if (!in_array($config['hostname'], ['localhost', '127.0.0.1'], true)) throw new RuntimeException('Integration fixture is local-only.');
 $db = new mysqli($config['hostname'], $config['username'], $config['password'], '', (int) ($config['port'] ?? 3306));

@@ -3,6 +3,7 @@
 namespace FusionGen\Installation;
 
 use FusionGen\Configuration\PhpArrayExporter;
+use FusionGen\Configuration\EncryptedConnectionConfiguration;
 use RuntimeException;
 use Throwable;
 
@@ -35,12 +36,30 @@ final class ConnectionConfigurationWriter
                 : ($this->existingEncryptionConfiguration()
                 ?? $this->newEncryptionConfiguration()),
         ];
-        $temporary = tempnam($directory, 'fusiongen-db-');
+        $this->store($configuration);
+    }
+
+    /** Encrypts an existing installation without changing any connection or realm key. */
+    public function protect(): void
+    {
+        $configuration = EncryptedConnectionConfiguration::read($this->path);
+        if (!EncryptedConnectionConfiguration::isProtected($this->path)) {
+            $this->store($configuration);
+        }
+    }
+
+    private function store(array $configuration): void
+    {
+        if (is_link($this->path)) {
+            throw new RuntimeException('Connection configuration must not be a symbolic link.');
+        }
+        $envelope = EncryptedConnectionConfiguration::encode($this->path, $configuration);
+        $temporary = tempnam(dirname($this->path), 'fusiongen-db-');
         if ($temporary === false) {
             throw new RuntimeException('Connection configuration cannot be prepared.');
         }
 
-        $contents = '<?php' . PHP_EOL . PHP_EOL . 'return ' . PhpArrayExporter::export($configuration) . ';' . PHP_EOL;
+        $contents = '<?php' . PHP_EOL . PHP_EOL . 'return ' . PhpArrayExporter::export($envelope) . ';' . PHP_EOL;
         if (file_put_contents($temporary, $contents, LOCK_EX) === false) {
             if (is_file($temporary)) {
                 unlink($temporary);
@@ -75,6 +94,9 @@ final class ConnectionConfigurationWriter
         }
 
         @chmod($this->path, 0600);
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($this->path, true);
+        }
     }
 
     /** Adds the encryption key to an existing pre-encryption connection config. */
@@ -83,7 +105,7 @@ final class ConnectionConfigurationWriter
         if (!is_file($this->path)) {
             throw new RuntimeException('Connection configuration does not exist.');
         }
-        $configuration = require $this->path;
+        $configuration = EncryptedConnectionConfiguration::read($this->path);
         if (!is_array($configuration)) {
             throw new RuntimeException('Connection configuration must return an array.');
         }
@@ -104,12 +126,7 @@ final class ConnectionConfigurationWriter
             'key' => 'base64:' . base64_encode(random_bytes(32)),
             'previous_keys' => [],
         ];
-        $contents = '<?php' . PHP_EOL . PHP_EOL . 'return ' . PhpArrayExporter::export($configuration) . ';' . PHP_EOL;
-        if (file_put_contents($this->path, $contents, LOCK_EX) === false) {
-            throw new RuntimeException('The realm encryption key could not be saved.');
-        }
-
-        @chmod($this->path, 0600);
+        $this->store($configuration);
     }
 
     /** @param array<string, mixed> $input
@@ -140,9 +157,12 @@ final class ConnectionConfigurationWriter
         }
 
         try {
-            $configuration = (static fn (string $path): mixed => require $path)($this->path);
-        } catch (Throwable) {
+            $configuration = EncryptedConnectionConfiguration::read($this->path);
+        } catch (\ParseError) {
+            // Recover an incomplete first installer write, but never suppress crypto/key failures.
             return null;
+        } catch (Throwable) {
+            throw new RuntimeException('Existing private connection configuration could not be read.');
         }
         if (!is_array($configuration)) {
             return null;

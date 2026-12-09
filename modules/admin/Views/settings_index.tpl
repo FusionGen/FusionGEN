@@ -14,6 +14,16 @@
     </div>
 {/if}
 
+<section class="card admin-card mb-3" id="settings-connections">
+    <h2>{lang('connectionsProtectionTitle', 'admin')}</h2>
+    <p>{lang('connectionsProtectionHelp', 'admin')}</p>
+    <form class="admin-form" action="{$connectionsAction}" method="post" data-ajax-refresh="none">
+        <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
+        <input type="hidden" name="confirm" value="encrypt">
+        <p><label>{lang('totpCode', 'admin')}<input type="text" name="totp_code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9][0-9][0-9][0-9][0-9][0-9]" maxlength="6"></label></p>
+        <button class="btn btn-primary" type="submit">{lang('connectionsProtectionAction', 'admin')}</button>
+    </form>
+</section>
 <ul class="nav nav-tabs mb-3" role="tablist">
     <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#settings-website" type="button" role="tab">{lang('websiteSettings', 'admin')}</button></li>
     <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-mail" type="button" role="tab">{lang('smtpSettings', 'admin')}</button></li>

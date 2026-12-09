@@ -21,7 +21,8 @@ register_shutdown_function(static function () use ($private): void {
 foreach (['Config', 'Database/Migrations'] as $directory) {
     $source = dirname(__DIR__) . '/app/' . $directory;
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($source, FilesystemIterator::SKIP_DOTS)) as $file) {
-        if (!$file->isFile() || $file->isLink() || $file->getExtension() !== 'php' || $file->getFilename() === 'connections.php') continue;
+        if (!$file->isFile() || $file->isLink() || $file->getExtension() !== 'php'
+            || in_array($file->getFilename(), ['connections.php', 'connections.key.php'], true)) continue;
         $target = $private . '/app/' . $directory . '/' . substr($file->getPathname(), strlen($source) + 1);
         if (!is_dir(dirname($target))) mkdir(dirname($target), 0700, true);
         copy($file->getPathname(), $target);
@@ -38,7 +39,7 @@ mkdir($paths->writableDirectory, 0700, true);
 mkdir($paths->writableDirectory . '/cache', 0700, true);
 require $paths->systemDirectory . '/Boot.php';
 CodeIgniter\Boot::bootConsole($paths);
-$configuration = require $options['connections'];
+$configuration = FusionGen\Configuration\EncryptedConnectionConfiguration::read($options['connections']);
 $config = $configuration['default'];
 if (!in_array($config['hostname'], ['localhost', '127.0.0.1', '::1'], true)) throw new RuntimeException('Local server required.');
 $control = V2UpgradeJob::connect($config, true);

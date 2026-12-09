@@ -12,7 +12,7 @@ $configurationPath = '';
 foreach ($argv as $argument) if (str_starts_with($argument, '--connections=')) $configurationPath = substr($argument, 14);
 if (!is_file($configurationPath)) throw new RuntimeException('An explicit local connections.php is required.');
 $configurationHash = hash_file('sha256', $configurationPath);
-$cfg = require $configurationPath;
+$cfg = FusionGen\Configuration\EncryptedConnectionConfiguration::read($configurationPath);
 if (!in_array($cfg['default']['hostname'], ['localhost', '127.0.0.1', '::1'], true)) throw new RuntimeException('Local server required.');
 $control = FusionGen\Installation\V2UpgradeJob::connect($cfg['default'], true);
 $prefix = 'fg_v2_contract_' . bin2hex(random_bytes(6));
@@ -81,7 +81,7 @@ try {
     $check(json_decode($page['name'], true)['de'] === 'Übersicht', 'Page translation lost');
     $check(json_decode($target->table('pages')->where('id',2)->get()->getRowArray()['name'], true)['de'] === 'Bewahren', 'Canonical page translation lost');
     $jobs->activate($id, new FusionGen\Installation\ConnectionConfigurationWriter($directory.'/connections.php'));
-    $privateConfig = require $directory.'/connections.php';
+    $privateConfig = FusionGen\Configuration\EncryptedConnectionConfiguration::read($directory.'/connections.php');
     $cipher = (new FusionGen\Installation\V2UpgradeMigrator($target, substr($privateConfig['encryption']['key'],7)))->cipher();
     $realm = $target->table('realms')->get()->getRowArray();
     $check($cipher->decrypt($realm['password'],1,'password') === 'fixture-secret', 'Realm credentials cannot be decrypted');

@@ -63,6 +63,8 @@ These operator-owned files are protected and must never be replaced:
 
 - `.env`
 - `app/Config/connections.php`
+- `app/Config/connections.key.php` (private bootstrap key)
+- `app/Config/connections.key.php.lock`
 - `app/Config/fusion.php`
 - `app/Config/mail.php`
 - `app/Config/owner-config.php`

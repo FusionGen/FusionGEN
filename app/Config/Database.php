@@ -121,7 +121,7 @@ class Database extends Config
             return;
         }
 
-        $connections = require $path;
+        $connections = \FusionGen\Configuration\EncryptedConnectionConfiguration::read($path);
         if (!is_array($connections)) {
             throw new \RuntimeException('connections.php must return an array.');
         }

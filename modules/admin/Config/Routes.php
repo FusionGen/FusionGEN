@@ -50,6 +50,10 @@ final class Routes implements ModuleRouteProvider
         $routes->post('admin/realms/(:num)/delete', 'Modules\\Admin\\Controllers\\RealmAdminController::delete/$1', $realmOptions + ['as' => 'admin.realms.delete']);
         $settingsOptions = ['filter' => ['auth', 'permission:admin.manage_settings', 'audit:admin']];
         $routes->get('admin/settings', 'Modules\\Admin\\Controllers\\SettingsAdminController::index', $settingsOptions + ['as' => 'admin.settings.index']);
+        $routes->post('admin/settings/connections/protect', 'Modules\\Admin\\Controllers\\SettingsAdminController::protectConnections', [
+            'filter' => ['auth', 'permission:admin.manage_settings', 'audit:admin', 'totpstepup:admin/settings'],
+            'as' => 'admin.settings.connections.protect',
+        ]);
         $routes->post('admin/settings/website', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveWebsite', $settingsOptions + ['as' => 'admin.settings.website']);
         $routes->post('admin/settings/mail', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveMail', $settingsOptions + ['as' => 'admin.settings.mail']);
         $routes->post('admin/settings/performance', 'Modules\\Admin\\Controllers\\SettingsAdminController::savePerformance', $settingsOptions + ['as' => 'admin.settings.performance']);

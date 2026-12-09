@@ -10,6 +10,7 @@ const files = execFileSync('git', ['ls-files', '-z'], {cwd: root, encoding: 'utf
     .split('\0').filter(Boolean);
 const privateFiles = new Set([
     '.env', 'app/Config/connections.php', 'app/Config/owner-config.php',
+    'app/Config/connections.key.php', 'app/Config/connections.key.php.lock',
     'app/Config/fusion.php', 'app/Config/mail.php',
 ]);
 const rules = [

@@ -41,6 +41,20 @@ final class SettingsAdminController extends Controller
         return $this->renderIndex();
     }
 
+    public function protectConnections(): ResponseInterface|string
+    {
+        if (!$this->validateData(['confirm' => $this->request->getPost('confirm')], ['confirm' => 'required|in_list[encrypt]'])) {
+            return $this->invalid();
+        }
+        try {
+            (new \FusionGen\Installation\ConnectionConfigurationWriter(APPPATH . 'Config/connections.php'))->protect();
+        } catch (Throwable $exception) {
+            return $this->failure('connections', $exception);
+        }
+
+        return $this->saved('connections');
+    }
+
     public function saveWebsite(): ResponseInterface|string
     {
         $input = $this->input([
@@ -446,6 +460,7 @@ final class SettingsAdminController extends Controller
             'cdnAction' => site_url('admin/settings/cdn'),
             'securityAction' => site_url('admin/settings/security'),
             'appearanceAction' => site_url('admin/settings/appearance'),
+            'connectionsAction' => site_url('admin/settings/connections/protect'),
             'csrfName' => csrf_token(),
             'csrfHash' => csrf_hash(),
             'locale' => $this->request->getLocale(),

@@ -559,4 +559,9 @@ $lang['databaseBackups'] = [
     'invalid' => 'Invalid backup policy or unavailable backup. Check permissions, storage and server configuration.',
 ];
 
+$lang['connectionsProtectionTitle'] = 'Private database configuration';
+$lang['connectionsProtectionHelp'] = 'Encrypt the local CMS/Auth configuration without a shell. Back up connections.php and the separate connections.key.php securely. The key is required to restore the configuration.';
+$lang['connectionsProtectionAction'] = 'Protect database configuration';
+$lang['connectionsSaved'] = 'The private database configuration is encrypted and readable with its installation key.';
+$lang['connectionsSaveFailed'] = 'The configuration could not be protected. Check private file permissions and restore the matching key if it is missing. Existing credentials were not replaced.';
 return $lang;

@@ -16,7 +16,7 @@ require __DIR__ . '/../modules/register/Infrastructure/EmulatorAccountRegistrar.
 $configurationPath = realpath($options['connections']);
 if ($configurationPath === false) throw new RuntimeException('An explicit local configuration is required.');
 $configurationHash = hash_file('sha256', $configurationPath);
-$configuration = require $configurationPath;
+$configuration = FusionGen\Configuration\EncryptedConnectionConfiguration::read($configurationPath);
 $connection = $configuration['default'];
 if (!in_array($connection['hostname'], ['localhost', '127.0.0.1', '::1'], true)) throw new RuntimeException('Local server required.');
 $control = FusionGen\Installation\V2UpgradeJob::connect($connection, true);

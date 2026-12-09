@@ -559,4 +559,9 @@ $lang['databaseBackups'] = [
     'invalid' => 'Configuración inválida o copia no disponible. Revise permisos y configuración.',
 ];
 
+$lang['connectionsProtectionTitle'] = 'Configuración privada de bases de datos';
+$lang['connectionsProtectionHelp'] = 'Cifra la configuración local CMS/Auth sin acceso shell. Guarde connections.php y la clave independiente connections.key.php de forma segura. La clave es necesaria para restaurar la configuración.';
+$lang['connectionsProtectionAction'] = 'Proteger la configuración';
+$lang['connectionsSaved'] = 'La configuración privada está cifrada y se puede leer con su clave de instalación.';
+$lang['connectionsSaveFailed'] = 'No se pudo proteger la configuración. Compruebe los permisos y restaure la clave correspondiente si falta. No se reemplazaron las credenciales existentes.';
 return $lang;

@@ -33,11 +33,23 @@ workers use the same field-bound cipher. Only the authorized realm edit form
 receives decrypted usernames; public realm descriptors and backup listings do
 not include them. Backups decrypt credentials only when resolving a target.
 
-The CMS and shared authentication connection credentials in non-public,
-Git-ignored `app/Config/connections.php` remain ordinary PHP configuration, not
-encrypted realm records. The key must be backed up securely with the database;
-copying that configuration also copies the installation key. A database-only
-disclosure is different from a compromise of both the database and this file.
+The entire CMS/Auth configuration, including its realm encryption material, is
+stored as an authenticated AES-256-GCM envelope in non-public, Git-ignored
+`app/Config/connections.php`. Its separate random 256-bit bootstrap key lives in
+`app/Config/connections.key.php`; both files must be backed up securely and are
+protected from update replacement. No DB or CI4 encryption service is needed to
+open the envelope, so database startup has no circular dependency.
+
+New installer writes are encrypted immediately. Migration
+`2026-12-09-000002` converts an existing plaintext config without changing its
+realm key or connection settings. Operators without CLI access can also use
+**ACP → Settings → Private database configuration** to perform this conversion.
+It is a CSRF/permission/PIN-protected POST and requires TOTP when enabled.
+Runtime reads of legacy plaintext files remain available until conversion;
+missing/wrong keys or tampered encrypted files fail closed and are never
+silently replaced with a new key. Losing the bootstrap key makes the encrypted
+configuration unrecoverable. Full access to both private files defeats this
+at-rest protection; it is not protection against a compromised PHP process.
 * Use CI4 connections, Query Builder, and repositories. Preserve raw SQL only when documented as emulator-specific and bind every value.
 * Migrate the CMS schema using CI4 migrations. Do not attempt to run game-server schemas through CMS migrations; their ownership remains with the selected emulator/server distribution.
 

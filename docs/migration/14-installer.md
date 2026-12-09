@@ -1,5 +1,11 @@
 # Native CI4 installer
 
+CMS/Auth settings are written as an encrypted envelope in private
+`app/Config/connections.php`, with a separately generated private
+`app/Config/connections.key.php`. Back up both files. The browser installer
+requires neither a shell nor `spark serve`. Existing installations can protect
+their config from ACP settings or through the normal update migration.
+
 The installer is available only while `writable/install/installed.lock` does not exist. Before that marker, CI4 registers only the explicit installer routes and does not load database-backed modules. Completion creates the marker atomically; the final installer step must do this only after schema migrations, realm creation, initial owner creation and package reconciliation succeed.
 
 The first native step performs preflight checks and accepts separate CMS and

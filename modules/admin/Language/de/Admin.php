@@ -559,4 +559,9 @@ $lang['databaseBackups'] = [
     'invalid' => 'Ungültige Backup-Einstellung oder Sicherung nicht verfügbar. Berechtigungen, Speicher und Serverkonfiguration prüfen.',
 ];
 
+$lang['connectionsProtectionTitle'] = 'Private Datenbankkonfiguration';
+$lang['connectionsProtectionHelp'] = 'Verschlüsselt die lokale CMS/Auth-Konfiguration ohne Shellzugriff. connections.php und die separate connections.key.php sicher sichern. Ohne den Schlüssel lässt sich die Konfiguration nicht wiederherstellen.';
+$lang['connectionsProtectionAction'] = 'Datenbankkonfiguration schützen';
+$lang['connectionsSaved'] = 'Die private Datenbankkonfiguration ist verschlüsselt und mit ihrem Installationsschlüssel lesbar.';
+$lang['connectionsSaveFailed'] = 'Die Konfiguration konnte nicht geschützt werden. Dateirechte prüfen und einen fehlenden passenden Schlüssel aus der Sicherung wiederherstellen. Bestehende Zugangsdaten wurden nicht ersetzt.';
 return $lang;

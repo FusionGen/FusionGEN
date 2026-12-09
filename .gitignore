@@ -16,6 +16,8 @@ uploads/*
 
 .env
 app/Config/connections.php
+app/Config/connections.key.php
+app/Config/connections.key.php.lock
 app/Config/owner-config.php
 app/Config/fusion.php
 app/Config/mail.php

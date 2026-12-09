@@ -28,7 +28,7 @@ final class Encryption extends BaseConfig
             return;
         }
 
-        $configuration = require $path;
+        $configuration = \FusionGen\Configuration\EncryptedConnectionConfiguration::read($path);
         $encryption = is_array($configuration) ? ($configuration['encryption'] ?? null) : null;
         if (!is_array($encryption)) {
             return;

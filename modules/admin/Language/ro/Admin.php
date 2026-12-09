@@ -559,4 +559,9 @@ $lang['databaseBackups'] = [
     'invalid' => 'Setare invalidă sau backup indisponibil. Verificați drepturile și configurația.',
 ];
 
+$lang['connectionsProtectionTitle'] = 'Configurare privată a bazelor de date';
+$lang['connectionsProtectionHelp'] = 'Criptează configurarea locală CMS/Auth fără acces shell. Salvați în siguranță connections.php și cheia separată connections.key.php. Cheia este necesară pentru restaurare.';
+$lang['connectionsProtectionAction'] = 'Protejează configurarea';
+$lang['connectionsSaved'] = 'Configurarea privată este criptată și poate fi citită cu cheia instalării.';
+$lang['connectionsSaveFailed'] = 'Configurarea nu a putut fi protejată. Verificați permisiunile și restaurați cheia corespunzătoare dacă lipsește. Datele de acces existente nu au fost înlocuite.';
 return $lang;

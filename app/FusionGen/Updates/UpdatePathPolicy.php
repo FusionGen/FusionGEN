@@ -95,6 +95,8 @@ final class UpdatePathPolicy
         foreach ([
             '.env',
             'app/Config/connections.php',
+            'app/Config/connections.key.php',
+            'app/Config/connections.key.php.lock',
             'app/Config/fusion.php',
             'app/Config/mail.php',
             'app/Config/owner-config.php',

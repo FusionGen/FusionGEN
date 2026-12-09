@@ -12,7 +12,7 @@ require $paths->systemDirectory . '/Boot.php'; CodeIgniter\Boot::bootConsole($pa
 $configurationPath = realpath($options['connections']);
 if ($configurationPath === false) throw new RuntimeException('An explicit connections.php is required.');
 $configurationHash = hash_file('sha256', $configurationPath);
-$cfg = require $configurationPath;
+$cfg = FusionGen\Configuration\EncryptedConnectionConfiguration::read($configurationPath);
 if (!in_array($cfg['default']['hostname'], ['localhost', '127.0.0.1', '::1'], true)) throw new RuntimeException('Local server required.');
 $private = sys_get_temp_dir() . '/fg-v2-rehearsal-' . bin2hex(random_bytes(6));
 mkdir($private, 0700);
