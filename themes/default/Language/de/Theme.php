@@ -33,4 +33,6 @@ $lang['manifestName'] = 'Standard';
 
 $lang['manifestDescription'] = 'Native CI4-Portierung des ursprünglichen öffentlichen FusionGEN-Themes.';
 
+$lang['backgroundRequestFailed'] = 'Die E-Mail-Verarbeitung im Hintergrund ist derzeit nicht verfügbar. Bitte versuche es später erneut.';
+
 return $lang;

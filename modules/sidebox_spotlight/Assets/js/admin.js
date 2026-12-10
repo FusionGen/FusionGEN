@@ -82,7 +82,7 @@
                     const fallback = container?.dataset.moveFailed ?? '';
                     await alertResult(
                         'error',
-                        error instanceof Error && error.message !== '' ? error.message : fallback,
+                        error instanceof Error && !(error instanceof SyntaxError) && !(error instanceof TypeError) && error.message !== '' ? error.message : fallback,
                     );
                 } finally {
                     button.disabled = false;

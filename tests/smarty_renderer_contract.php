@@ -82,6 +82,7 @@ try {
         'csrfName' => 'csrf_test',
         'csrfHash' => 'hash',
         'text' => [
+            'backgroundRequestFailed' => 'Background request unavailable.',
             'home' => 'Home',
             'login' => 'Login',
             'register' => 'Register',

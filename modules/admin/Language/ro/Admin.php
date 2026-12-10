@@ -568,4 +568,6 @@ $lang['enableCssMinify'] = 'Minifică CSS';
 $lang['enableJsMinify'] = 'Minifică JavaScript';
 $lang['minifyHelp'] = 'Comprimă fișierele CSS/JS locale și păstrează rezultatele versionate în cache. Fișierele furnizorilor deja minificate rămân neschimbate. Dezactivează opțiunea pentru a încărca originalele, care nu sunt modificate niciodată.';
 
+$lang['mailQueueRunFailed'] = 'Procesarea e-mailurilor în fundal nu a putut porni. Verifică coada de e-mailuri din administrare.';
+
 return $lang;

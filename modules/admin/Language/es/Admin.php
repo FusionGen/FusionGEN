@@ -568,4 +568,6 @@ $lang['enableCssMinify'] = 'Minificar CSS';
 $lang['enableJsMinify'] = 'Minificar JavaScript';
 $lang['minifyHelp'] = 'Comprime archivos CSS/JS locales y almacena resultados versionados en caché. Los archivos de proveedores ya minificados se conservan. Desactiva cada opción para cargar los originales, que nunca se modifican.';
 
+$lang['mailQueueRunFailed'] = 'No se pudo iniciar el procesamiento de correo en segundo plano. Revisa la cola de correo en la administración.';
+
 return $lang;

@@ -48,4 +48,6 @@ $lang['permissionCompose'] = 'Compune mesaje private.';
 $lang['permissionReply'] = 'Răspunde la propriile conversații private.';
 $lang['permissionDelete'] = 'Șterge mesaje din propria căsuță.';
 
+$lang['recipientSearchFailed'] = 'Sugestiile de destinatari nu au putut fi încărcate. Poți introduce numele manual.';
+
 return $lang;

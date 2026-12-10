@@ -12,8 +12,9 @@
     };
 
     const showErrors = (form, errors) => {
+        let shown = 0;
         if (!errors || typeof errors !== 'object') {
-            return;
+            return shown;
         }
         for (const [field, message] of Object.entries(errors)) {
             const prefix = form.id === 'ucp-delete-account-form'
@@ -21,10 +22,12 @@
                 : 'ucp-';
             const output = document.getElementById(`${prefix}${field}-error`)
                 || document.getElementById(`ucp-${field}-error`);
-            if (output instanceof HTMLElement && typeof message === 'string') {
+            if (output instanceof HTMLElement && typeof message === 'string' && message.trim() !== '') {
                 output.textContent = message;
+                shown++;
             }
         }
+        return shown;
     };
 
     forms.forEach((form) => {
@@ -59,6 +62,8 @@
                     }
                 }
                 clearErrors(form);
+                const status = document.getElementById('ucp-global-status');
+                if (status instanceof HTMLElement) status.textContent = '';
                 if (button instanceof HTMLButtonElement) {
                     button.disabled = true;
                 }
@@ -67,6 +72,7 @@
                     body: () => new FormData(form),
                 });
                 const result = await response.json();
+                if (!result || typeof result !== 'object' || Array.isArray(result)) throw new Error('invalid_response');
                 if (response.ok && typeof result.redirect === 'string') {
                     if (window.Swal && typeof result.message === 'string') {
                         await window.Swal.fire({
@@ -78,11 +84,19 @@
                     window.location.assign(result.redirect);
                     return;
                 }
-                showErrors(form, result.errors);
+                const shown = showErrors(form, result.errors);
+                if (shown === 0 && status instanceof HTMLElement) {
+                    const messages = result.errors && typeof result.errors === 'object'
+                        ? Object.values(result.errors).filter(value => typeof value === 'string' && value.trim() !== '') : [];
+                    status.textContent = typeof result.message === 'string' && result.message.trim() !== ''
+                        ? result.message : messages.join(' ') || form.dataset.unavailable || '';
+                    status.setAttribute('role', 'alert');
+                }
             } catch {
                 const output = document.getElementById('ucp-global-status');
                 if (output instanceof HTMLElement) {
                     output.textContent = form.dataset.unavailable || '';
+                    output.setAttribute('role', 'alert');
                 }
             } finally {
                 submitting = false;

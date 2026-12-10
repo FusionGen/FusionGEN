@@ -32,4 +32,6 @@ $lang['manifestName'] = 'Implicită';
 
 $lang['manifestDescription'] = 'Portare CI4 nativă a temei publice FusionGEN originale.';
 
+$lang['backgroundRequestFailed'] = 'Procesarea e-mailurilor în fundal nu este disponibilă momentan. Încearcă mai târziu.';
+
 return $lang;

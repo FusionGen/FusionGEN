@@ -54,4 +54,6 @@ $lang['permissionEdit'] = 'Erlaubt „Bearbeiten“ in Abstimmungsbereich.';
 
 $lang['permissionDelete'] = 'Erlaubt „Löschen“ in Abstimmungsbereich.';
 
+$lang['autofillFailed'] = 'Die Topsite-Details konnten nicht geladen werden. Du kannst die Felder weiterhin manuell ausfüllen.';
+
 return $lang;

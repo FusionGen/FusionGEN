@@ -110,6 +110,9 @@ client handles timeout, cancellation, invalid JSON, authentication expiry, CSRF
 rotation, and offline realms. Multiple widgets should load independently so one
 failure does not delay the page or erase successful results.
 
+See [ACP/UCP AJAX error handling](ajax-error-handling.md) for audited handlers,
+visible fallback requirements, retry constraints and regression coverage.
+
 ## Sensitive actions and TOTP
 
 Actions that change credentials or other security-sensitive account data must

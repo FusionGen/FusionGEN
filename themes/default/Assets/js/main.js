@@ -71,11 +71,12 @@ window.jQuery(($) => {
                 'X-Requested-With': 'XMLHttpRequest',
             },
             body,
-        }).then((response) => response.ok ? response.json() : null)
+        }).then((response) => {
+            if (!response.ok) throw new Error('mail_queue_failed');
+            return response.json();
+        })
             .then((result) => {
-                if (!result || typeof result.csrfHash !== 'string') {
-                    return;
-                }
+                if (!result || typeof result.csrfHash !== 'string') throw new Error('invalid_response');
                 document.body.dataset.csrfHash = result.csrfHash;
                 document.querySelectorAll('input[type="hidden"]').forEach((input) => {
                     if (input instanceof HTMLInputElement && input.name === csrfName) {
@@ -83,6 +84,12 @@ window.jQuery(($) => {
                     }
                 });
             })
-            .catch(() => {});
+            .catch(() => {
+                const notice = document.createElement('p');
+                notice.className = 'alert alert-warning';
+                notice.setAttribute('role', 'alert');
+                notice.textContent = document.body.dataset.backgroundError || '';
+                (document.querySelector('main') || document.body).prepend(notice);
+            });
     }, 250);
 })();

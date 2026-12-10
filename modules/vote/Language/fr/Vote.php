@@ -54,4 +54,6 @@ $lang['permissionEdit'] = 'Autorise « Modifier » dans Espace de vote.';
 
 $lang['permissionDelete'] = 'Autorise « Supprimer » dans Espace de vote.';
 
+$lang['autofillFailed'] = 'Les détails du site de vote n’ont pas pu être chargés. Vous pouvez remplir les champs manuellement.';
+
 return $lang;

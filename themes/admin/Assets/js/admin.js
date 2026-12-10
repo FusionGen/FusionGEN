@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const message = typeof payload.message === 'string'
                     ? payload.message
                     : (typeof payload.error === 'string' ? payload.error : '');
-                if (!response.ok || payload.ok === false || payload.status === 'error') {
+                if (!response.ok || (payload.ok !== true && payload.status !== 'success')) {
                     throw new Error(message || document.body.dataset.actionFailed || '');
                 }
                 if (typeof payload.redirect === 'string' && payload.redirect !== '') {
@@ -441,6 +441,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            if (!contentType.includes('text/html')) {
+                throw new Error(document.body.dataset.actionFailed || '');
+            }
             const page = new window.DOMParser().parseFromString(await response.text(), 'text/html');
             const errorMessage = window.FusionGenAdmin.responseMessage(page, '.admin-alert[role="alert"]');
             if (!response.ok || errorMessage !== '') {
@@ -448,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     page.body?.dataset.csrfName || '',
                     page.body?.dataset.csrfHash || '',
                 );
-                throw new Error(errorMessage || page.body?.textContent.trim() || document.body.dataset.actionFailed || '');
+                throw new Error(errorMessage || document.body.dataset.actionFailed || '');
             }
             const successMessage = window.FusionGenAdmin.responseMessage(
                 page,
@@ -475,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             await window.FusionGenAdmin.alert(
                 'error',
-                error instanceof Error && error.message !== ''
+                error instanceof Error && !(error instanceof SyntaxError) && !(error instanceof TypeError) && error.message !== ''
                     ? error.message
                     : (document.body.dataset.actionFailed || ''),
             );
@@ -686,7 +689,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const accountTable = document.querySelector('[data-admin-account-table]');
     if (accountSearch instanceof HTMLFormElement && accountTable instanceof HTMLElement) {
         const tableUrl = accountSearch.dataset.tableUrl || '';
+        let accountRequest = null;
         const loadAccounts = async (pageUrl, updateHistory = false) => {
+            accountRequest?.abort();
+            const controller = new AbortController();
+            accountRequest = controller;
             const url = new URL(pageUrl, window.location.href);
             const query = url.searchParams;
             const endpoint = new URL(tableUrl, window.location.href);
@@ -700,7 +707,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         Accept: 'text/html',
                         'X-Requested-With': 'XMLHttpRequest',
                     },
+                    signal: controller.signal,
                 });
+                if (accountRequest !== controller || controller.signal.aborted) return;
+                if (!response.ok) throw new Error('account_table_failed');
                 const contentType = response.headers.get('content-type') || '';
                 if (contentType.includes('application/json')) {
                     const payload = await response.json();
@@ -711,8 +721,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     throw new Error('Unexpected JSON response.');
                 }
+                if (!contentType.includes('text/html')) throw new Error('invalid_response');
                 const markup = await response.text();
+                if (accountRequest !== controller || controller.signal.aborted) return;
                 const parsed = new window.DOMParser().parseFromString(markup, 'text/html');
+                if (!parsed.querySelector('table.admin-table')) throw new Error('invalid_response');
                 accountTable.replaceChildren(
                     ...Array.from(parsed.body.childNodes).map((node) => (
                         document.importNode(node, true)
@@ -728,12 +741,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 });
             } catch (error) {
+                if (accountRequest !== controller || controller.signal.aborted) return;
                 const paragraph = document.createElement('p');
                 paragraph.className = 'alert alert-danger';
+                paragraph.setAttribute('role', 'alert');
                 paragraph.textContent = body.dataset.accountTableError || '';
                 accountTable.replaceChildren(paragraph);
             } finally {
-                accountTable.setAttribute('aria-busy', 'false');
+                if (accountRequest === controller) accountTable.setAttribute('aria-busy', 'false');
             }
         };
 
@@ -768,11 +783,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 'X-Requested-With': 'XMLHttpRequest',
             },
             body,
-        }).then((response) => response.ok ? response.json() : null)
+        }).then((response) => {
+            if (!response.ok) throw new Error('mail_queue_failed');
+            return response.json();
+        })
             .then((result) => {
-                if (!result || typeof result.csrfHash !== 'string') {
-                    return;
-                }
+                if (!result || typeof result.csrfHash !== 'string') throw new Error('invalid_response');
                 document.body.dataset.csrfHash = result.csrfHash;
                 document.querySelectorAll('input[type="hidden"]').forEach((input) => {
                     if (input instanceof HTMLInputElement && input.name === csrfName) {
@@ -780,6 +796,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             })
-            .catch(() => {});
+            .catch(() => {
+                // This background POST must not be replayed automatically.
+                const notice = document.createElement('p');
+                notice.className = 'alert alert-warning';
+                notice.setAttribute('role', 'alert');
+                notice.textContent = document.body.dataset.mailQueueError || document.body.dataset.actionFailed || '';
+                (document.querySelector('.admin-workspace') || document.body).prepend(notice);
+            });
     }, 250);
 })();

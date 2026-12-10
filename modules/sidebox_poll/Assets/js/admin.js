@@ -46,7 +46,8 @@ const submitPollForm = async (form) => {
         const payload = await response.json();
         updatePollCsrf(payload);
         if (!response.ok || payload?.status !== 'success') {
-            await pollAdminError(typeof payload?.message === 'string' ? payload.message : '');
+            await pollAdminError(typeof payload?.message === 'string' && payload.message.trim() !== ''
+                ? payload.message : form.dataset.failed || '');
             return;
         }
 

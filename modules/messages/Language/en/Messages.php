@@ -48,4 +48,6 @@ $lang['permissionCompose'] = 'Compose private messages.';
 $lang['permissionReply'] = 'Reply to owned private conversations.';
 $lang['permissionDelete'] = 'Delete messages from the user’s own mailbox.';
 
+$lang['recipientSearchFailed'] = 'User suggestions could not be loaded. You can still enter the recipient name manually.';
+
 return $lang;

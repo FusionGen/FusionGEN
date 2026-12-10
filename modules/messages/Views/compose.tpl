@@ -27,13 +27,15 @@
                         maxlength="32"
                         autocomplete="off"
                         spellcheck="false"
-                        aria-describedby="messages-recipient-hint"
+                        aria-describedby="messages-recipient-hint messages-recipient-status"
                         aria-controls="messages-recipient-results"
                         aria-autocomplete="list"
                         data-recipients-url="{$recipientsUrl}"
+                        data-search-failed="{$text.recipientSearchFailed}"
                         required
                     >
                     <small id="messages-recipient-hint">{$text.recipientSearchHint}</small>
+                    <p id="messages-recipient-status" role="alert"></p>
                     <div class="messages-recipient-results" hidden>
                         <span class="sr-only">{$text.recipientSuggestions}</span>
                         <ul id="messages-recipient-results" role="listbox"></ul>

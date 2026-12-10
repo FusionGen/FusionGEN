@@ -23,6 +23,7 @@ if (recipient instanceof HTMLInputElement) {
     const container = recipient.parentElement?.querySelector('.messages-recipient-results');
     const list = document.getElementById('messages-recipient-results');
     const empty = container?.querySelector('[data-no-recipients]');
+    const status = document.getElementById('messages-recipient-status');
     let timeout = 0;
     let request = null;
 
@@ -63,6 +64,7 @@ if (recipient instanceof HTMLInputElement) {
     recipient.addEventListener('input', () => {
         window.clearTimeout(timeout);
         request?.abort();
+        if (status instanceof HTMLElement) status.textContent = '';
         const query = recipient.value.trim();
         if (query.length < 2) {
             closeResults();
@@ -74,24 +76,28 @@ if (recipient instanceof HTMLInputElement) {
             if (!endpoint) {
                 return;
             }
-            request = new AbortController();
+            const controller = new AbortController();
+            request = controller;
             try {
                 const url = new URL(endpoint, window.location.origin);
                 url.searchParams.set('query', query);
                 const response = await fetch(url, {
                     credentials: 'same-origin',
                     headers: { 'X-Requested-With': 'XMLHttpRequest' },
-                    signal: request.signal,
+                    signal: controller.signal,
                 });
+                if (request !== controller || controller.signal.aborted) return;
                 if (!response.ok) {
-                    closeResults();
-                    return;
+                    throw new Error('recipient_search_failed');
                 }
                 const result = await response.json();
-                showRecipients(Array.isArray(result.recipients) ? result.recipients : []);
+                if (request !== controller || controller.signal.aborted) return;
+                if (!result || !Array.isArray(result.recipients)) throw new Error('invalid_response');
+                showRecipients(result.recipients);
             } catch (error) {
-                if (!(error instanceof DOMException && error.name === 'AbortError')) {
+                if (request === controller && !controller.signal.aborted) {
                     closeResults();
+                    if (status instanceof HTMLElement) status.textContent = recipient.dataset.searchFailed || '';
                 }
             }
         }, 250);

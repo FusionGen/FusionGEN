@@ -9,6 +9,7 @@
                 method="post"
                 data-saved="{$text.changesSaved}"
                 data-invalid="{$text.avatarInvalid}"
+                data-unavailable="{$text.unavailable}"
             >
                 <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
                 <h2>{$text.playerAvatars}</h2>

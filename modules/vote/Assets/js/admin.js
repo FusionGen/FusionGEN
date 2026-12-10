@@ -38,7 +38,13 @@
                 : '';
         }
     };
+    let request = null;
     url.addEventListener('change', async () => {
+        request?.abort();
+        const controller = new AbortController();
+        request = controller;
+        const status = document.getElementById('vote-admin-status');
+        if (status instanceof HTMLElement) status.textContent = '';
         const csrf = form.querySelector('input[type="hidden"]');
         const body = new FormData();
         body.set('url', url.value);
@@ -48,16 +54,18 @@
         try {
             const response = await fetch(form.dataset.autofill || '', {
                 method: 'POST', credentials: 'same-origin',
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }, body,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }, body, signal: controller.signal,
             });
             const result = await response.json();
+            if (request !== controller || controller.signal.aborted) return;
+            if (!result || typeof result !== 'object' || Array.isArray(result)) throw new Error('invalid_response');
             if (csrf instanceof HTMLInputElement && typeof result.csrfHash === 'string') {
                 csrf.value = result.csrfHash;
             }
             if (! response.ok) {
-                renderCallback({ callbackSupported: false });
-                return;
+                throw new Error('autofill_failed');
             }
+            if (typeof result.callbackSupported !== 'boolean') throw new Error('invalid_response');
             renderCallback(result);
             const name = form.elements.namedItem('vote_sitename');
             const image = form.elements.namedItem('vote_image');
@@ -68,9 +76,11 @@
                 image.value = result.image;
             }
         } catch {
-            const status = document.getElementById('vote-admin-status');
+            if (request !== controller || controller.signal.aborted) return;
+            renderCallback({ callbackSupported: false });
             if (status instanceof HTMLElement) {
-                status.textContent = '';
+                status.textContent = form.dataset.autofillFailed || '';
+                status.setAttribute('role', 'alert');
             }
         }
     });

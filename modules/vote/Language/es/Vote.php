@@ -54,4 +54,6 @@ $lang['permissionEdit'] = 'Permite «Editar» en Panel de votación.';
 
 $lang['permissionDelete'] = 'Permite «Eliminar» en Panel de votación.';
 
+$lang['autofillFailed'] = 'No se pudieron cargar los datos del sitio de voto. Puedes rellenar los campos manualmente.';
+
 return $lang;

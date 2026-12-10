@@ -197,6 +197,9 @@
             if (!response.ok) {
                 throw new Error(typeof result.message === 'string' ? result.message : '');
             }
+            if (typeof result.statusLabel !== 'string' || result.statusLabel.trim() === '') {
+                throw new Error(form.dataset.errorMessage || '');
+            }
             applyUpdateStatus(scope, result);
             if (message instanceof HTMLElement) {
                 message.textContent = result.message || result.statusLabel || '';
@@ -204,7 +207,7 @@
             }
         } catch (error) {
             if (message instanceof HTMLElement) {
-                message.textContent = error instanceof Error && error.message !== ''
+                message.textContent = error instanceof Error && !(error instanceof SyntaxError) && !(error instanceof TypeError) && error.message !== ''
                     ? error.message
                     : form.dataset.errorMessage || '';
                 message.classList.add('admin-update-error');
@@ -349,11 +352,13 @@
             const message = document.createElement('p');
             message.className = 'admin-update-blocked';
             message.setAttribute('role', 'alert');
-            message.textContent = error instanceof Error && error.message !== ''
+            message.textContent = error instanceof Error && !(error instanceof SyntaxError) && !(error instanceof TypeError) && error.message !== ''
                 ? error.message
                 : container.dataset.errorMessage || '';
             container.replaceChildren(message);
             container.setAttribute('aria-busy', 'false');
+            const installButton = document.querySelector('[data-update-install-button]');
+            if (installButton instanceof HTMLButtonElement) installButton.disabled = true;
         } finally {
             window.clearTimeout(timeout);
         }

@@ -3,6 +3,7 @@
 <body
     class="gb ltr is-homepage is-compact is-fullwidth has-padding{if $hasSlider} has-slider{/if}"
     data-mail-queue-url="{$mailQueueUrl}"
+    data-background-error="{$text.backgroundRequestFailed}"
     data-csrf-name="{$csrfName}"
     data-csrf-hash="{$csrfHash}"
 >

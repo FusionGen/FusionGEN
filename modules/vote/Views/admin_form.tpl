@@ -11,7 +11,7 @@
 
 <section class="card admin-card">
     <div class="card-body">
-        <form class="admin-form" id="vote-admin-form" action="{$action}" method="post" data-autofill="{$autofillUrl}">
+        <form class="admin-form" id="vote-admin-form" action="{$action}" method="post" data-autofill="{$autofillUrl}" data-autofill-failed="{$text.autofillFailed}">
             <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
             <div class="admin-field-row">
                 <label class="form-group admin-field">

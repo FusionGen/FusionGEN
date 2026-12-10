@@ -54,4 +54,6 @@ $lang['permissionEdit'] = 'Edit topsites.';
 
 $lang['permissionDelete'] = 'Delete topsites.';
 
+$lang['autofillFailed'] = 'Topsite details could not be loaded. You can still fill in the fields manually.';
+
 return $lang;

@@ -48,4 +48,6 @@ $lang['permissionCompose'] = 'Private Nachrichten verfassen.';
 $lang['permissionReply'] = 'Auf eigene private Unterhaltungen antworten.';
 $lang['permissionDelete'] = 'Nachrichten aus dem eigenen Postfach löschen.';
 
+$lang['recipientSearchFailed'] = 'Die Empfängervorschläge konnten nicht geladen werden. Du kannst den Namen weiterhin manuell eingeben.';
+
 return $lang;

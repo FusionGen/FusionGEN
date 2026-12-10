@@ -6,6 +6,7 @@ const vm = require('node:vm');
 class Element {
     dataset = {}; listeners = {}; textContent = '';
     addEventListener(event, callback) { this.listeners[event] = callback; }
+    setAttribute(name, value) { this[name] = value; }
 }
 class Input extends Element {
     constructor(name, value) { super(); this.name = name; this.value = value; }

@@ -87,6 +87,7 @@ final class AdminShellContextBuilder
             'actionFailed',
             'cancel',
             'accountTableLoadFailed',
+            'mailQueueRunFailed',
         ];
 
         $text = array_combine(

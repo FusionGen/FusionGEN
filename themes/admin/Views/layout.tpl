@@ -25,6 +25,7 @@
     data-action-failed="{$text.actionFailed}"
     data-account-table-error="{$text.accountTableLoadFailed}"
     data-mail-queue-url="{$mailQueueUrl}"
+    data-mail-queue-error="{$text.mailQueueRunFailed}"
     data-fusion-editor-base-url="{$fusionEditorBaseUrl}"
     data-fusion-editor-version="{$fusionEditorVersion}"
     data-csrf-name="{$csrfName}"

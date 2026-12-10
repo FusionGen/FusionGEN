@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../themes/admin/Assets/js/admin.js'), 'utf8');
 
-function fixture(module, operation, action = '/admin/modules') {
+function fixture(module, operation, action = '/admin/modules', response = null) {
     class Element { constructor() { this.dataset = {}; } }
     class Input extends Element {
         constructor(name, value) { super(); this.name = name; this.value = value; }
@@ -55,6 +55,8 @@ function fixture(module, operation, action = '/admin/modules') {
         alert: (message) => alerts.push(message),
         async fetch(url, options) {
             calls.push({url, options});
+            if (response instanceof Error) throw response;
+            if (response) return response;
             return {
                 ok: true,
                 headers: {get: (name) => name === 'content-type' ? 'application/json' : null},
@@ -62,8 +64,10 @@ function fixture(module, operation, action = '/admin/modules') {
             };
         },
     };
+    class Doc { constructor() { this.body = {dataset: {}, textContent: 'PRIVATE PHP DIAGNOSTIC'}; } querySelector() { return null; } }
+    window.DOMParser = class { parseFromString() { return new Doc(); } };
     vm.runInNewContext(source, {
-        window, document, URL, FormData,
+        window, document, URL, FormData, Document: Doc,
         HTMLElement: Element, HTMLFormElement: Form, HTMLInputElement: Input, HTMLButtonElement: Button,
         HTMLSelectElement: Element, HTMLAnchorElement: Element, HTMLOptionElement: Element,
     });
@@ -112,6 +116,23 @@ function fixture(module, operation, action = '/admin/modules') {
         if (mode === 'pending') test.form.dataset.ajaxSubmitting = 'yes';
         assert.equal(await test.submit(), mode === 'pending');
         assert.equal(test.calls.length, 0);
+    }
+    for (const response of [
+        ...[403, 500].map(status => ({ok: false, status, headers: {get: () => 'application/json'}, json: async () => ({message: 'Denied'})})),
+        {ok: true, headers: {get: () => 'application/json'}, json: async () => ({})},
+        {ok: false, status: 500, headers: {get: () => 'text/html'}, text: async () => 'PRIVATE PHP DIAGNOSTIC'},
+        {ok: false, status: 403, headers: {get: () => 'text/plain'}, text: async () => 'Forbidden'},
+        {ok: true, headers: {get: () => 'application/json'}, json: async () => { throw new SyntaxError('Malformed JSON'); }},
+        new TypeError('Network disconnected'),
+    ]) {
+        const test = fixture('example', 'enable', '/admin/modules', response);
+        await test.submit();
+        assert.equal(test.calls.length, 1, 'Do not replay rejected or ambiguous POSTs');
+        assert.equal(test.alerts.length, 1);
+        assert.ok(test.alerts[0].length > 0);
+        assert.ok(!test.alerts[0].includes('PRIVATE PHP DIAGNOSTIC'));
+        assert.equal(test.button.disabled, false);
+        assert.equal(test.form.dataset.ajaxSubmitting, 'no');
     }
     console.log('Admin form submit contract passed (named action input, module toggles, CSRF refresh and request guards).');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

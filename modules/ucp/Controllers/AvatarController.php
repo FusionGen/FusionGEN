@@ -90,6 +90,7 @@ final class AvatarController extends Controller
                     'changeAvatar' => (string) lang('Ucp.changeAvatar'),
                     'changesSaved' => (string) lang('Ucp.changesSaved'),
                     'avatarInvalid' => (string) lang('Ucp.avatarInvalid'),
+                    'unavailable' => (string) lang('Ucp.unavailable'),
                 ],
             ],
             'js/avatar.js',

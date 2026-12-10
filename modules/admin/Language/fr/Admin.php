@@ -568,4 +568,6 @@ $lang['enableCssMinify'] = 'Minifier le CSS';
 $lang['enableJsMinify'] = 'Minifier le JavaScript';
 $lang['minifyHelp'] = 'Compresse les fichiers CSS/JS locaux et met les résultats versionnés en cache. Les fichiers fournisseurs déjà minifiés restent inchangés. Désactive une option pour charger les originaux, qui ne sont jamais modifiés.';
 
+$lang['mailQueueRunFailed'] = 'Le traitement des e-mails en arrière-plan n’a pas pu démarrer. Vérifiez la file des e-mails dans l’administration.';
+
 return $lang;

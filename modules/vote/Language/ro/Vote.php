@@ -54,4 +54,6 @@ $lang['permissionEdit'] = 'Permite „Editare” în Panou de votare.';
 
 $lang['permissionDelete'] = 'Permite „ștergere” în Panou de votare.';
 
+$lang['autofillFailed'] = 'Detaliile site-ului de vot nu au putut fi încărcate. Poți completa câmpurile manual.';
+
 return $lang;

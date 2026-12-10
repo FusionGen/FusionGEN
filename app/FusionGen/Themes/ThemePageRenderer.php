@@ -858,6 +858,7 @@ final class ThemePageRenderer
             'analyticsAccept',
             'analyticsDecline',
             'analyticsPreferences',
+            'backgroundRequestFailed',
             'latestNews',
             'welcomeTitle',
             'welcomeSubtitle',

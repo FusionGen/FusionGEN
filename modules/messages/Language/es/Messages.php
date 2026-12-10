@@ -48,4 +48,6 @@ $lang['permissionCompose'] = 'Redactar mensajes privados.';
 $lang['permissionReply'] = 'Responder a conversaciones privadas propias.';
 $lang['permissionDelete'] = 'Eliminar mensajes de la bandeja propia.';
 
+$lang['recipientSearchFailed'] = 'No se pudieron cargar las sugerencias de destinatarios. Puedes introducir el nombre manualmente.';
+
 return $lang;

@@ -32,4 +32,6 @@ $lang['manifestName'] = 'Predeterminado';
 
 $lang['manifestDescription'] = 'Adaptación nativa a CI4 del tema público original de FusionGEN.';
 
+$lang['backgroundRequestFailed'] = 'El procesamiento de correo en segundo plano no está disponible. Inténtalo más tarde.';
+
 return $lang;

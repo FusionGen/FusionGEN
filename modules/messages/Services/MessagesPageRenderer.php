@@ -276,6 +276,7 @@ final class MessagesPageRenderer
             'previous',
             'next',
             'recipientSearchHint',
+            'recipientSearchFailed',
             'recipientSuggestions',
             'noRecipientSuggestions',
         ];

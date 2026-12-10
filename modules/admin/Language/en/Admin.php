@@ -568,4 +568,6 @@ $lang['enableCssMinify'] = 'Minify CSS';
 $lang['enableJsMinify'] = 'Minify JavaScript';
 $lang['minifyHelp'] = 'Compresses local CSS/JS and caches versioned files automatically. Existing vendor min-files are kept. Disable either option to serve originals; original files are never changed.';
 
+$lang['mailQueueRunFailed'] = 'Background email processing could not be started. Check the mail queue in the ACP.';
+
 return $lang;

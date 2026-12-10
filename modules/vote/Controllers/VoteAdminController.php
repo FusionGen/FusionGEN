@@ -370,6 +370,7 @@ final class VoteAdminController extends Controller
             'confirmDelete',
             'noSites',
             'invalidSite',
+            'autofillFailed',
             'back',
         ];
 
