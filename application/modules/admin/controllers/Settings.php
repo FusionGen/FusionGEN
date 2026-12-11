@@ -160,6 +160,8 @@ class Settings extends MX_Controller
             'smtp_pass'   => $this->input->post('pass'),
             'smtp_port'   => $this->input->post('port'),
             'smtp_crypto' => $this->input->post('crypto'),
+            'crlf'        => "\r\n",
+            'newline'     => "\r\n"
         ];
 
         $this->email->initialize($config);
