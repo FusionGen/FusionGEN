@@ -2,6 +2,8 @@
 
 return [
     'use_own_smtp_settings' => false,
+    // Restricted failure diagnostics in the CI4 log; never raw SMTP transcripts.
+    'debug' => false,
     'sender' => '',
     'protocol' => 'smtp',
     'host' => '',

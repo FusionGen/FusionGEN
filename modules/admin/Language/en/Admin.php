@@ -260,6 +260,7 @@ $lang['mailQueueActionUnavailable'] = 'This failed queue entry is no longer avai
 $lang['cacheTitle'] = 'Cache';
 $lang['backupsTitle'] = 'Backups';
 $lang['contentSection'] = 'Content';
+$lang['websiteSection'] = 'Website';
 $lang['usersSection'] = 'Users';
 $lang['logsSection'] = 'Logs';
 $lang['administrateRole'] = 'Full administration';
@@ -569,5 +570,21 @@ $lang['enableJsMinify'] = 'Minify JavaScript';
 $lang['minifyHelp'] = 'Compresses local CSS/JS and caches versioned files automatically. Existing vendor min-files are kept. Disable either option to serve originals; original files are never changed.';
 
 $lang['mailQueueRunFailed'] = 'Background email processing could not be started. Check the mail queue in the ACP.';
+
+$lang['languageSettings'] = 'Language';
+$lang['maintenanceSettings'] = 'Maintenance';
+$lang['sliderSettings'] = 'Slider';
+$lang['saveLanguageSettings'] = 'Save language settings';
+$lang['saveMaintenanceSettings'] = 'Save maintenance settings';
+$lang['saveSliderSettings'] = 'Save slider settings';
+$lang['languageSaved'] = 'Language settings were saved.';
+$lang['languageSaveFailed'] = 'Language settings could not be saved.';
+$lang['maintenanceSaved'] = 'Maintenance settings were saved.';
+$lang['maintenanceSaveFailed'] = 'Maintenance settings could not be saved.';
+$lang['sliderSaved'] = 'Slider settings were saved.';
+$lang['sliderSaveFailed'] = 'Slider settings could not be saved.';
+$lang['smtpDebug'] = 'Enable mail transport diagnostics';
+$lang['smtpDebugHelp'] = 'Records failure categories and SMTP response codes in the protected CI4 log. No passwords, recipients or message content are recorded. Disable after troubleshooting.';
+$lang['smtpDebugLogs'] = 'Open system logs';
 
 return $lang;

@@ -375,6 +375,27 @@ try {
         }
     }
 
+    foreach ([false, true] as $immutable) {
+        $permissions = $renderer->render(__DIR__ . '/../modules/admin/Views', 'acl_group_form.tpl', [
+            'isEditing' => true, 'isImmutable' => $immutable, 'hasErrors' => false,
+            'text' => array_fill_keys(['edit', 'create', 'groups', 'back', 'immutableGroup', 'name', 'color', 'description', 'save', 'members', 'accountId', 'addMember', 'actions', 'delete', 'noEntries', 'permissions'], 'Label'),
+            'backUrl' => '/admin/acl', 'groupAction' => '/group', 'memberAction' => '/members',
+            'permissionsAction' => '/permissions', 'csrfName' => 'csrf', 'csrfHash' => 'test',
+            'group' => ['id' => 1, 'name' => 'Example'], 'members' => [],
+            'permissionGroups' => ['admin' => [
+                ['id' => 11, 'name' => 'manage_accounts', 'description' => 'Search and edit account profile data.'],
+                ['id' => 12, 'name' => 'empty_description', 'description' => ''],
+            ]],
+            'assignments' => [11 => true],
+        ]);
+        if (!str_contains($permissions, 'manage_accounts</strong> <small')
+            || !str_contains($permissions, 'class="admin-permission__description">Search and edit account profile data.</small>')
+            || !str_contains($permissions, 'value="11" checked' . ($immutable ? ' disabled' : '') . '>')
+            || !str_contains($permissions, 'value="12"' . ($immutable ? ' disabled' : '') . '>')) {
+            throw new RuntimeException('Permission labels must be separated without changing assignment or disabled state.');
+        }
+    }
+
     echo "Smarty renderer contract passed.\n";
 } finally {
     foreach (glob($compile . DIRECTORY_SEPARATOR . '*') ?: [] as $file) {

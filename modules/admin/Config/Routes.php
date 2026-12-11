@@ -61,6 +61,9 @@ final class Routes implements ModuleRouteProvider
         $routes->post('admin/settings/cdn', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveCdn', $settingsOptions + ['as' => 'admin.settings.cdn']);
         $routes->post('admin/settings/security', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveSecurity', $settingsOptions + ['as' => 'admin.settings.security']);
         $routes->post('admin/settings/appearance', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveAppearance', $settingsOptions + ['as' => 'admin.settings.appearance']);
+        $routes->post('admin/settings/language', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveLanguage', $settingsOptions + ['as' => 'admin.settings.language']);
+        $routes->post('admin/settings/maintenance', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveMaintenance', $settingsOptions + ['as' => 'admin.settings.maintenance']);
+        $routes->post('admin/settings/slider', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveSlider', $settingsOptions + ['as' => 'admin.settings.slider']);
 
         $aclOptions = ['filter' => ['auth', 'permission:admin.manage_acl', 'audit:admin']];
         $routes->get('admin/acl', 'Modules\\Admin\\Controllers\\AclAdminController::index', $aclOptions + ['as' => 'admin.acl.index']);

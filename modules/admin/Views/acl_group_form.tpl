@@ -59,9 +59,9 @@
                     <legend><strong>{$module}</strong></legend>
                     <div class="admin-grid">
                         {foreach $permissions as $permission}
-                            <label class="admin-check">
+                            <label class="admin-check admin-permission">
                                 <input type="checkbox" name="permissions[]" value="{$permission.id}"{if $assignments[$permission.id]|default:false} checked{/if}{if $isImmutable} disabled{/if}>
-                                <span>{$permission.name}{if $permission.description !== ''}<small>{$permission.description}</small>{/if}</span>
+                                <span class="admin-permission__text"><strong class="admin-permission__name">{$permission.name}</strong>{if $permission.description !== ''} <small class="admin-permission__description">{$permission.description}</small>{/if}</span>
                             </label>
                         {/foreach}
                     </div>

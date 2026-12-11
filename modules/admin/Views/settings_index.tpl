@@ -31,7 +31,9 @@
     <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-social" type="button" role="tab">{lang('socialSettings', 'admin')}</button></li>
     <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-cdn" type="button" role="tab">{lang('cdnSettings', 'admin')}</button></li>
     <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-security" type="button" role="tab">{lang('securitySettings', 'admin')}</button></li>
-    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-appearance" type="button" role="tab">{lang('appearanceSettings', 'admin')}</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-language" type="button" role="tab">{lang('languageSettings', 'admin')}</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-maintenance" type="button" role="tab">{lang('maintenanceSettings', 'admin')}</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#settings-slider" type="button" role="tab">{lang('sliderSettings', 'admin')}</button></li>
 </ul>
 <div class="tab-content">
         <section class="card admin-card tab-pane fade show active" id="settings-website" role="tabpanel">
@@ -156,6 +158,12 @@
                         </select>
                     </label>
                 </p>
+                <p>
+                    <input type="hidden" name="debug" value="0">
+                    <label><input type="checkbox" name="debug" value="1"{if $settings.mail.debug|default:false} checked{/if}> {lang('smtpDebug', 'admin')}</label>
+                    <small>{lang('smtpDebugHelp', 'admin')}</small>
+                    <a href="{$mailDebugLogsUrl}">{lang('smtpDebugLogs', 'admin')}</a>
+                </p>
                 <button type="submit">{lang('saveSmtpSettings', 'admin')}</button>
             </form>
         </section>
@@ -238,7 +246,7 @@
                 </p>
                 <p>
                     <label>{lang('captchaProvider', 'admin')}
-                        <select name="captcha_provider" required>
+                        <select name="captcha_provider" data-captcha-provider required>
                             <option value="fusion_captcha"{if $settings.site.captchaProvider === 'fusion_captcha'} selected{/if}>FusionCaptcha</option>
                             <option value="inbuilt"{if $settings.site.captchaProvider === 'inbuilt'} selected{/if}>{lang('captchaProviderInbuilt', 'admin')}</option>
                             <option value="recaptcha_v2"{if $settings.site.captchaProvider === 'recaptcha_v2'} selected{/if}>Google reCAPTCHA v2</option>
@@ -247,25 +255,25 @@
                         </select>
                     </label>
                 </p>
-                <p>
+                <p data-captcha-providers="fusion_captcha recaptcha_v2 turnstile"{if $settings.site.captchaProvider !== 'fusion_captcha' && $settings.site.captchaProvider !== 'recaptcha_v2' && $settings.site.captchaProvider !== 'turnstile'} hidden{/if}>
                     <label>{lang('captchaTheme', 'admin')}
-                        <select name="captcha_theme" required>
+                        <select name="captcha_theme" required{if $settings.site.captchaProvider !== 'fusion_captcha' && $settings.site.captchaProvider !== 'recaptcha_v2' && $settings.site.captchaProvider !== 'turnstile'} disabled{/if}>
                             <option value="auto"{if $settings.site.captchaTheme === 'auto'} selected{/if}>{lang('automatic', 'admin')}</option>
                             <option value="light"{if $settings.site.captchaTheme === 'light'} selected{/if}>{lang('captchaThemeLight', 'admin')}</option>
                             <option value="dark"{if $settings.site.captchaTheme === 'dark'} selected{/if}>{lang('captchaThemeDark', 'admin')}</option>
                         </select>
                     </label>
                 </p>
-                <fieldset>
+                <fieldset data-captcha-providers="recaptcha_v2 recaptcha_v3"{if $settings.site.captchaProvider !== 'recaptcha_v2' && $settings.site.captchaProvider !== 'recaptcha_v3'} hidden disabled{/if}>
                     <legend>Google reCAPTCHA</legend>
                     <p><label>{lang('captchaSiteKey', 'admin')} <input name="recaptcha_site_key" type="text" value="{$settings.site.recaptchaSiteKey}" maxlength="255"></label></p>
                     <p>
                         <label>{lang('captchaSecretKey', 'admin')} <input type="password" name="recaptcha_secret_key" maxlength="255" autocomplete="new-password"></label>
                         {if $settings.site.hasRecaptchaSecret}<small>{lang('passwordUnchangedWhenEmpty', 'admin')}</small>{/if}
                     </p>
-                    <p><label>{lang('recaptchaMinimumScore', 'admin')} <input type="number" name="recaptcha_minimum_score" value="{$settings.site.recaptchaMinimumScore}" min="1" max="100" required></label></p>
+                    <p data-captcha-providers="recaptcha_v3"{if $settings.site.captchaProvider !== 'recaptcha_v3'} hidden{/if}><label>{lang('recaptchaMinimumScore', 'admin')} <input type="number" name="recaptcha_minimum_score" value="{$settings.site.recaptchaMinimumScore}" min="1" max="100" required{if $settings.site.captchaProvider !== 'recaptcha_v3'} disabled{/if}></label></p>
                 </fieldset>
-                <fieldset>
+                <fieldset data-captcha-providers="turnstile"{if $settings.site.captchaProvider !== 'turnstile'} hidden disabled{/if}>
                     <legend>Cloudflare Turnstile</legend>
                     <p><label>{lang('captchaSiteKey', 'admin')} <input name="turnstile_site_key" type="text" value="{$settings.site.turnstileSiteKey}" maxlength="255"></label></p>
                     <p>
@@ -273,7 +281,7 @@
                         {if $settings.site.hasTurnstileSecret}<small>{lang('passwordUnchangedWhenEmpty', 'admin')}</small>{/if}
                     </p>
                 </fieldset>
-                <fieldset>
+                <fieldset data-captcha-providers="fusion_captcha"{if $settings.site.captchaProvider !== 'fusion_captcha'} hidden disabled{/if}>
                     <legend>FusionCaptcha</legend>
                     <p><label>{lang('fusionCaptchaDifficulty', 'admin')} <input type="number" name="fusion_captcha_difficulty" value="{$settings.site.fusionCaptchaDifficulty}" min="12" max="24" required></label></p>
                     <p><label>{lang('fusionCaptchaChallengeTtl', 'admin')} <input type="number" name="fusion_captcha_challenge_ttl" value="{$settings.site.fusionCaptchaChallengeTtl}" min="30" max="600" required></label></p>
@@ -299,9 +307,9 @@
                 <button type="submit">{lang('saveSecuritySettings', 'admin')}</button>
             </form>
         </section>
-        <section class="card admin-card tab-pane fade" id="settings-appearance" role="tabpanel">
-            <h2>{lang('appearanceSettings', 'admin')}</h2>
-            <form class="admin-form" action="{$appearanceAction}" method="post" data-ajax-refresh="none">
+        <section class="card admin-card tab-pane fade" id="settings-language" role="tabpanel">
+            <h2>{lang('languageSettings', 'admin')}</h2>
+            <form class="admin-form" action="{$languageAction}" method="post" data-ajax-refresh="none">
                 <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
                 <p>
                     <label>{lang('defaultLocale', 'admin')}
@@ -312,6 +320,13 @@
                         </select>
                     </label>
                 </p>
+                <button type="submit">{lang('saveLanguageSettings', 'admin')}</button>
+            </form>
+        </section>
+        <section class="card admin-card tab-pane fade" id="settings-maintenance" role="tabpanel">
+            <h2>{lang('maintenanceSettings', 'admin')}</h2>
+            <form class="admin-form" action="{$maintenanceAction}" method="post" data-ajax-refresh="none">
+                <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
                 <p>
                     <input type="hidden" name="maintenance_enabled" value="0">
                     <label>
@@ -339,6 +354,13 @@
                         <textarea name="maintenance_text" maxlength="5000" required>{$settings.site.maintenanceText}</textarea>
                     </label>
                 </p>
+                <button type="submit">{lang('saveMaintenanceSettings', 'admin')}</button>
+            </form>
+        </section>
+        <section class="card admin-card tab-pane fade" id="settings-slider" role="tabpanel">
+            <h2>{lang('sliderSettings', 'admin')}</h2>
+            <form class="admin-form" action="{$sliderAction}" method="post" data-ajax-refresh="none">
+                <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
                 <p>
                     <input type="hidden" name="slider_enabled" value="0">
                     <label><input type="checkbox" name="slider_enabled" value="1"{if $settings.site.sliderEnabled} checked{/if}> {lang('sliderEnabled', 'admin')}</label>
@@ -348,7 +370,7 @@
                         <input type="number" name="slider_interval" value="{$settings.site.sliderInterval}" min="1000" max="120000" required>
                     </label>
                 </p>
-                <button type="submit">{lang('saveAppearanceSettings', 'admin')}</button>
+                <button type="submit">{lang('saveSliderSettings', 'admin')}</button>
             </form>
         </section>
 </div>

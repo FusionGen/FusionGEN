@@ -260,6 +260,7 @@ $lang['mailQueueActionUnavailable'] = 'Această intrare eșuată nu mai este dis
 $lang['cacheTitle'] = 'Cache';
 $lang['backupsTitle'] = 'Copii de siguranță';
 $lang['contentSection'] = 'Conținut';
+$lang['websiteSection'] = 'Site web';
 $lang['usersSection'] = 'Utilizatori';
 $lang['logsSection'] = 'Jurnale';
 $lang['administrateRole'] = 'Administrare completă';
@@ -569,5 +570,21 @@ $lang['enableJsMinify'] = 'Minifică JavaScript';
 $lang['minifyHelp'] = 'Comprimă fișierele CSS/JS locale și păstrează rezultatele versionate în cache. Fișierele furnizorilor deja minificate rămân neschimbate. Dezactivează opțiunea pentru a încărca originalele, care nu sunt modificate niciodată.';
 
 $lang['mailQueueRunFailed'] = 'Procesarea e-mailurilor în fundal nu a putut porni. Verifică coada de e-mailuri din administrare.';
+
+$lang['languageSettings'] = 'Limbă';
+$lang['maintenanceSettings'] = 'Mentenanță';
+$lang['sliderSettings'] = 'Slider';
+$lang['saveLanguageSettings'] = 'Salvează limba';
+$lang['saveMaintenanceSettings'] = 'Salvează mentenanța';
+$lang['saveSliderSettings'] = 'Salvează sliderul';
+$lang['languageSaved'] = 'Limba a fost salvată.';
+$lang['languageSaveFailed'] = 'Limba nu a putut fi salvată.';
+$lang['maintenanceSaved'] = 'Mentenanța a fost salvată.';
+$lang['maintenanceSaveFailed'] = 'Mentenanța nu a putut fi salvată.';
+$lang['sliderSaved'] = 'Sliderul a fost salvat.';
+$lang['sliderSaveFailed'] = 'Sliderul nu a putut fi salvat.';
+$lang['smtpDebug'] = 'Activează diagnosticarea transportului de e-mail';
+$lang['smtpDebugHelp'] = 'Înregistrează categoriile erorilor și codurile SMTP în jurnalul CI4 protejat, fără parole, destinatari sau conținut. Dezactivează după depanare.';
+$lang['smtpDebugLogs'] = 'Deschide jurnalele sistemului';
 
 return $lang;

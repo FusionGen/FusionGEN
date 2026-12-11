@@ -45,7 +45,8 @@
     },
     "admin": [
         {
-            "label": "News.adminTitle",
+            "group": "website",
+            "label": "News.adminSection",
             "icon": "newspaper",
             "links": [
                 {

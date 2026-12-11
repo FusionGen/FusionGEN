@@ -10,6 +10,7 @@ use RuntimeException;
 class MailSettings extends BaseConfig
 {
     public bool $useOwnSmtpSettings = false;
+    public bool $debug = false;
     public string $sender = '';
     public string $protocol = 'smtp';
     public string $host = '';
@@ -32,6 +33,7 @@ class MailSettings extends BaseConfig
         }
 
         $this->useOwnSmtpSettings = $this->boolean($mail, 'use_own_smtp_settings', $this->useOwnSmtpSettings);
+        $this->debug = $this->boolean($mail, 'debug', $this->debug);
         $this->sender = $this->string($mail, 'sender', $this->sender);
         $this->protocol = $this->choice($mail, 'protocol', $this->protocol, ['mail', 'sendmail', 'smtp']);
         $this->host = $this->string($mail, 'host', $this->host);

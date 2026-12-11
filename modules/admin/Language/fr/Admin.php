@@ -260,6 +260,7 @@ $lang['mailQueueActionUnavailable'] = 'Cette entrée en échec n’est plus disp
 $lang['cacheTitle'] = 'Cache';
 $lang['backupsTitle'] = 'Sauvegardes';
 $lang['contentSection'] = 'Contenu';
+$lang['websiteSection'] = 'Site web';
 $lang['usersSection'] = 'Utilisateurs';
 $lang['logsSection'] = 'Journaux';
 $lang['administrateRole'] = 'Administration complète';
@@ -569,5 +570,21 @@ $lang['enableJsMinify'] = 'Minifier le JavaScript';
 $lang['minifyHelp'] = 'Compresse les fichiers CSS/JS locaux et met les résultats versionnés en cache. Les fichiers fournisseurs déjà minifiés restent inchangés. Désactive une option pour charger les originaux, qui ne sont jamais modifiés.';
 
 $lang['mailQueueRunFailed'] = 'Le traitement des e-mails en arrière-plan n’a pas pu démarrer. Vérifiez la file des e-mails dans l’administration.';
+
+$lang['languageSettings'] = 'Langue';
+$lang['maintenanceSettings'] = 'Maintenance';
+$lang['sliderSettings'] = 'Diaporama';
+$lang['saveLanguageSettings'] = 'Enregistrer la langue';
+$lang['saveMaintenanceSettings'] = 'Enregistrer la maintenance';
+$lang['saveSliderSettings'] = 'Enregistrer le diaporama';
+$lang['languageSaved'] = 'Langue enregistrée.';
+$lang['languageSaveFailed'] = 'Impossible de sauvegarder la langue.';
+$lang['maintenanceSaved'] = 'Maintenance enregistrée.';
+$lang['maintenanceSaveFailed'] = 'Impossible de sauvegarder la maintenance.';
+$lang['sliderSaved'] = 'Diaporama enregistré.';
+$lang['sliderSaveFailed'] = 'Impossible de sauvegarder le diaporama.';
+$lang['smtpDebug'] = 'Activer le diagnostic du transport des e-mails';
+$lang['smtpDebugHelp'] = 'Enregistre les catégories des erreurs et les codes SMTP dans le journal CI4 protégé, sans mots de passe, destinataires ni contenu. Désactiver après le dépannage.';
+$lang['smtpDebugLogs'] = 'Ouvrir les journaux système';
 
 return $lang;

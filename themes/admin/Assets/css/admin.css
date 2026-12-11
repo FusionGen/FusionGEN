@@ -455,6 +455,39 @@ ul.nav-main li.nav-parent.nav-expanded > .admin-nav-heading::after {
     gap: 0.6rem;
 }
 
+/* Keep permission identifiers and explanations distinct, including on mobile. */
+.fg-admin .admin-content label.admin-permission:has(input[type='checkbox']) {
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.85rem;
+    min-width: 0;
+    border: 1px solid var(--admin-border);
+    border-radius: 0.35rem;
+    cursor: pointer;
+}
+
+.admin-permission__text {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-permission__name {
+    color: var(--admin-text);
+    line-height: 1.25rem;
+}
+
+.admin-permission__description {
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.fg-admin .admin-content label.admin-permission:focus-within {
+    border-color: var(--admin-accent);
+}
+
 /* Module configuration wraps its checkbox separately from the label text. */
 .fg-admin .admin-content label:has(input[type='checkbox']) > .admin-check {
     order: -1;

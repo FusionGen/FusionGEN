@@ -126,7 +126,7 @@ foreach ([$acl, $groupForm] as $template) {
     }
 }
 
-foreach (['nav-tabs', 'tab-content', 'settings-security', 'settings-appearance'] as $expected) {
+foreach (['nav-tabs', 'tab-content', 'settings-security', 'settings-language', 'settings-maintenance', 'settings-slider'] as $expected) {
     if (!str_contains($settings, $expected)) {
         throw new RuntimeException('Settings tabs are incomplete: ' . $expected);
     }

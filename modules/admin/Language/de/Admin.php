@@ -260,6 +260,7 @@ $lang['mailQueueActionUnavailable'] = 'Dieser fehlgeschlagene Queue-Eintrag ist 
 $lang['cacheTitle'] = 'Cache';
 $lang['backupsTitle'] = 'Backups';
 $lang['contentSection'] = 'Inhalte';
+$lang['websiteSection'] = 'Website';
 $lang['usersSection'] = 'Benutzer';
 $lang['logsSection'] = 'Protokolle';
 $lang['administrateRole'] = 'Vollständige Verwaltung';
@@ -569,5 +570,21 @@ $lang['enableJsMinify'] = 'JavaScript minifizieren';
 $lang['minifyHelp'] = 'Komprimiert lokale CSS-/JS-Dateien und speichert versionierte Ergebnisse automatisch zwischen. Bereits minifizierte Herstellerdateien bleiben erhalten. Zum Laden der Originale die jeweilige Option ausschalten; Originaldateien werden nie verändert.';
 
 $lang['mailQueueRunFailed'] = 'Die E-Mail-Verarbeitung im Hintergrund konnte nicht gestartet werden. Prüfe die Mail-Warteschlange im ACP.';
+
+$lang['languageSettings'] = 'Sprache';
+$lang['maintenanceSettings'] = 'Wartungsmodus';
+$lang['sliderSettings'] = 'Slider';
+$lang['saveLanguageSettings'] = 'Spracheinstellungen speichern';
+$lang['saveMaintenanceSettings'] = 'Wartungseinstellungen speichern';
+$lang['saveSliderSettings'] = 'Slider-Einstellungen speichern';
+$lang['languageSaved'] = 'Spracheinstellungen gespeichert.';
+$lang['languageSaveFailed'] = 'Spracheinstellungen konnten nicht gespeichert werden.';
+$lang['maintenanceSaved'] = 'Wartungseinstellungen gespeichert.';
+$lang['maintenanceSaveFailed'] = 'Wartungseinstellungen konnten nicht gespeichert werden.';
+$lang['sliderSaved'] = 'Slider-Einstellungen gespeichert.';
+$lang['sliderSaveFailed'] = 'Slider-Einstellungen konnten nicht gespeichert werden.';
+$lang['smtpDebug'] = 'Mail-Transportdiagnose aktivieren';
+$lang['smtpDebugHelp'] = 'Protokolliert Fehlerkategorien und SMTP-Antwortcodes im geschützten CI4-Log. Keine Passwörter, Empfänger oder Mailinhalte. Nach der Fehlersuche wieder deaktivieren.';
+$lang['smtpDebugLogs'] = 'Systemlogs öffnen';
 
 return $lang;

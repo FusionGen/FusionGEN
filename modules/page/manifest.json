@@ -33,7 +33,8 @@
     },
     "admin": [
         {
-            "label": "Page.adminHeading",
+            "group": "website",
+            "label": "Page.adminSection",
             "icon": "file-lines",
             "links": [
                 {

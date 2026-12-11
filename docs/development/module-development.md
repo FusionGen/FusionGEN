@@ -81,6 +81,14 @@ Runtime grants are assigned directly to groups in the ACL tables. ACP
 navigation links reference a named module route and one permission from the
 same manifest.
 
+ACP sections may opt into a shared accordion with a stable `"group": "website"`
+identifier and a module-local translated label such as `"label": "Example.websiteSection"`.
+Group identifiers use lowercase letters, digits, underscores or hyphens, start
+with a letter, and are at most 64 characters. Links are permission-filtered
+before grouping; empty sections remain hidden. Without `group`, a section stays
+independent even when another section has the same translated label. The first
+visible contributor supplies the shared label and icon.
+
 ## Module database migrations
 
 Module-owned CMS schema belongs in `Database/Migrations` and follows the native

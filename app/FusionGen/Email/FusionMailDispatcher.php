@@ -36,6 +36,7 @@ final class FusionMailDispatcher
             $this->email->setMessage($this->renderer->render($template, $message, $serverName));
             if (!$this->email->send(false)) {
                 log_message('error', 'FusionGEN email delivery failed for template {template}.', ['template' => $template]);
+                $this->diagnose();
 
                 return false;
             }
@@ -44,9 +45,26 @@ final class FusionMailDispatcher
 
             return true;
         } catch (Throwable $exception) {
-            log_message('error', 'FusionGEN email delivery failed: {message}', ['message' => $exception->getMessage()]);
+            log_message('error', 'FusionGEN email delivery failed.');
+            $this->diagnose($exception);
 
             return false;
+        }
+    }
+
+    private function diagnose(?Throwable $exception = null): void
+    {
+        if (!$this->mail->debug) {
+            return;
+        }
+        try {
+            $summary = MailTransportDiagnostics::summarize(
+                $this->email->printDebugger([]) . "\n" . ($exception?->getMessage() ?? ''),
+            );
+            log_message('error', 'FusionGEN mail diagnostics: {summary}', ['summary' => $summary]);
+        } catch (Throwable) {
+            // Diagnostics must never turn a handled delivery failure into a 500.
+            log_message('error', 'FusionGEN mail diagnostics unavailable.');
         }
     }
 

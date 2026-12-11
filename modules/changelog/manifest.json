@@ -41,6 +41,7 @@
     },
     "admin": [
         {
+            "group": "website",
             "label": "Changelog.adminSection",
             "icon": "sitemap",
             "links": [

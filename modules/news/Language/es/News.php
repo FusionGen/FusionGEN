@@ -1,6 +1,7 @@
 <?php
 
 $lang = [];
+$lang['adminSection'] = 'Sitio web';
 $lang['title'] = 'Noticias';
 $lang['noArticles'] = 'Aún no hay noticias publicadas.';
 $lang['allNews'] = 'Todas las noticias';

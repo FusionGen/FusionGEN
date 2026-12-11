@@ -260,6 +260,7 @@ $lang['mailQueueActionUnavailable'] = 'Esta entrada fallida ya no está disponib
 $lang['cacheTitle'] = 'Caché';
 $lang['backupsTitle'] = 'Copias de seguridad';
 $lang['contentSection'] = 'Contenido';
+$lang['websiteSection'] = 'Sitio web';
 $lang['usersSection'] = 'Usuarios';
 $lang['logsSection'] = 'Registros';
 $lang['administrateRole'] = 'Administración completa';
@@ -569,5 +570,21 @@ $lang['enableJsMinify'] = 'Minificar JavaScript';
 $lang['minifyHelp'] = 'Comprime archivos CSS/JS locales y almacena resultados versionados en caché. Los archivos de proveedores ya minificados se conservan. Desactiva cada opción para cargar los originales, que nunca se modifican.';
 
 $lang['mailQueueRunFailed'] = 'No se pudo iniciar el procesamiento de correo en segundo plano. Revisa la cola de correo en la administración.';
+
+$lang['languageSettings'] = 'Idioma';
+$lang['maintenanceSettings'] = 'Mantenimiento';
+$lang['sliderSettings'] = 'Carrusel';
+$lang['saveLanguageSettings'] = 'Guardar idioma';
+$lang['saveMaintenanceSettings'] = 'Guardar mantenimiento';
+$lang['saveSliderSettings'] = 'Guardar carrusel';
+$lang['languageSaved'] = 'Idioma guardado.';
+$lang['languageSaveFailed'] = 'No se pudo guardar el idioma.';
+$lang['maintenanceSaved'] = 'Mantenimiento guardado.';
+$lang['maintenanceSaveFailed'] = 'No se pudo guardar el mantenimiento.';
+$lang['sliderSaved'] = 'Carrusel guardado.';
+$lang['sliderSaveFailed'] = 'No se pudo guardar el carrusel.';
+$lang['smtpDebug'] = 'Activar diagnóstico del transporte de correo';
+$lang['smtpDebugHelp'] = 'Registra categorías de error y códigos SMTP en el registro CI4 protegido, sin contraseñas, destinatarios ni contenido. Desactivar tras resolver el problema.';
+$lang['smtpDebugLogs'] = 'Abrir registros del sistema';
 
 return $lang;

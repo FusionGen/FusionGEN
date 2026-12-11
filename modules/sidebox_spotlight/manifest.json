@@ -33,6 +33,7 @@
     },
     "admin": [
         {
+            "group": "website",
             "label": "SideboxSpotlight.adminSection",
             "icon": "cursor",
             "links": [

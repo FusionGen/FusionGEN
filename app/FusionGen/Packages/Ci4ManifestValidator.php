@@ -180,6 +180,12 @@ final class Ci4ManifestValidator implements ManifestValidator
             if (!is_array($section) || !$this->isLanguageKey($section['label'] ?? null) || !$this->isIcon($section['icon'] ?? null) || !is_array($links)) {
                 throw new InvalidArgumentException(sprintf('Module manifest "%s" has invalid admin menu metadata.', $module));
             }
+            if (array_key_exists('group', $section) && (
+                !is_string($section['group'])
+                || preg_match('/^[a-z][a-z0-9_-]{0,63}$/', $section['group']) !== 1
+            )) {
+                throw new InvalidArgumentException(sprintf('Module manifest "%s" has invalid admin menu group.', $module));
+            }
             foreach ($links as $link) {
                 if (
                     !is_array($link)

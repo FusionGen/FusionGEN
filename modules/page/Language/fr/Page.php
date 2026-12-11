@@ -1,6 +1,7 @@
 <?php
 
 $lang = [];
+$lang['adminSection'] = 'Site web';
 $lang['adminHeading'] = 'Pages personnalisées';
 $lang['createTitle'] = 'Créer une page';
 $lang['editTitle'] = 'Modifier la page';

@@ -1,6 +1,23 @@
 'use strict';
 
 (() => {
+    const captchaProvider = document.querySelector('[data-captcha-provider]');
+    if (captchaProvider instanceof HTMLSelectElement) {
+        const blocks = document.querySelectorAll('[data-captcha-providers]');
+        const synchronizeCaptchaSettings = () => {
+            blocks.forEach((block) => {
+                const visible = (block.dataset.captchaProviders || '').split(/\s+/).includes(captchaProvider.value);
+                block.hidden = !visible;
+                if (block instanceof HTMLFieldSetElement) block.disabled = !visible;
+                block.querySelectorAll('input, select, textarea, button').forEach((input) => {
+                    input.disabled = !visible;
+                });
+            });
+        };
+        captchaProvider.addEventListener('change', synchronizeCaptchaSettings);
+        synchronizeCaptchaSettings();
+    }
+
     const chartColor = (name, fallback) => {
         const value = getComputedStyle(document.documentElement)
             .getPropertyValue(name)

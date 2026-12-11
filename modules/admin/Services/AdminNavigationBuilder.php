@@ -34,6 +34,7 @@ final class AdminNavigationBuilder
     {
         $directItems = [];
         $sections = [];
+        $groupIndexes = [];
 
         foreach ($this->runtime->enabled() as $module) {
             $slug = $module['slug'];
@@ -59,6 +60,17 @@ final class AdminNavigationBuilder
                 $links = array_values($links);
                 if ($links === []) {
                     continue;
+                }
+
+                // Explicit stable groups merge module contributions, never translated labels.
+                $group = $section['group'] ?? null;
+                if ($group !== null && isset($groupIndexes[$group])) {
+                    $index = $groupIndexes[$group];
+                    $sections[$index]['links'] = [...$sections[$index]['links'], ...$links];
+                    continue;
+                }
+                if ($group !== null) {
+                    $groupIndexes[$group] = count($sections);
                 }
 
                 $sections[] = [

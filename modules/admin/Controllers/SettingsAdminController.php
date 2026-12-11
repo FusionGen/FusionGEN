@@ -13,6 +13,7 @@ use FusionGen\Settings\AccountExpansionUpdater;
 use FusionGen\Settings\LocalSettingsWriter;
 use FusionGen\Validation\InstagramUrlPolicy;
 use Modules\Admin\Services\AdminPageRenderer;
+use Modules\Admin\Services\CaptchaSettingsPolicy;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -117,12 +118,13 @@ final class SettingsAdminController extends Controller
 
     public function saveMail(): ResponseInterface|string
     {
-        $input = $this->input(['use_own_smtp_settings', 'sender', 'protocol', 'host', 'username', 'password', 'port', 'crypto'], ['password']);
+        $input = $this->input(['use_own_smtp_settings', 'debug', 'sender', 'protocol', 'host', 'username', 'password', 'port', 'crypto'], ['password']);
         $hostRules = $input['use_own_smtp_settings'] === '1' && $input['protocol'] === 'smtp'
             ? 'required|max_length[253]|networkHostname'
             : 'permit_empty|max_length[253]';
         $rules = [
             'use_own_smtp_settings' => 'required|in_list[0,1]',
+            'debug' => 'required|in_list[0,1]',
             'sender' => 'permit_empty|valid_email|max_length[254]',
             'protocol' => 'required|in_list[mail,sendmail,smtp]',
             'host' => $hostRules,
@@ -138,6 +140,7 @@ final class SettingsAdminController extends Controller
         try {
             $this->writer()->updateMail([
                 'use_own_smtp_settings' => $input['use_own_smtp_settings'] === '1',
+                'debug' => $input['debug'] === '1',
                 'sender' => $input['sender'],
                 'protocol' => $input['protocol'],
                 'host' => $input['host'],
@@ -260,15 +263,18 @@ final class SettingsAdminController extends Controller
             'block_attempts' => 'required|integer|greater_than[0]|less_than_equal_to[100]',
             'block_duration' => 'required|integer|greater_than[0]|less_than_equal_to[10080]',
         ];
+        $activeFields = array_fill_keys(CaptchaSettingsPolicy::fields($input['captcha_provider']), true);
+        $input = array_intersect_key($input, $activeFields);
+        $rules = array_intersect_key($rules, $activeFields);
         if (!$this->validateData($input, $rules)) {
             return $this->invalid();
         }
 
         $site = config(Site::class);
-        $effectiveRecaptchaSecret = $input['recaptcha_secret_key'] !== ''
+        $effectiveRecaptchaSecret = ($input['recaptcha_secret_key'] ?? '') !== ''
             ? $input['recaptcha_secret_key']
             : $site->recaptchaSecretKey;
-        $effectiveTurnstileSecret = $input['turnstile_secret_key'] !== ''
+        $effectiveTurnstileSecret = ($input['turnstile_secret_key'] ?? '') !== ''
             ? $input['turnstile_secret_key']
             : $site->turnstileSecretKey;
         if (
@@ -284,23 +290,52 @@ final class SettingsAdminController extends Controller
             return $this->invalid(['captcha_provider' => $this->text('captchaKeysRequired')]);
         }
 
-        return $this->updateSite('security', [
-            'use_captcha' => $input['use_captcha'] === '1',
-            'captcha_provider' => $input['captcha_provider'],
-            'captcha_theme' => $input['captcha_theme'],
-            'recaptcha_site_key' => $input['recaptcha_site_key'],
-            'recaptcha_secret_key' => $input['recaptcha_secret_key'],
-            'recaptcha_minimum_score' => (int) $input['recaptcha_minimum_score'],
-            'turnstile_site_key' => $input['turnstile_site_key'],
-            'turnstile_secret_key' => $input['turnstile_secret_key'],
-            'fusion_captcha_difficulty' => (int) $input['fusion_captcha_difficulty'],
-            'fusion_captcha_challenge_ttl' => (int) $input['fusion_captcha_challenge_ttl'],
-            'fusion_captcha_token_ttl' => (int) $input['fusion_captcha_token_ttl'],
-            'fusion_captcha_challenges_per_minute' => (int) $input['fusion_captcha_challenges_per_minute'],
-            'fusion_captcha_redeems_per_minute' => (int) $input['fusion_captcha_redeems_per_minute'],
-            'captcha_attempts' => (int) $input['captcha_attempts'],
-            'block_attempts' => (int) $input['block_attempts'],
-            'block_duration' => (int) $input['block_duration'],
+        return $this->updateSite('security', CaptchaSettingsPolicy::values($input));
+    }
+
+    public function saveLanguage(): ResponseInterface|string
+    {
+        $input = $this->input(['default_locale']);
+        if (!$this->validateData($input, ['default_locale' => 'required|in_list[en,fr,es,ro,de]'])) {
+            return $this->invalid();
+        }
+
+        return $this->updateSite('language', $input);
+    }
+
+    public function saveMaintenance(): ResponseInterface|string
+    {
+        $input = $this->input(['maintenance_enabled', 'maintenance_headline', 'maintenance_headline_size', 'maintenance_text']);
+        if (!$this->validateData($input, [
+            'maintenance_enabled' => 'required|in_list[0,1]',
+            'maintenance_headline' => 'required|max_length[120]',
+            'maintenance_headline_size' => 'required|integer|greater_than_equal_to[20]|less_than_equal_to[120]',
+            'maintenance_text' => 'required|max_length[5000]',
+        ])) {
+            return $this->invalid();
+        }
+
+        return $this->updateSite('maintenance', [
+            'maintenance_enabled' => $input['maintenance_enabled'] === '1',
+            'maintenance_headline' => $input['maintenance_headline'],
+            'maintenance_headline_size' => (int) $input['maintenance_headline_size'],
+            'maintenance_text' => $input['maintenance_text'],
+        ]);
+    }
+
+    public function saveSlider(): ResponseInterface|string
+    {
+        $input = $this->input(['slider_enabled', 'slider_interval']);
+        if (!$this->validateData($input, [
+            'slider_enabled' => 'required|in_list[0,1]',
+            'slider_interval' => 'required|integer|greater_than_equal_to[1000]|less_than_equal_to[120000]',
+        ])) {
+            return $this->invalid();
+        }
+
+        return $this->updateSite('slider', [
+            'slider_enabled' => $input['slider_enabled'] === '1',
+            'slider_interval' => (int) $input['slider_interval'],
         ]);
     }
 
@@ -446,6 +481,7 @@ final class SettingsAdminController extends Controller
             ],
             'mail' => [
                 'useOwnSmtpSettings' => $mail->useOwnSmtpSettings,
+                'debug' => $mail->debug,
                 'sender' => $mail->sender,
                 'protocol' => $mail->protocol,
                 'host' => $mail->host,
@@ -469,6 +505,10 @@ final class SettingsAdminController extends Controller
             'cdnAction' => site_url('admin/settings/cdn'),
             'securityAction' => site_url('admin/settings/security'),
             'appearanceAction' => site_url('admin/settings/appearance'),
+            'languageAction' => site_url('admin/settings/language'),
+            'maintenanceAction' => site_url('admin/settings/maintenance'),
+            'sliderAction' => site_url('admin/settings/slider'),
+            'mailDebugLogsUrl' => site_url('admin/logs'),
             'connectionsAction' => site_url('admin/settings/connections/protect'),
             'csrfName' => csrf_token(),
             'csrfHash' => csrf_hash(),
@@ -550,6 +590,7 @@ final class SettingsAdminController extends Controller
 
         return [
             'use_own_smtp_settings' => $mail->useOwnSmtpSettings,
+            'debug' => $mail->debug,
             'sender' => $mail->sender,
             'protocol' => $mail->protocol,
             'host' => $mail->host,
