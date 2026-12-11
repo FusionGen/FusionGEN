@@ -587,4 +587,19 @@ $lang['smtpDebug'] = 'Activer le diagnostic du transport des e-mails';
 $lang['smtpDebugHelp'] = 'Enregistre les catégories des erreurs et les codes SMTP dans le journal CI4 protégé, sans mots de passe, destinataires ni contenu. Désactiver après le dépannage.';
 $lang['smtpDebugLogs'] = 'Ouvrir les journaux système';
 
+$lang['smtpTestButton'] = 'Envoyer un e-mail de test';
+$lang['smtpTestTitle'] = 'Tester la livraison des e-mails';
+$lang['smtpTestRecipient'] = 'Adresse du destinataire';
+$lang['smtpTestSend'] = 'Envoyer le test';
+$lang['smtpTestHelp'] = 'Utilise les paramètres enregistrés. Enregistrez les modifications et activez les e-mails dans les paramètres du site. Adresse du compte Auth proposée et modifiable.';
+$lang['smtpTestInvalidEmail'] = 'Saisissez une adresse e-mail valide.';
+$lang['smtpTestUnauthorized'] = 'Veuillez vous reconnecter.';
+$lang['smtpTestNotConfigured'] = 'Activez les e-mails et enregistrez une adresse expéditrice avant le test.';
+$lang['smtpTestRateLimited'] = 'Trop de tests. Patientez une minute.';
+$lang['smtpTestSubject'] = 'Test SMTP FusionGEN';
+$lang['smtpTestBody'] = 'Cet e-mail de test a été envoyé depuis le panneau FusionGEN pour vérifier le transport configuré.';
+$lang['smtpTestSent'] = 'Le transport a accepté le test. Vérifiez la boîte de réception et les indésirables.';
+$lang['smtpTestFailed'] = 'Échec du test. Vérifiez les paramètres enregistrés et les journaux CI4 protégés; activez le diagnostic si nécessaire.';
+$lang['smtpTestUncertain'] = 'Envoi non confirmé. Vérifiez la boîte de réception et les journaux avant de réessayer manuellement. Aucun renvoi automatique.';
+
 return $lang;

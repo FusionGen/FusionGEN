@@ -56,6 +56,8 @@ final class Routes implements ModuleRouteProvider
         ]);
         $routes->post('admin/settings/website', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveWebsite', $settingsOptions + ['as' => 'admin.settings.website']);
         $routes->post('admin/settings/mail', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveMail', $settingsOptions + ['as' => 'admin.settings.mail']);
+        $routes->post('admin/settings/mail/test', 'Modules\\Admin\\Controllers\\SettingsAdminController::testMail', $settingsOptions + ['as' => 'admin.settings.mail.test']);
+        $routes->get('admin/settings/mail/test/token', 'Modules\\Admin\\Controllers\\SettingsAdminController::testMailToken', $settingsOptions + ['as' => 'admin.settings.mail.test.token']);
         $routes->post('admin/settings/performance', 'Modules\\Admin\\Controllers\\SettingsAdminController::savePerformance', $settingsOptions + ['as' => 'admin.settings.performance']);
         $routes->post('admin/settings/social', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveSocial', $settingsOptions + ['as' => 'admin.settings.social']);
         $routes->post('admin/settings/cdn', 'Modules\\Admin\\Controllers\\SettingsAdminController::saveCdn', $settingsOptions + ['as' => 'admin.settings.cdn']);

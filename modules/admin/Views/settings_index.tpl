@@ -166,6 +166,18 @@
                 </p>
                 <button type="submit">{lang('saveSmtpSettings', 'admin')}</button>
             </form>
+            <p class="mt-3">{lang('smtpTestHelp', 'admin')}</p>
+            <button type="button" class="btn btn-secondary" data-smtp-test
+                data-url="{$mailTestAction}" data-token-url="{$mailTestTokenUrl}"
+                data-recipient="{$mailTestRecipient}"
+                data-title="{lang('smtpTestTitle', 'admin')}"
+                data-label="{lang('smtpTestRecipient', 'admin')}"
+                data-send="{lang('smtpTestSend', 'admin')}"
+                data-cancel="{lang('cancel', 'admin')}"
+                data-invalid="{lang('smtpTestInvalidEmail', 'admin')}"
+                data-failed="{lang('smtpTestFailed', 'admin')}"
+                data-uncertain="{lang('smtpTestUncertain', 'admin')}"
+            >{lang('smtpTestButton', 'admin')}</button>
         </section>
 
         <section class="card admin-card tab-pane fade" id="settings-performance" role="tabpanel">

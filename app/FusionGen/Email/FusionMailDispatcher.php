@@ -22,12 +22,23 @@ final class FusionMailDispatcher
 
     public function send(EmailMessage $message): bool
     {
+        return $this->deliver($message);
+    }
+
+    /** A fixed local template keeps ACP diagnostics independent of template DB IDs. */
+    public function sendTest(EmailMessage $message): bool
+    {
+        return $this->deliver($message, 'smtp_test.tpl');
+    }
+
+    private function deliver(EmailMessage $message, ?string $template = null): bool
+    {
         if (!$this->site->hasSmtp || $this->mail->sender === '') {
             return false;
         }
 
         try {
-            $template = $this->templates->templateName($message->templateId);
+            $template ??= $this->templates->templateName($message->templateId);
             $serverName = $this->site->serverName !== '' ? $this->site->serverName : $this->site->title;
             $this->email->initialize($this->transport());
             $this->email->setFrom($this->mail->sender, $serverName);

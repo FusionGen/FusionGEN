@@ -587,4 +587,19 @@ $lang['smtpDebug'] = 'Enable mail transport diagnostics';
 $lang['smtpDebugHelp'] = 'Records failure categories and SMTP response codes in the protected CI4 log. No passwords, recipients or message content are recorded. Disable after troubleshooting.';
 $lang['smtpDebugLogs'] = 'Open system logs';
 
+$lang['smtpTestButton'] = 'Send test email';
+$lang['smtpTestTitle'] = 'Test email delivery';
+$lang['smtpTestRecipient'] = 'Recipient email address';
+$lang['smtpTestSend'] = 'Send test email';
+$lang['smtpTestHelp'] = 'Uses the saved mail settings. Save changes first and enable email delivery in Website settings. The address from your Auth account is suggested and can be changed.';
+$lang['smtpTestInvalidEmail'] = 'Enter one valid email address.';
+$lang['smtpTestUnauthorized'] = 'Please sign in again.';
+$lang['smtpTestNotConfigured'] = 'Enable email delivery and save a sender address before sending a test email.';
+$lang['smtpTestRateLimited'] = 'Too many test emails. Please wait one minute.';
+$lang['smtpTestSubject'] = 'FusionGEN SMTP test';
+$lang['smtpTestBody'] = 'This test email was sent from the FusionGEN administration panel to verify the configured mail transport.';
+$lang['smtpTestSent'] = 'The mail transport accepted the test email. Check the recipient inbox and spam folder.';
+$lang['smtpTestFailed'] = 'Test email delivery failed. Check the saved settings and the protected CI4 logs; enable mail diagnostics if needed.';
+$lang['smtpTestUncertain'] = 'Delivery could not be confirmed. Check the inbox and logs before manually trying again; no automatic resend was made.';
+
 return $lang;

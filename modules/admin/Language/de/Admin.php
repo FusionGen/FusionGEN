@@ -587,4 +587,19 @@ $lang['smtpDebug'] = 'Mail-Transportdiagnose aktivieren';
 $lang['smtpDebugHelp'] = 'Protokolliert Fehlerkategorien und SMTP-Antwortcodes im geschützten CI4-Log. Keine Passwörter, Empfänger oder Mailinhalte. Nach der Fehlersuche wieder deaktivieren.';
 $lang['smtpDebugLogs'] = 'Systemlogs öffnen';
 
+$lang['smtpTestButton'] = 'Testmail senden';
+$lang['smtpTestTitle'] = 'Mailversand testen';
+$lang['smtpTestRecipient'] = 'E-Mail-Adresse des Empfängers';
+$lang['smtpTestSend'] = 'Testmail senden';
+$lang['smtpTestHelp'] = 'Verwendet die gespeicherten Mail-Einstellungen. Änderungen vorher speichern und den Mailversand in den Website-Einstellungen aktivieren. Die Adresse aus deinem Auth-Konto wird vorgeschlagen und ist änderbar.';
+$lang['smtpTestInvalidEmail'] = 'Bitte eine gültige E-Mail-Adresse eingeben.';
+$lang['smtpTestUnauthorized'] = 'Bitte erneut anmelden.';
+$lang['smtpTestNotConfigured'] = 'Vor dem Test den Mailversand aktivieren und eine Absenderadresse speichern.';
+$lang['smtpTestRateLimited'] = 'Zu viele Testmails. Bitte eine Minute warten.';
+$lang['smtpTestSubject'] = 'FusionGEN SMTP-Test';
+$lang['smtpTestBody'] = 'Diese Testmail wurde aus dem FusionGEN-ACP versendet, um den konfigurierten Mailtransport zu prüfen.';
+$lang['smtpTestSent'] = 'Der Mailtransport hat die Testmail angenommen. Bitte Posteingang und Spamordner prüfen.';
+$lang['smtpTestFailed'] = 'Testmail-Versand fehlgeschlagen. Gespeicherte Einstellungen und geschützte CI4-Logs prüfen; bei Bedarf die Mail-Diagnose aktivieren.';
+$lang['smtpTestUncertain'] = 'Der Versand konnte nicht bestätigt werden. Vor einem manuellen Neuversuch Posteingang und Logs prüfen; es wurde nicht automatisch erneut gesendet.';
+
 return $lang;

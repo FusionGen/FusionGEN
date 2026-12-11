@@ -6,9 +6,12 @@ use CodeIgniter\Controller;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\Database;
+use Config\Authentication;
 use Config\MailSettings;
 use Config\Site;
 use FusionGen\Assets\CdnUrlPolicy;
+use FusionGen\Authentication\RecoveryAccountRepository;
+use FusionGen\Email\EmailMessage;
 use FusionGen\Settings\AccountExpansionUpdater;
 use FusionGen\Settings\LocalSettingsWriter;
 use FusionGen\Validation\InstagramUrlPolicy;
@@ -154,6 +157,78 @@ final class SettingsAdminController extends Controller
         }
 
         return $this->saved('mail');
+    }
+
+    /** Read-only CSRF preflight for an already unlocked, permission-filtered ACP. */
+    public function testMailToken(): ResponseInterface
+    {
+        if (service('identity')->current() === null) {
+            return $this->mailTestResponse(403, false, 'smtpTestUnauthorized');
+        }
+
+        return $this->response->setHeader('Cache-Control', 'private, no-store, max-age=0')
+            ->setHeader('Pragma', 'no-cache')
+            ->setJSON(['status' => 'success', 'csrfName' => csrf_token(), 'csrfHash' => csrf_hash()]);
+    }
+
+    public function testMail(): ResponseInterface
+    {
+        $principal = service('identity')->current();
+        if ($principal === null) {
+            return $this->mailTestResponse(403, false, 'smtpTestUnauthorized');
+        }
+        $value = $this->request->getPost('email');
+        $email = is_string($value) ? trim($value) : '';
+        if (strlen($email) > 254 || preg_match('/[\r\n\x00]/', $email) === 1 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return $this->mailTestResponse(422, false, 'smtpTestInvalidEmail');
+        }
+
+        try {
+            if (!config(Site::class)->hasSmtp || config(MailSettings::class)->sender === '') {
+                return $this->mailTestResponse(422, false, 'smtpTestNotConfigured');
+            }
+            if (!service('throttler')->check('admin-smtp-test-' . $principal->accountId, 3, 60)) {
+                $this->response->setHeader('Retry-After', '60');
+                return $this->mailTestResponse(429, false, 'smtpTestRateLimited');
+            }
+            $sent = service('fusionMailDispatcher')->sendTest(new EmailMessage(
+                $email,
+                $this->text('smtpTestSubject'),
+                $principal->nickname,
+                $this->text('smtpTestBody'),
+                1,
+                $principal->accountId,
+                locale: $this->request->getLocale(),
+            ));
+        } catch (Throwable) {
+            // Never send transport exceptions, credentials or message contents to the client.
+            log_message('error', 'ACP test mail failed before delivery could be confirmed.');
+            return $this->mailTestResponse(503, false, 'smtpTestFailed');
+        }
+
+        return $this->mailTestResponse($sent ? 200 : 503, $sent, $sent ? 'smtpTestSent' : 'smtpTestFailed');
+    }
+
+    private function mailTestResponse(int $status, bool $ok, string $key): ResponseInterface
+    {
+        return $this->response->setStatusCode($status)
+            ->setHeader('Cache-Control', 'private, no-store, max-age=0')
+            ->setJSON(['ok' => $ok, 'message' => $this->text($key), 'csrfName' => csrf_token(), 'csrfHash' => csrf_hash()]);
+    }
+
+    private function testMailRecipient(): string
+    {
+        try {
+            $principal = service('identity')->current();
+            if ($principal === null) return '';
+            $account = (new RecoveryAccountRepository(
+                Database::connect('account'), service('realmRegistry'), config(Authentication::class),
+            ))->findByUsername($principal->username);
+
+            return $account !== null && $account->id === $principal->accountId ? $account->email : '';
+        } catch (Throwable) {
+            return '';
+        }
     }
 
     public function savePerformance(): ResponseInterface|string
@@ -509,6 +584,9 @@ final class SettingsAdminController extends Controller
             'maintenanceAction' => site_url('admin/settings/maintenance'),
             'sliderAction' => site_url('admin/settings/slider'),
             'mailDebugLogsUrl' => site_url('admin/logs'),
+            'mailTestAction' => site_url('admin/settings/mail/test'),
+            'mailTestTokenUrl' => site_url('admin/settings/mail/test/token'),
+            'mailTestRecipient' => $this->testMailRecipient(),
             'connectionsAction' => site_url('admin/settings/connections/protect'),
             'csrfName' => csrf_token(),
             'csrfHash' => csrf_hash(),

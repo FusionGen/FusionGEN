@@ -587,4 +587,19 @@ $lang['smtpDebug'] = 'Activează diagnosticarea transportului de e-mail';
 $lang['smtpDebugHelp'] = 'Înregistrează categoriile erorilor și codurile SMTP în jurnalul CI4 protejat, fără parole, destinatari sau conținut. Dezactivează după depanare.';
 $lang['smtpDebugLogs'] = 'Deschide jurnalele sistemului';
 
+$lang['smtpTestButton'] = 'Trimite e-mail de test';
+$lang['smtpTestTitle'] = 'Testează livrarea e-mailurilor';
+$lang['smtpTestRecipient'] = 'Adresa destinatarului';
+$lang['smtpTestSend'] = 'Trimite testul';
+$lang['smtpTestHelp'] = 'Folosește setările salvate. Salvează modificările și activează e-mailurile în setările site-ului. Adresa contului Auth este propusă și poate fi schimbată.';
+$lang['smtpTestInvalidEmail'] = 'Introdu o adresă de e-mail validă.';
+$lang['smtpTestUnauthorized'] = 'Autentifică-te din nou.';
+$lang['smtpTestNotConfigured'] = 'Activează e-mailurile și salvează o adresă a expeditorului înainte de test.';
+$lang['smtpTestRateLimited'] = 'Prea multe teste. Așteaptă un minut.';
+$lang['smtpTestSubject'] = 'Test SMTP FusionGEN';
+$lang['smtpTestBody'] = 'Acest e-mail de test a fost trimis din panoul FusionGEN pentru verificarea transportului configurat.';
+$lang['smtpTestSent'] = 'Transportul a acceptat mesajul. Verifică mesajele primite și spamul.';
+$lang['smtpTestFailed'] = 'Testul a eșuat. Verifică setările salvate și jurnalele CI4 protejate; activează diagnosticarea dacă este necesar.';
+$lang['smtpTestUncertain'] = 'Trimiterea nu a putut fi confirmată. Verifică mesajele și jurnalele înainte de o nouă încercare manuală. Nu s-a retrimis automat.';
+
 return $lang;

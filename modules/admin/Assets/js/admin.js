@@ -381,6 +381,76 @@
         }
     };
 
+    // SMTP test mail: explicit confirmation, fresh CSRF and no ambiguous POST replay.
+    document.addEventListener('click', async (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[data-smtp-test]') : null;
+        if (!(button instanceof HTMLButtonElement) || button.disabled || typeof window.Swal?.fire !== 'function') return;
+        event.preventDefault();
+        button.disabled = true;
+        const text = button.dataset;
+        const escape = value => String(value).replace(/[&<>"']/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character]));
+        try {
+            const result = await window.Swal.fire({
+                title: text.title, input: 'email', inputLabel: text.label,
+                inputValue: text.recipient || '',
+                inputAttributes: {maxlength: '254', autocomplete: 'email', spellcheck: 'false'},
+                showCancelButton: true, confirmButtonText: text.send, cancelButtonText: text.cancel,
+                showLoaderOnConfirm: true, buttonsStyling: false,
+                allowOutsideClick: () => !window.Swal.isLoading(),
+                allowEscapeKey: () => !window.Swal.isLoading(),
+                customClass: {popup: 'fusiongen-swal', actions: 'fusiongen-swal__actions',
+                    confirmButton: 'btn btn-primary fusiongen-swal__confirm', cancelButton: 'btn btn-secondary fusiongen-swal__cancel'},
+                inputValidator: value => {
+                    const email = value.trim();
+                    return email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? text.invalid : undefined;
+                },
+                preConfirm: async value => {
+                    const controller = new AbortController();
+                    const timeout = window.setTimeout(() => controller.abort(), 30000);
+                    let attempted = false;
+                    let message = '';
+                    try {
+                        const send = async () => {
+                            const endpoint = new URL(text.url, window.location.href);
+                            const tokenUrl = new URL(text.tokenUrl, window.location.href);
+                            if (endpoint.origin !== window.location.origin || tokenUrl.origin !== window.location.origin) throw new Error();
+                            const tokenResponse = await window.fetch(tokenUrl.href, {credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
+                                headers: {Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest'}});
+                            const token = await tokenResponse.json();
+                            if (!tokenResponse.ok || token?.status !== 'success' || typeof token.csrfName !== 'string'
+                                || !/^[A-Za-z0-9_-]{1,128}$/.test(token.csrfName) || typeof token.csrfHash !== 'string' || token.csrfHash === '') throw new Error();
+                            window.FusionGenAdmin.updateCsrf(token.csrfName, token.csrfHash);
+                            const body = new URLSearchParams({email: value.trim(), [token.csrfName]: token.csrfHash});
+                            attempted = true;
+                            const response = await window.fetch(endpoint.href, {method: 'POST', credentials: 'same-origin', signal: controller.signal, body,
+                                headers: {Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest'}});
+                            const payload = await response.json();
+                            window.FusionGenAdmin.updateCsrf(payload?.csrfName, payload?.csrfHash);
+                            if (!response.ok || payload?.ok !== true || typeof payload.message !== 'string' || payload.message === '') {
+                                if (payload?.ok === false && typeof payload.message === 'string') message = payload.message;
+                                throw new Error();
+                            }
+                            return payload;
+                        };
+                        return window.navigator?.locks
+                            ? await window.navigator.locks.request('fusiongen-csrf:' + new URL(text.tokenUrl, window.location.href).pathname, send)
+                            : await send();
+                    } catch {
+                        window.Swal.showValidationMessage(escape(message || (attempted ? text.uncertain : text.failed)));
+                        return false;
+                    } finally {
+                        window.clearTimeout(timeout);
+                    }
+                },
+            });
+            if (result.isConfirmed === true && result.value?.ok === true) {
+                await window.FusionGenAdmin.alert('success', result.value.message);
+            }
+        } finally {
+            button.disabled = false;
+        }
+    });
+
     document.querySelectorAll('[data-admin-update-preflight]').forEach((container) => {
         if (container instanceof HTMLElement) {
             void requestUpdatePreflight(container);
