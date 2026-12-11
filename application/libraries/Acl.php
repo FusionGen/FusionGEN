@@ -84,6 +84,24 @@ class Acl
             $moduleName = $this->CI->template->module_name;
         }
 
+        // Unavailable modules cannot grant permissions.
+        if (!array_key_exists($moduleName, $this->modules)) {
+            if (!$this->loadManifest($moduleName, false)) {
+                return false;
+            }
+        }
+
+        if (!$this->modules[$moduleName]['enabled']) {
+            return false;
+        }
+
+        $permission = $this->modules[$moduleName]['permissions'][$permissionName] ?? null;
+
+        if (!is_array($permission) || !is_bool($permission['default'] ?? null)) {
+            log_message('error', "Invalid permission " . $permissionName . " in module " . $moduleName);
+            return false;
+        }
+
         if (!$userId && $this->CI->user->isOnline()) {
             $userId = $this->CI->user->getId();
         }
@@ -92,9 +110,6 @@ class Acl
         if (array_key_exists($moduleName, $this->runtimeCache) && array_key_exists($permissionName, $this->runtimeCache[$moduleName]) && array_key_exists($userId, $this->runtimeCache[$moduleName][$permissionName])) {
             return $this->runtimeCache[$moduleName][$permissionName][$userId];
         } else {
-            // Get the permission information
-            $permission = $this->getPermission($permissionName, $moduleName);
-
             // Assign the default value
             $result = $permission['default'];
 
@@ -163,25 +178,45 @@ class Acl
      * Load the manifest
      *
      * @param String $moduleName
+     * @param Boolean $strict Show an error when the manifest cannot be loaded
+     * @return Boolean
      */
-    private function loadManifest($moduleName)
+    private function loadManifest($moduleName, $strict = true)
     {
-        if (!is_dir(APPPATH . "modules/" . $moduleName))
-        {
-            show_error("Invalid Module. The directory <b>" . APPPATH . "modules/" . $moduleName . "</b> doesn't exist!");
-        }
-        elseif (!file_exists("application/modules/" . $moduleName . "/manifest.json")) {
-            show_error("The file <b>manifest.json</b> for <b>" . strtolower($moduleName) . "</b> doesn't exist!");
-        }
+        $file = APPPATH . "modules/" . $moduleName . "/manifest.json";
 
-        $manifest = file_get_contents("application/modules/" . $moduleName . "/manifest.json");
-        $manifest = json_decode($manifest, true);
+        if (!is_file($file) || !is_readable($file)) {
+            if ($strict) {
+                show_error("Missing or unreadable module manifest: " . html_escape($moduleName));
+            }
 
-        if (!is_array($manifest)) {
-            show_error("The file <b>manifest.json</b> for <b>" . strtolower($moduleName) . "</b> is not properly formatted!");
+            return false;
         }
 
-        $this->modules[$moduleName]['permissions'] = (array_key_exists("permissions", $manifest)) ? $manifest['permissions'] : [];
-        $this->modules[$moduleName]['roles'] = (array_key_exists("roles", $manifest)) ? $manifest['roles'] : [];
+        $contents = @file_get_contents($file);
+        $manifest = $contents !== false ? json_decode($contents, true) : null;
+
+        if (!is_array($manifest)
+            || !is_bool($manifest['enabled'] ?? null)
+            || !is_array($manifest['permissions'] ?? [])
+            || !is_array($manifest['roles'] ?? [])) {
+            $message = "Invalid module manifest: " . $moduleName;
+
+            log_message('error', $message);
+
+            if ($strict) {
+                show_error(html_escape($message));
+            }
+
+            return false;
+        }
+
+        $this->modules[$moduleName] = [
+            'enabled' => $manifest['enabled'],
+            'permissions' => $manifest['permissions'] ?? [],
+            'roles' => $manifest['roles'] ?? []
+        ];
+
+        return true;
     }
 }
