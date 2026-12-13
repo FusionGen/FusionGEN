@@ -50,7 +50,7 @@ class Email_template extends MX_Controller
 
         $template = $this->email_template_model->getTemplate($id);
 
-        $content = read_file(APPPATH . '/views/email_templates/' . $template['template_name'] . '');
+        $content = read_file(APPPATH . 'views/email_templates/' . $template['template_name'] . '');
 
         // Prepare my data
         $data = [
@@ -78,7 +78,7 @@ class Email_template extends MX_Controller
             die("Content can't be empty!");
         }
 
-        if (!write_file(APPPATH . '/views/email_templates/' . $template['template_name'] . '', $content)) {
+        if (!write_file(APPPATH . 'views/email_templates/' . $template['template_name'] . '', $content)) {
             die('Unable to write the file');
         } else {
             die('yes');
