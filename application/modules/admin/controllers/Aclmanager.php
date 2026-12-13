@@ -75,8 +75,6 @@ class Aclmanager extends MX_Controller
 
         if (!$group) {
             show_error("There is no group with ID " . $id);
-
-            die();
         }
 
         // Change the title

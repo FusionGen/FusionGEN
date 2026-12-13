@@ -111,8 +111,6 @@ class Admin extends MX_Controller
 
         if (!$topsite) {
             show_error("There is no topsite with ID " . $id);
-
-            die();
         }
 
         // Change the title

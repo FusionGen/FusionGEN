@@ -117,8 +117,6 @@ class Admin extends MX_Controller
 
         if (!$teleport_location) {
             show_error("There is no teleport location with ID " . $id);
-
-            die();
         }
 
         // Change the title

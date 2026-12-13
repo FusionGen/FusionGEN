@@ -88,8 +88,6 @@ class Slider extends MX_Controller
 
         if (!$slide) {
             show_error("There is no slide with ID " . $id);
-
-            die();
         }
 
         // Change the title

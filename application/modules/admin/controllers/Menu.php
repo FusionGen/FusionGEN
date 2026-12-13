@@ -124,8 +124,6 @@ class Menu extends MX_Controller
 
         if (!$link) {
             show_error("There is no link with ID " . $id);
-
-            die();
         }
 
         // Change the title
