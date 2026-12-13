@@ -15,7 +15,7 @@ class Edit extends MX_Controller
 
         requirePermission("editModuleConfigs");
 
-        require_once('application/libraries/Configeditor.php');
+        require_once(APPPATH . 'libraries/Configeditor.php');
     }
 
     /**
@@ -62,7 +62,7 @@ class Edit extends MX_Controller
         $this->manifest = @file_get_contents("application/modules/" . $this->module . "/manifest.json");
 
         if (!$this->manifest) {
-            die("The module <b>" . $this->module . "</b> is missing manifest.json");
+            show_error("The module <b>" . $this->module . "</b> is missing manifest.json");
         } else {
             $this->manifest = json_decode($this->manifest, true);
 
