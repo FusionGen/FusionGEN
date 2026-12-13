@@ -111,7 +111,7 @@ class Edit extends MX_Controller
             die("Invalid module or config name");
         } else {
             if ($this->input->post()) {
-                $fusionConfig = new ConfigEditor("application/modules/" . $module . "/config/" . $name . ".php");
+                $fusionConfig = new ConfigEditor(APPPATH . "modules/" . $module . "/config/" . $name . ".php");
 
                 foreach ($this->input->post() as $key => $value) {
                     $fusionConfig->set($key, $value);

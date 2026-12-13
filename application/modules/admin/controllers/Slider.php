@@ -184,7 +184,7 @@ class Slider extends MX_Controller
             $slider_home = false;
         }
 
-        $fusionConfig = new ConfigEditor("application/config/fusion.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/fusion.php");
 
         $fusionConfig->set('slider', $slider);
         $fusionConfig->set('slider_interval', $slider_interval);

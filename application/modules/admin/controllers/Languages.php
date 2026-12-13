@@ -38,11 +38,11 @@ class Languages extends MX_Controller
 
         require_once(APPPATH . 'libraries/Configeditor.php');
 
-        if (!$language || !is_dir("application/language/" . $language)) {
+        if (!$language || !is_dir(APPPATH . "language/" . $language)) {
             die("Invalid language");
         }
 
-        $fusionConfig = new ConfigEditor("application/config/language.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/language.php");
         $fusionConfig->set("language", $language);
         $fusionConfig->save();
 

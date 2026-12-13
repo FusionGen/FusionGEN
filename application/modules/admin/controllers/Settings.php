@@ -93,7 +93,7 @@ class Settings extends MX_Controller
 
     public function saveWebsite()
     {
-        $fusionConfig = new ConfigEditor("application/config/fusion.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/fusion.php");
 
         $fusionConfig->set('title', $this->input->post('title'));
         $fusionConfig->set('server_name', $this->input->post('server_name'));
@@ -119,8 +119,8 @@ class Settings extends MX_Controller
 
     public function savePerformance()
     {
-        $fusionConfig = new ConfigEditor("application/config/performance.php");
-        $fusionConfig2 = new ConfigEditor("application/config/fusion.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/performance.php");
+        $fusionConfig2 = new ConfigEditor(APPPATH . "config/fusion.php");
 
         $fusionConfig->set('disable_visitor_graph', $this->input->post('disable_visitor_graph'));
         $fusionConfig2->set('cache', $this->input->post('cache'));
@@ -133,7 +133,7 @@ class Settings extends MX_Controller
 
     public function saveSmtp()
     {
-        $fusionConfig = new ConfigEditor("application/config/smtp.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/smtp.php");
 
         $fusionConfig->set('use_own_smtp_settings', $this->input->post('use_own_smtp_settings'));
         $fusionConfig->set('smtp_protocol', $this->input->post('smtp_protocol'));
@@ -182,7 +182,7 @@ class Settings extends MX_Controller
 
 	public function saveSocialMedia()
     {
-        $fusionConfig = new ConfigEditor("application/config/social_media.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/social_media.php");
 
 		$fusionConfig->set('facebook', $this->input->post('fb_link'));
 		$fusionConfig->set('twitter', $this->input->post('twitter_link'));
@@ -196,7 +196,7 @@ class Settings extends MX_Controller
 
 	public function saveCDN()
     {
-        $fusionConfig = new ConfigEditor("application/config/cdn.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/cdn.php");
 
 		$fusionConfig->set('cdn', $this->input->post('cdn_value'));
 		$fusionConfig->set('cdn_link', $this->input->post('cdn_link'));
@@ -208,7 +208,7 @@ class Settings extends MX_Controller
 	
 	public function saveSecurity()
     {
-        $fusionConfig = new ConfigEditor("application/config/captcha.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/captcha.php");
 
         $fusionConfig->set('use_captcha', $this->input->post('use_captcha'));
         $fusionConfig->set('captcha_attemps', $this->input->post('captcha_attemps'));
