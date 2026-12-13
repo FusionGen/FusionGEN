@@ -62,11 +62,11 @@ class Theme extends MX_Controller
 
     public function set($theme = false)
     {
-        if (!$theme || !file_exists("application/themes/" . $theme)) {
+        if (!$theme || !file_exists(APPPATH . "themes/" . $theme)) {
             die('Invalid theme');
         }
 
-        $fusionConfig = new ConfigEditor("application/config/fusion.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/fusion.php");
         $fusionConfig->set('theme', $theme);
         $fusionConfig->save();
 
