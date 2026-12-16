@@ -14,7 +14,7 @@ class Backups extends MX_Controller
 
         $this->load->config('backups');
 
-        require_once('application/libraries/Configeditor.php');
+        require_once(APPPATH . 'libraries/Configeditor.php');
 
         requirePermission("viewBackups");
     }
@@ -66,7 +66,7 @@ class Backups extends MX_Controller
             die('A day only has 24 hours');
         }
 
-        $fusionConfig = new ConfigEditor("application/config/backups.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/backups.php");
 
         $fusionConfig->set('auto_backups', $this->input->post('auto_backups'));
         $fusionConfig->set('backups_interval', $this->input->post('backups_interval'));

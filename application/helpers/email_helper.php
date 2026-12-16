@@ -33,7 +33,7 @@ function sendMail($receiver, $subject, $username, $message, $templateId)
             'smtp_port'   => $CI->config->item('smtp_port'),
             'smtp_crypto' => $CI->config->item('smtp_crypto'),
             'crlf'        => "\r\n",
-            'newline'     => "\r\n",
+            'newline'     => "\r\n"
         ];
     }
 

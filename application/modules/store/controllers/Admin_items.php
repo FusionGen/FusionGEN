@@ -293,8 +293,6 @@ class Admin_items extends MX_Controller
 
         if (!$item) {
             show_error("There is no item with ID " . $id);
-
-            die();
         }
 
         // Change the title

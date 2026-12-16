@@ -98,7 +98,7 @@ class Administrator
                     $this->modules[$name] = @file_get_contents($file . "/manifest.json");
 
                     if (!$this->modules[$name]) {
-                        die("The module <b>" . $name . "</b> is missing manifest.json");
+                        show_error("The module <b>" . $name . "</b> is missing manifest.json");
                     } else {
                         $this->modules[$name] = json_decode($this->modules[$name], true);
 

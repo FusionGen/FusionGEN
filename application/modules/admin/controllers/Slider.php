@@ -88,8 +88,6 @@ class Slider extends MX_Controller
 
         if (!$slide) {
             show_error("There is no slide with ID " . $id);
-
-            die();
         }
 
         // Change the title
@@ -184,7 +182,7 @@ class Slider extends MX_Controller
             $slider_home = false;
         }
 
-        $fusionConfig = new ConfigEditor("application/config/fusion.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/fusion.php");
 
         $fusionConfig->set('slider', $slider);
         $fusionConfig->set('slider_interval', $slider_interval);

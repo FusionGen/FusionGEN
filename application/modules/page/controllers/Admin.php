@@ -80,8 +80,6 @@ class Admin extends MX_Controller
 
         if ($page == false) {
             show_error("There is no page with ID " . $id);
-
-            die();
         }
 
         // Change the title

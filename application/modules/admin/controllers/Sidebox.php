@@ -149,8 +149,6 @@ class Sidebox extends MX_Controller
         if (!$sidebox)
         {
             show_error("There is no sidebox with ID " . $id);
-
-            die();
         }
 
         $this->sideboxModules = $this->getSideboxModules();

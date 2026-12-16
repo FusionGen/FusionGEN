@@ -42,7 +42,7 @@ class Message extends MX_Controller
     {
         requirePermission("toggleMessage");
 
-        $fusionConfig = new ConfigEditor("application/config/message.php");
+        $fusionConfig = new ConfigEditor(APPPATH . "config/message.php");
 
         $fusionConfig->set('message_enabled', $this->input->post('message_enabled'));
         $fusionConfig->set('message_headline', $this->input->post('message_headline'));

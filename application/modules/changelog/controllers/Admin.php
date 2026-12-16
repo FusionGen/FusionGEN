@@ -92,8 +92,6 @@ class Admin extends MX_Controller
 
         if (!$change) {
             show_error("There is no change with ID " . $id);
-
-            die();
         }
 
         // Change the title
