@@ -11,7 +11,7 @@ $metadata = json_decode((string) file_get_contents($root . '/fusiongen.json'), t
 if (!str_contains($readme, '`' . $metadata['version'] . '`')) {
     throw new RuntimeException('README release metadata must match fusiongen.json.');
 }
-$inventory = (string) file_get_contents($root . '/docs/migration/02-module-inventory.md');
+$inventory = (string) file_get_contents($root . '/docs/reference/module-inventory.md');
 preg_match_all('/^\| `([a-z][a-z0-9_]*)` \|/m', $inventory, $inventoryMatches);
 $documentedModules = $inventoryMatches[1];
 $bundledModules = array_map(
@@ -101,7 +101,10 @@ $iterator = new RecursiveIteratorIterator(
         FilesystemIterator::SKIP_DOTS,
     ),
 );
-foreach ($iterator as $file) {
+$documentationFiles = new AppendIterator();
+$documentationFiles->append(new ArrayIterator([new SplFileInfo($root . '/README.md')]));
+$documentationFiles->append($iterator);
+foreach ($documentationFiles as $file) {
     if (!$file->isFile() || strtolower($file->getExtension()) !== 'md') {
         continue;
     }
@@ -123,6 +126,14 @@ foreach ($iterator as $file) {
             'Marketplace or licensing documentation remains in ' . $file->getPathname() . '.',
         );
     }
+}
+
+if (is_file($root . '/.github/README.md')) {
+    throw new RuntimeException('Use one canonical root README rather than a second GitHub overview.');
+}
+if (is_dir($root . '/docs/migration')
+    && (glob($root . '/docs/migration/*.md') ?: []) !== []) {
+    throw new RuntimeException('Current implementation references belong in docs/reference.');
 }
 
 echo "Documentation contract passed.\n";

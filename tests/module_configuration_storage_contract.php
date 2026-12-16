@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 $manager = (string) file_get_contents(__DIR__ . '/../app/FusionGen/Modules/ModuleConfigurationManager.php');
 $services = (string) file_get_contents(__DIR__ . '/../app/Config/Services.php');
-$documentation = (string) file_get_contents(__DIR__ . '/../docs/migration/14-module-configuration.md');
+$documentation = (string) file_get_contents(__DIR__ . '/../docs/reference/module-configuration.md');
 
 foreach (['Config/Configuration.php', 'Config/Settings.php', "'Config/Routes.php'", 'configurationPath', 'PhpArrayExporter::export($configuration)', 'file_put_contents($temporary', 'rename($temporary, $path)'] as $expected) {
     if (!str_contains($manager, $expected)) {

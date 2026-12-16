@@ -61,7 +61,7 @@ module overrides, not to the standard module's business logic. Optional links
 must use the runtime module-availability and permission checks.
 
 See [module development](../development/module-development.md),
-[theme overrides](03-theme-system.md), and
+[theme overrides](theme-system.md), and
 [the open development work](../development/todo.md) for the corresponding
 contracts and remaining limitations. The installer database-upgrade mode is
 documented separately in [v2 database upgrades](../installation/v2-upgrade.md).
