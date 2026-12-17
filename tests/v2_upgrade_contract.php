@@ -56,6 +56,9 @@ try {
         'char_database'=>$prefix.'_characters','world_database'=>$prefix.'_world','password'=>'fixture-secret',
         'username'=>'fixture-base', 'override_username_char'=>'fixture-char',
         'override_username_world'=>'fixture-world', 'console_username'=>'fixture-console']);
+    $source->table('realms')->insert(['id'=>2,'realmName'=>'Legacy SkyFire fixture','emulator'=>'mop_soap',
+        'char_database'=>$prefix.'_characters','world_database'=>$prefix.'_world','password'=>'fixture-secret',
+        'username'=>'fixture-base', 'console_username'=>'fixture-console']);
     $source->table('pages')->insert(['id'=>1,'identifier'=>'fixture','name'=>'{"german":"Übersicht","english":"Overview"}', 'content'=>'<p>Fixture content</p>']);
     $source->table('pages')->insert(['id'=>2,'identifier'=>'canonical','name'=>'{"de":"Bewahren","en":"Keep"}', 'content'=>'{"de":"Inhalt"}']);
     $source->query('CREATE TABLE custom_rewards (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, payload VARBINARY(20) NULL) ENGINE=MyISAM');
@@ -72,6 +75,8 @@ try {
     $expect(fn () => $jobs->advance($id), 'upgradeBusy'); flock($lock, LOCK_UN); fclose($lock);
     do { $report = $jobs->advance($id); $check($report['phase'] !== 'failed', 'Fixture migration: '.$report['error']); } while ($report['phase'] !== 'ready');
     $target = FusionGen\Installation\V2UpgradeJob::connect($targetConfig, true);
+    $check($target->table('realms')->where('id', 2)->get()->getRowArray()['emulator'] === 'skyfire_old',
+        'Legacy SkyFire import must preserve the SHA-1 authentication scheme');
     $check($target->table('account_data')->select('id,vp,dp')->get()->getRowArray() === ['id'=>'1001','vp'=>'234','dp'=>'567'], 'Balances changed');
     $check($target->table('custom_rewards')->where('id', 0)->get()->getRowArray()['payload'] === "\x00\xff\x01", 'Binary data / zero IDs lost');
     $check((int) $target->table('data_mop_18414_itemarmorquality')->get()->getRowArray()['value_2'] === 1, 'BIT value lost');

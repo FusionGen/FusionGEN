@@ -14,7 +14,7 @@ final class NormalizeRealmEmulatorSlugs extends Migration
         'mangos_zero_sph_soap' => 'mangos_zero',
         'mangos_one_two_sph_soap' => 'mangos_one_two',
         'mangos_three_sph_soap' => 'mangos_three',
-        'mop_soap' => 'skyfire',
+        'mop_soap' => 'skyfire_old',
         'trinity_legion_soap' => 'trinity_legion',
         'trinity_rbac_soap' => 'trinity',
         'trinity_rbac_df_soap' => 'trinity_df',
