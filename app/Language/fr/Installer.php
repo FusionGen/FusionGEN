@@ -210,4 +210,12 @@ $lang['placeholderConsolePassword'] = 'Mot de passe du compte console';
 $lang['placeholderSiteTitle'] = 'p. ex. Ma communauté';
 $lang['placeholderSiteDescription'] = 'Une courte présentation de ta communauté';
 
+$lang['accountExpansion'] = 'Extension de compte pour les nouvelles inscriptions';
+$lang['accountExpansionRequired'] = 'Sélectionnez une extension de compte';
+$lang['accountExpansionHelp'] = 'Cette extension s’applique aux nouveaux comptes du site. Les comptes existants ne sont pas modifiés.';
+$lang['legacyExpansionConfig'] = 'Lire le fichier fusion.php de v2 (facultatif)';
+$lang['legacyExpansionHelp'] = 'Sélectionnez votre ancien fichier application/config/fusion.php. Il est lu uniquement dans ce navigateur et n’est jamais envoyé. Vous pouvez aussi choisir l’extension manuellement.';
+$lang['legacyExpansionFound'] = 'L’ancienne extension de compte a été sélectionnée. Vérifiez-la avant de continuer.';
+$lang['legacyExpansionNotFound'] = 'Aucune extension valide trouvée. Sélectionnez-la manuellement.';
+
 return $lang;

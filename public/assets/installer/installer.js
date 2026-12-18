@@ -60,7 +60,74 @@
         writeStoredPasswords(stored);
     };
 
-    const formStorageKey = (form) => new URL(form.action, window.location.href).pathname;
+    const formStorageKey = (form) => {
+        const path = new URL(form.action, window.location.href).pathname;
+        const mode = form.dataset.installerMode;
+
+        return mode === 'fresh' || mode === 'upgrade' ? path + ':' + mode : path;
+    };
+
+    // Read a literal v2 assignment, never execute PHP or copy any other settings.
+    const legacyAccountExpansion = (source) => {
+        const tokens = (source.match(/\/\/[^\r\n]*|#[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)|'(?:\\[\s\S]|[^'\\])*'|"(?:\\[\s\S]|[^"\\])*"|\$[A-Za-z_]\w*|\d+|\S/g) ?? [])
+            .filter(token => !/^(?:\/\/|#|\/\*)/.test(token));
+        let expansion = null;
+        for (let i = 0; i + 5 < tokens.length; ++i) {
+            if (tokens[i] !== '$config' || tokens[i + 1] !== '['
+                || !/^(?:'max_expansion'|"max_expansion")$/.test(tokens[i + 2])
+                || tokens[i + 3] !== ']' || tokens[i + 4] !== '=') {
+                continue;
+            }
+            const value = tokens[i + 5].match(/^(?:(['"])(0|[1-9]|1[01])\1|(0|[1-9]|1[01]))$/);
+            if (!value || tokens[i + 6] !== ';') {
+                return null;
+            }
+            const candidate = value[2] ?? value[3];
+            if (expansion !== null && expansion !== candidate) {
+                return null;
+            }
+            expansion = candidate;
+        }
+
+        return expansion;
+    };
+
+    const readLegacyExpansion = async (input) => {
+        const reader = input.closest('[data-legacy-expansion-reader]');
+        const status = reader?.querySelector('[data-legacy-expansion-status]');
+        const select = document.querySelector('#account-max-expansion');
+        const file = input.files?.[0];
+        if (!(reader instanceof HTMLElement) || !(status instanceof HTMLElement)
+            || !(select instanceof HTMLSelectElement) || !file) {
+            return;
+        }
+
+        status.textContent = '';
+        const previous = select.value;
+        let value = null;
+        try {
+            if (file.size <= 256 * 1024) {
+                value = legacyAccountExpansion(await file.text());
+            }
+        } catch {
+            // A missing/unreadable config never blocks manual selection.
+        }
+        if (!input.isConnected || input.files?.[0] !== file) {
+            return;
+        }
+        input.value = '';
+        if (select.value !== previous) {
+            return;
+        }
+        if (value === null || !Array.from(select.options).some(option => option.value === value)) {
+            status.textContent = reader.dataset.readError ?? '';
+            return;
+        }
+
+        select.value = value;
+        select.dispatchEvent(new Event('change', {bubbles: true}));
+        status.textContent = reader.dataset.readSuccess ?? '';
+    };
 
     const isPersistableField = (field) => {
         if (!(field instanceof HTMLInputElement) && !(field instanceof HTMLSelectElement) && !(field instanceof HTMLTextAreaElement)) {
@@ -577,6 +644,10 @@
 
     document.addEventListener('change', (event) => {
         const field = event.target;
+        if (field instanceof HTMLInputElement && field.matches('[data-legacy-expansion-file]')) {
+            void readLegacyExpansion(field);
+            return;
+        }
         const form = field instanceof Element ? field.closest('[data-installer-form]') : null;
         if (form instanceof HTMLFormElement) {
             storeFormValues(form);

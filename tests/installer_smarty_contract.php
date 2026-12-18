@@ -112,6 +112,22 @@ try {
             }
         }
     }
+    foreach ([false, true] as $isUpgrade) {
+        $data['isV2Upgrade'] = $isUpgrade;
+        $data['settingsUrl'] = '/install/settings';
+        $data['input'] = ['title' => 'Fixture', 'description' => '', 'max_expansion' => $isUpgrade ? '' : '4'];
+        $data['accountExpansions'] = [
+            ['value' => '0', 'name' => 'Classic', 'selected' => false],
+            ['value' => '4', 'name' => 'Mists of Pandaria', 'selected' => !$isUpgrade],
+        ];
+        $html = (new SmartyRenderer($compile))->render(__DIR__ . '/../app/Views', 'install/settings.tpl', $data);
+        $document = new DOMDocument(); @$document->loadHTML($html); $xpath = new DOMXPath($document);
+        if ($xpath->query('//form[@method="post"]//select[@name="max_expansion" and @required]/option[@value="4"]')->length !== 1
+            || $xpath->query('//select[@name="max_expansion"]/option[@value="4" and @selected]')->length !== (int) !$isUpgrade
+            || $xpath->query('//input[@type="file" and not(@name) and not(ancestor::form)]')->length !== (int) $isUpgrade) {
+            throw new RuntimeException('Installer account expansion field or local-only upgrade picker is incorrect.');
+        }
+    }
 } finally {
     foreach (glob($compile . DIRECTORY_SEPARATOR . '*') ?: [] as $file) {
         if (is_file($file)) {

@@ -128,6 +128,8 @@ final class InstallerController extends Controller
             return $this->response->setStatusCode(500)->setBody($this->renderDatabase(['database' => lang('Installer.databaseConfigurationFailed')], $input));
         }
 
+        session()->remove('installer_upgrade_job');
+
         return $this->response->redirect(site_url('install/schema'));
     }
 
@@ -498,12 +500,22 @@ final class InstallerController extends Controller
             return $this->response->redirect(site_url('install/realms'));
         }
 
-        $input = [
-            'title' => trim((string) $this->request->getPost('title')),
-            'description' => trim((string) $this->request->getPost('description')),
-        ];
+        $input = [];
+        foreach (['title', 'description', 'max_expansion'] as $field) {
+            $value = $this->request->getPost($field);
+            $input[$field] = is_string($value) ? trim($value) : '';
+        }
         $this->rememberInput('settings', $input);
-        if (!$this->validateData($input, ['title' => 'required|max_length[120]', 'description' => 'permit_empty|max_length[1000]'])) {
+        if (!$this->validateData($input, [
+            'title' => 'required|max_length[120]',
+            'description' => 'permit_empty|max_length[1000]',
+            'max_expansion' => 'required|in_list[' . implode(',', range(0, 11)) . ']',
+        ], [
+            'max_expansion' => [
+                'required' => lang('Installer.accountExpansionRequired'),
+                'in_list' => lang('Installer.accountExpansionRequired'),
+            ],
+        ])) {
             return $this->response->setStatusCode(422)->setBody($this->renderSettings($this->validator->getErrors(), $input));
         }
 
@@ -512,6 +524,7 @@ final class InstallerController extends Controller
                 $input['title'],
                 $input['description'],
                 config(\Config\App::class)->baseURL,
+                (int) $input['max_expansion'],
             );
         } catch (RuntimeException $exception) {
             log_message('error', 'Installer site configuration write failed: {message}', ['message' => $exception->getMessage()]);
@@ -919,16 +932,61 @@ final class InstallerController extends Controller
      */
     private function renderSettings(array $errors = [], array $input = []): string
     {
-        $input = array_replace(['title' => 'FusionGEN', 'description' => ''], $input);
+        $upgrade = $this->hasActivatedUpgrade();
+        $input = array_replace([
+            'title' => 'FusionGEN',
+            'description' => '',
+            'max_expansion' => $upgrade ? '' : $this->suggestedAccountExpansion(),
+        ], $input);
+        $names = lang('WowExpansions.names');
+        $options = [];
+        foreach (range(0, 11) as $expansion) {
+            $options[] = [
+                'value' => (string) $expansion,
+                'name' => is_string($names[$expansion] ?? null) ? $names[$expansion] : (string) $expansion,
+                'selected' => (string) $expansion === $input['max_expansion'],
+            ];
+        }
 
         return $this->renderInstaller('settings.tpl', 5, (string) lang('Installer.settingsTitle'), [
             'errors' => $errors,
             'hasErrors' => $errors !== [],
             'input' => $input,
             'settingsUrl' => site_url('install/settings'),
+            'isV2Upgrade' => $upgrade,
+            'accountExpansions' => $options,
             'csrfName' => csrf_token(),
             'csrfHash' => csrf_hash(),
         ]);
+    }
+
+    private function hasActivatedUpgrade(): bool
+    {
+        $id = session()->get('installer_upgrade_job');
+        if (!is_string($id) || $id === '') {
+            return false;
+        }
+
+        try {
+            return $this->upgradeJobs()->report($id)['phase'] === 'activated';
+        } catch (RuntimeException) {
+            return false;
+        }
+    }
+
+    private function suggestedAccountExpansion(): string
+    {
+        $realms = $this->realmRepository()->all();
+        $authRealmId = config(\Config\Authentication::class)->realmId;
+        $expansion = $realms[0]['expansion'] ?? null;
+        foreach ($realms as $realm) {
+            if ($realm['id'] === $authRealmId) {
+                $expansion = $realm['expansion'];
+                break;
+            }
+        }
+
+        return is_int($expansion) && $expansion >= 0 && $expansion <= 11 ? (string) $expansion : '';
     }
 
     /** @param array<string, string> $errors */
@@ -1088,7 +1146,7 @@ final class InstallerController extends Controller
 
     private function forgetInput(): void
     {
-        session()->remove('installer_input');
+        session()->remove(['installer_input', 'installer_upgrade_job']);
     }
 
 }

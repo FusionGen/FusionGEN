@@ -210,4 +210,12 @@ $lang['placeholderConsolePassword'] = 'Passwort des Konsolenaccounts';
 $lang['placeholderSiteTitle'] = 'z. B. Meine Community';
 $lang['placeholderSiteDescription'] = 'Eine kurze Beschreibung deiner Community';
 
+$lang['accountExpansion'] = 'Konto-Erweiterung für neue Registrierungen';
+$lang['accountExpansionRequired'] = 'Konto-Erweiterung auswählen';
+$lang['accountExpansionHelp'] = 'Diese Erweiterung gilt für neue Website-Accounts. Bestehende Accounts bleiben unverändert.';
+$lang['legacyExpansionConfig'] = 'Alte v2-fusion.php lesen (optional)';
+$lang['legacyExpansionHelp'] = 'Wähle die alte application/config/fusion.php. Sie wird nur in diesem Browser gelesen und nicht hochgeladen. Du kannst die Erweiterung auch manuell auswählen.';
+$lang['legacyExpansionFound'] = 'Die alte Konto-Erweiterung wurde ausgewählt. Prüfe sie, bevor du fortfährst.';
+$lang['legacyExpansionNotFound'] = 'Keine gültige Konto-Erweiterung gefunden. Bitte manuell auswählen.';
+
 return $lang;

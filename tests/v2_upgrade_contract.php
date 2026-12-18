@@ -31,7 +31,7 @@ $expect = static function (callable $call, string $key): void {
 };
 $check = static function (bool $ok, string $message): void { if (!$ok) throw new RuntimeException($message); };
 $jobs = new FusionGen\Installation\V2UpgradeJob($directory);
-$source = null; $target = null;
+$source = null; $target = null; $auth = null;
 try {
     $lockPath = $directory.'/installed.lock';
     file_put_contents($lockPath, "installed\n");
@@ -45,6 +45,11 @@ try {
     }
     $sourceConfig = $make('source');
     $source = FusionGen\Installation\V2UpgradeJob::connect($sourceConfig, true);
+    $authConfig = $make('auth');
+    $auth = FusionGen\Installation\V2UpgradeJob::connect($authConfig, true);
+    $auth->query('CREATE TABLE account (id INT NOT NULL PRIMARY KEY, expansion TINYINT UNSIGNED NOT NULL)');
+    $auth->query('INSERT INTO account (id, expansion) VALUES (1001, 0), (1002, 2), (1003, 4)');
+    $beforeExpansion = $auth->table('account')->orderBy('id')->get()->getResultArray();
     foreach ((new FusionGen\Installation\SqlStatementReader())->fromFile(__DIR__ . '/fixtures/v2_cms_schema.sql') as $sql) $source->query($sql);
     $source->table('account_data')->insert(['id'=>1001,'vp'=>234,'dp'=>567,'nickname'=>'Fixture']);
     $source->table('acl_groups')->insert(['id'=>9,'name'=>'Fixture staff']);
@@ -68,7 +73,7 @@ try {
     $targetConfig = $make('target');
     $expect(fn () => $jobs->start($sourceConfig, $sourceConfig, $cfg['account']), 'upgradeSameDatabase');
     $expect(fn () => $jobs->start($sourceConfig, $targetConfig, $targetConfig), 'upgradeSameDatabase');
-    $id = $jobs->start($sourceConfig, $targetConfig, $cfg['account']);
+    $id = $jobs->start($sourceConfig, $targetConfig, $authConfig);
     $expect(fn () => $jobs->start($sourceConfig, $targetConfig, $cfg['account']), 'upgradeTargetNotEmpty');
     $expect(fn () => $jobs->activate($id, new FusionGen\Installation\ConnectionConfigurationWriter($directory.'/not-ready.php')), 'upgradeNotReady');
     $lock = fopen($directory.'/'.$id.'.json.lock', 'c'); flock($lock, LOCK_EX);
@@ -87,6 +92,13 @@ try {
     $check(json_decode($target->table('pages')->where('id',2)->get()->getRowArray()['name'], true)['de'] === 'Bewahren', 'Canonical page translation lost');
     $jobs->activate($id, new FusionGen\Installation\ConnectionConfigurationWriter($directory.'/connections.php'));
     $privateConfig = FusionGen\Configuration\EncryptedConnectionConfiguration::read($directory.'/connections.php');
+    $check($privateConfig['account']['database'] === $authConfig['database'], 'Upgrade did not retain the authentication connection');
+    $siteConfig = $directory.'/fusion.php';
+    (new FusionGen\Installation\FusionConfigurationWriter($siteConfig, APPPATH.'Config/fusion.php.dist'))
+        ->write('Fixture v2 upgrade', '', 'https://upgrade.example.test/', 4);
+    $check((require $siteConfig)['max_expansion'] === 4, 'Upgraded registration default was not persisted');
+    $check($auth->table('account')->orderBy('id')->get()->getResultArray() === $beforeExpansion,
+        'The upgrade or installer settings modified existing authentication accounts');
     $cipher = (new FusionGen\Installation\V2UpgradeMigrator($target, substr($privateConfig['encryption']['key'],7)))->cipher();
     $realm = $target->table('realms')->get()->getRowArray();
     $check($cipher->decrypt($realm['password'],1,'password') === 'fixture-secret', 'Realm credentials cannot be decrypted');
@@ -129,7 +141,7 @@ try {
     $check(hash_file('sha256', $configurationPath) === $configurationHash, 'Running installation configuration changed');
     echo "v2 upgrade contracts passed: balances, zero IDs, BIT/binary data, ACL, translations, realm encryption, guards, interruption and isolated activation.\n";
 } finally {
-    $target?->close(); $source?->close();
+    $target?->close(); $source?->close(); $auth?->close();
     foreach ($created as $database) {
         if (!preg_match('/^fg_v2_contract_[a-f0-9]{12}_[a-z]+$/D', $database)) throw new LogicException('Unsafe cleanup target');
         $control->query('DROP DATABASE `' . $database . '`');

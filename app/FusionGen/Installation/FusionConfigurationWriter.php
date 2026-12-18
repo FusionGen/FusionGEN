@@ -15,10 +15,13 @@ final class FusionConfigurationWriter
     ) {
     }
 
-    public function write(string $title, string $description, string $baseUrl): void
+    public function write(string $title, string $description, string $baseUrl, int $maxExpansion): void
     {
         if ($title === '' || mb_strlen($title) > 120 || mb_strlen($description) > 1_000) {
             throw new RuntimeException('Fusion configuration values are invalid.');
+        }
+        if ($maxExpansion < 0 || $maxExpansion > 11) {
+            throw new RuntimeException('Fusion account expansion is invalid.');
         }
         $detected = (new RequestBaseUrlDetector())->fromConfigured($baseUrl);
         if ($detected === null) {
@@ -36,6 +39,7 @@ final class FusionConfigurationWriter
         $configuration['title'] = $title;
         $configuration['description'] = $description;
         $configuration['base_url'] = $detected['baseURL'];
+        $configuration['max_expansion'] = $maxExpansion;
         $temporary = tempnam($directory, 'fusiongen-config-');
         if ($temporary === false) {
             throw new RuntimeException('Fusion configuration cannot be prepared.');

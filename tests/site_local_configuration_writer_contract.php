@@ -19,7 +19,8 @@ try {
     $expected['title'] = 'My FusionGEN';
     $expected['description'] = 'A multi-realm CMS';
     $expected['base_url'] = 'https://example.test/community/';
-    $writer->write('My FusionGEN', 'A multi-realm CMS', 'https://example.test/community');
+    $expected['max_expansion'] = 4;
+    $writer->write('My FusionGEN', 'A multi-realm CMS', 'https://example.test/community', 4);
     if ((require $path) !== $expected) {
         throw new RuntimeException('Installer configuration must contain every distributed CMS setting.');
     }
@@ -27,17 +28,31 @@ try {
     $expected['title'] = 'Replacement';
     $expected['description'] = '';
     $expected['base_url'] = 'https://replacement.example/';
-    $writer->write('Replacement', '', 'HTTPS://Replacement.Example');
+    $expected['max_expansion'] = 0;
+    $writer->write('Replacement', '', 'HTTPS://Replacement.Example', 0);
     if ((require $path) !== $expected) {
         throw new RuntimeException('A repeated installer attempt must overwrite CMS settings and allow an empty description.');
     }
     try {
-        $writer->write('Invalid', '', 'https://user@example.test/');
+        $writer->write('Invalid', '', 'https://user@example.test/', 4);
         throw new RuntimeException('Installer accepted an unsafe base URL.');
     } catch (RuntimeException $exception) {
         if ($exception->getMessage() !== 'Fusion base URL is invalid.') {
             throw $exception;
         }
+    }
+    foreach ([-1, 12] as $expansion) {
+        try {
+            $writer->write('Invalid', '', 'https://example.test/', $expansion);
+            throw new RuntimeException('Installer accepted an invalid account expansion.');
+        } catch (RuntimeException $exception) {
+            if ($exception->getMessage() !== 'Fusion account expansion is invalid.') {
+                throw $exception;
+            }
+        }
+    }
+    if ((require $path) !== $expected) {
+        throw new RuntimeException('Invalid settings must leave the existing configuration intact.');
     }
 
     echo "Site local configuration writer contract passed.\n";

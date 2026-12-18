@@ -210,4 +210,12 @@ $lang['placeholderConsolePassword'] = 'Contraseña de la cuenta de consola';
 $lang['placeholderSiteTitle'] = 'p. ej. Mi comunidad';
 $lang['placeholderSiteDescription'] = 'Una breve presentación de tu comunidad';
 
+$lang['accountExpansion'] = 'Expansión de cuenta para nuevos registros';
+$lang['accountExpansionRequired'] = 'Selecciona una expansión de cuenta';
+$lang['accountExpansionHelp'] = 'Esta expansión se aplica a las nuevas cuentas del sitio. Las cuentas existentes no cambian.';
+$lang['legacyExpansionConfig'] = 'Leer el archivo fusion.php de v2 (opcional)';
+$lang['legacyExpansionHelp'] = 'Selecciona el archivo anterior application/config/fusion.php. Solo se lee en este navegador y no se sube. También puedes elegir la expansión manualmente.';
+$lang['legacyExpansionFound'] = 'Se seleccionó la expansión de cuenta anterior. Revísala antes de continuar.';
+$lang['legacyExpansionNotFound'] = 'No se encontró una expansión válida. Selecciónala manualmente.';
+
 return $lang;

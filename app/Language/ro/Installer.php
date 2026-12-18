@@ -210,4 +210,12 @@ $lang['placeholderConsolePassword'] = 'Parola contului de consolă';
 $lang['placeholderSiteTitle'] = 'de ex. Comunitatea mea';
 $lang['placeholderSiteDescription'] = 'O scurtă prezentare a comunității tale';
 
+$lang['accountExpansion'] = 'Extensia contului pentru înregistrările noi';
+$lang['accountExpansionRequired'] = 'Selectează o extensie de cont';
+$lang['accountExpansionHelp'] = 'Această extensie se aplică noilor conturi create pe site. Conturile existente nu sunt modificate.';
+$lang['legacyExpansionConfig'] = 'Citește fișierul fusion.php din v2 (opțional)';
+$lang['legacyExpansionHelp'] = 'Selectează vechiul fișier application/config/fusion.php. Este citit doar în acest browser și nu este încărcat. Poți alege extensia și manual.';
+$lang['legacyExpansionFound'] = 'Extensia veche a contului a fost selectată. Verific-o înainte de a continua.';
+$lang['legacyExpansionNotFound'] = 'Nu s-a găsit o extensie de cont validă. Selecteaz-o manual.';
+
 return $lang;

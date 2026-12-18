@@ -73,6 +73,10 @@ public document root and must never be committed.
    database and writable-path guidance below, then open the domain's `/install`
    URL and complete the browser installer.
 
+On **Website settings**, choose the account expansion for new registrations.
+The installer suggests the configured realm's expansion. You can change it
+before saving; existing authentication accounts are left untouched.
+
 If the provider cannot point the document root to `public/`, ask it to configure
 that boundary before installation. Do not solve this by exposing `app/`,
 `vendor/`, `.env`, or the private key files, or by removing the root access-denial

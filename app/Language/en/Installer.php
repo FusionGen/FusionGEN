@@ -210,4 +210,12 @@ $lang['placeholderConsolePassword'] = 'Console account password';
 $lang['placeholderSiteTitle'] = 'e.g. My Community';
 $lang['placeholderSiteDescription'] = 'A short introduction to your community';
 
+$lang['accountExpansion'] = 'Account expansion for new registrations';
+$lang['accountExpansionRequired'] = 'Choose an account expansion';
+$lang['accountExpansionHelp'] = 'This sets the expansion for new website accounts. Existing accounts are not changed.';
+$lang['legacyExpansionConfig'] = 'Read the old v2 fusion.php (optional)';
+$lang['legacyExpansionHelp'] = 'Select your old application/config/fusion.php. It is read only in this browser and never uploaded. You can also select the expansion yourself.';
+$lang['legacyExpansionFound'] = 'The old account expansion was selected. Check it before continuing.';
+$lang['legacyExpansionNotFound'] = 'No valid account expansion was found. Select it manually.';
+
 return $lang;

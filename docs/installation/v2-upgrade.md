@@ -43,6 +43,13 @@ existing production lock to perform an upgrade; deploy v3 in a separate director
   final installation. Missing v2 expansion metadata is inferred for unambiguous
   core families (e.g. SkyFire → MoP); review the values for custom/multi-version cores.
 
+On the **Website settings** step, select the old `application/config/fusion.php`
+to preselect its literal `max_expansion` value for new website accounts. The
+browser reads the file locally; neither the file nor its other settings are
+uploaded. If you only have the SQL backup or the value cannot be read, choose
+the account expansion manually. Saving this setting during installation does
+not update any existing authentication accounts.
+
 Private job files live outside the web root under `writable/install/upgrades`,
 use restrictive permissions and a random, session-owned identifier. Their source
 credentials and encryption key are removed on failure or activation; expiry is
@@ -56,7 +63,7 @@ reload can continue a checkpointed run; an uncertain write requires a fresh targ
 
 ## Not included
 
-PHP/module configuration, custom module code, themes, avatars, attachments and
+Other PHP/module configuration, custom module code, themes, avatars, attachments and
 other files must be ported/transferred separately. Database-table preservation
 does not make old CI3 PHP code compatible with CI4. Old sessions are not reused.
 Emulator-side TOTP settings remain in the untouched authentication database;
