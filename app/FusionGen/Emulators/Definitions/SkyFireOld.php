@@ -36,6 +36,7 @@ final class SkyFireOld
                     'username' => 'username',
                     'sha_pass_hash' => 'sha_pass_hash',
                     'email' => 'email',
+                    'registration_email' => 'reg_mail',
                     'joindate' => 'joindate',
                     'last_ip' => 'last_ip',
                     'last_login' => 'last_login',

@@ -73,9 +73,16 @@ final class EmulatorAccountRegistrar
                 return null;
             }
 
+            $table = $this->emulator->table('account');
             $values = $this->credentials->create($username, $password);
             $values[$this->emulator->column('account', 'username')] = $username;
             $values[$this->emulator->column('account', 'email')] = $email;
+            if ($this->emulator->hasColumn('account', 'registration_email')) {
+                $registrationEmail = $this->emulator->column('account', 'registration_email');
+                if ($this->accounts->fieldExists($registrationEmail, $table)) {
+                    $values[$registrationEmail] = $email;
+                }
+            }
             if ($this->emulator->hasColumn('account', 'expansion')) {
                 $values[$this->emulator->column('account', 'expansion')] = $expansion;
             }
@@ -83,10 +90,11 @@ final class EmulatorAccountRegistrar
                 $values[$this->emulator->column('account', 'joindate')] = gmdate('Y-m-d H:i:s');
             }
             if ($this->emulator->hasColumn('account', 'last_ip')) {
-                $values[$this->emulator->column('account', 'last_ip')] = $ipAddress;
+                $lastIp = $this->emulator->column('account', 'last_ip');
+                $values[$lastIp] = $this->fitAccountIp($table, $lastIp, $ipAddress);
             }
 
-            if (!$this->accounts->table($this->emulator->table('account'))->insert($values)) {
+            if (!$this->accounts->table($table)->insert($values)) {
                 $this->accounts->transRollback();
 
                 return null;
@@ -125,6 +133,21 @@ final class EmulatorAccountRegistrar
 
             return null;
         }
+    }
+
+    private function fitAccountIp(string $table, string $column, string $ipAddress): string
+    {
+        if (strlen($ipAddress) > 15) {
+            foreach ($this->accounts->getFieldData($table) as $field) {
+                if ($field->name === $column && (int) ($field->max_length ?? 0) > 0
+                    && strlen($ipAddress) > (int) $field->max_length) {
+                    // Legacy IPv4-only schemas cannot store an IPv6 address.
+                    return '0.0.0.0';
+                }
+            }
+        }
+
+        return $ipAddress;
     }
 
     private function exists(string $column, string $value): bool

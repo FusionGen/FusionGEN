@@ -73,8 +73,29 @@ try {
         $db->close();
         $db = null;
     }
+    foreach ([true, false] as $hasRegistrationEmail) {
+        $db = FusionGen\Installation\V2UpgradeJob::connect(array_replace($connection, ['database' => $databaseName]), true);
+        $db->query('DROP TABLE account');
+        $registrationEmail = $hasRegistrationEmail ? ', reg_mail VARCHAR(255) NOT NULL' : '';
+        $db->query('CREATE TABLE account (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            username VARCHAR(32) NOT NULL UNIQUE, email VARCHAR(254) NOT NULL,
+            sha_pass_hash VARCHAR(40) NOT NULL, expansion INT NOT NULL,
+            joindate DATETIME NOT NULL, last_ip VARCHAR(' . ($hasRegistrationEmail ? 15 : 45) . ') NOT NULL'
+            . $registrationEmail . ') ENGINE=InnoDB');
+        $legacy = FusionGen\Emulators\EmulatorRegistry::for('skyfire_old');
+        $registrar = new Modules\Register\Infrastructure\EmulatorAccountRegistrar($db, $db, $legacy);
+        $ipv6 = '2001:db8:abcd:1234::42';
+        $id = $registrar->create('LegacyPlayer', 'Legacy@Example.Invalid', 'FixturePass42', $ipv6, 4);
+        $check($id !== null, 'Legacy SkyFire registration failed.');
+        $row = $db->table('account')->where('id', $id)->get()->getRowArray();
+        $check($row['email'] === 'legacy@example.invalid'
+            && (!$hasRegistrationEmail || $row['reg_mail'] === $row['email']), 'Registration email was not saved.');
+        $check($row['last_ip'] === ($hasRegistrationEmail ? '0.0.0.0' : $ipv6), 'Account IP does not fit the realm schema.');
+        $db->close();
+        $db = null;
+    }
     $check(hash_file('sha256', $configurationPath) === $configurationHash, 'Running configuration changed.');
-    echo "Battle.net registration integration passed: independent IDs, SPH/SRP variants, disabled mode, insert/link/zero-ID rollback.\n";
+    echo "Registration integration passed: Battle.net atomicity, legacy SkyFire registration email and IP column compatibility.\n";
 } finally {
     $db?->close();
     if ($created && preg_match('/^fg_registration_test_[a-f0-9]{12}$/D', $databaseName)) $control->query('DROP DATABASE `' . $databaseName . '`');
