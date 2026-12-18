@@ -1,5 +1,24 @@
 # Theme and template system
 
+## Account menu links
+
+A theme may declare `account_menu_links` in `Config/Theme.php`. Each entry
+provides a `module`, a translated `label` key, an optional module-relative
+`permission` (default `view`), and an optional internal `path` (defaulting to
+the module slug). For example:
+
+```php
+'account_menu_links' => [
+    ['module' => 'gm', 'permission' => 'view', 'label' => 'Theme.moderation'],
+    ['module' => 'admin', 'permission' => 'view_dashboard', 'label' => 'Theme.administration'],
+],
+```
+
+Templates receive `accountMenuLinks` containing translated-key labels and
+subdirectory-safe URLs only for enabled modules and granted permissions.
+Render the list inside the signed-in user section. Existing route permission
+filters remain authoritative; hiding a link does not replace authorization.
+
 ## Native rendering
 
 * `themes/<Theme>/manifest.json`, `Views/` and `Assets/` replace the CI3 layout. Only `Assets/` may be published.

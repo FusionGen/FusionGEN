@@ -134,6 +134,11 @@ final class ThemePageRenderer
             ],
             'analytics' => $this->analytics->current(),
             'account' => $this->account->current(),
+            'accountMenuLinks' => ThemeAccountMenu::links(
+                $themeConfiguration,
+                $this->moduleAvailability->canAccess(...),
+                static fn (string $path): string => site_url($path),
+            ),
             'title' => $title,
             'siteTitle' => $this->site->title,
             'siteDescription' => $this->site->description,

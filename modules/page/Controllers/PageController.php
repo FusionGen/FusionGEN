@@ -11,6 +11,7 @@ use FusionGen\Rendering\SmartyRenderer;
 use FusionGen\Security\CmsHtmlSanitizer;
 use FusionGen\Themes\ThemePageRenderer;
 use Modules\Page\Infrastructure\PageRepository;
+use Modules\Page\Domain\PageIdentifier;
 use Modules\Page\Infrastructure\PageAccessRepository;
 use Psr\Log\LoggerInterface;
 
@@ -44,7 +45,8 @@ final class PageController extends Controller
 
     public function show(string $identifier): string|ResponseInterface
     {
-        if (!preg_match('/^[a-z0-9]{1,50}$/', $identifier)) {
+        $identifier = PageIdentifier::normalize($identifier);
+        if ($identifier === null) {
             throw PageNotFoundException::forPageNotFound();
         }
         $page = $this->pages->findByIdentifier($identifier, $this->request->getLocale());
