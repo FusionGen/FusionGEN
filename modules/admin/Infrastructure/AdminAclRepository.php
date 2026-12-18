@@ -72,7 +72,8 @@ final class AdminAclRepository
 
     public function isImmutableGroup(int $id): bool
     {
-        return $id === self::OWNER_GROUP_ID;
+        // System groups are deletion-protected, not read-only for ACLs or memberships.
+        return false;
     }
 
     /** @return array<string, array<string, bool>> */

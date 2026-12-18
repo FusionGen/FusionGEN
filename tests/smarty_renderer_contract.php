@@ -381,7 +381,7 @@ try {
             'text' => array_fill_keys(['edit', 'create', 'groups', 'back', 'immutableGroup', 'name', 'color', 'description', 'save', 'members', 'accountId', 'addMember', 'actions', 'delete', 'noEntries', 'permissions'], 'Label'),
             'backUrl' => '/admin/acl', 'groupAction' => '/group', 'memberAction' => '/members',
             'permissionsAction' => '/permissions', 'csrfName' => 'csrf', 'csrfHash' => 'test',
-            'group' => ['id' => 1, 'name' => 'Example'], 'members' => [],
+            'group' => ['id' => $immutable ? 1 : 8, 'name' => $immutable ? 'Example' : 'Owner'], 'members' => [],
             'permissionGroups' => ['admin' => [
                 ['id' => 11, 'name' => 'manage_accounts', 'description' => 'Search and edit account profile data.'],
                 ['id' => 12, 'name' => 'empty_description', 'description' => ''],
