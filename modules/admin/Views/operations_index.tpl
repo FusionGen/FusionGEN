@@ -175,7 +175,7 @@
         <pre class="admin-log-output">{$systemLog}</pre>
     </section>
 {elseif $section === 'email'}
-    <section class="card admin-card admin-card-structured mb-3">
+    <section class="card admin-card admin-card-structured mb-3" id="mail-queue">
         <header class="card-header">
             <h2 class="card-title">{$text.mailQueue}</h2>
         </header>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Admin\Services;
 
 use Config\Site;
+use FusionGen\Authorization\Permission;
 use FusionGen\Identity\IdentityService;
 use FusionGen\Rendering\RenderedPage;
 use Throwable;
@@ -39,6 +40,9 @@ final class AdminShellContextBuilder
             'dashboardUrl' => site_url('admin'),
             'logoutUrl' => site_url('logout'),
             'mailQueueUrl' => $this->mailQueueUrl(),
+            'mailQueueAdminUrl' => service('authorization')->isGranted(new Permission('admin', 'manage_email'))
+                ? site_url('admin/email') . '#mail-queue'
+                : '',
             'fusionEditorBaseUrl' => $assets->fusionEditorBaseUrl,
             'fusionEditorVersion' => $assets->fusionEditorVersion,
             'styleNonceEnabled' => $assets->styleNonceEnabled,
@@ -88,6 +92,7 @@ final class AdminShellContextBuilder
             'cancel',
             'accountTableLoadFailed',
             'mailQueueRunFailed',
+            'mailQueue',
         ];
 
         $text = array_combine(

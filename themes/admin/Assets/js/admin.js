@@ -802,6 +802,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 notice.className = 'alert alert-warning';
                 notice.setAttribute('role', 'alert');
                 notice.textContent = document.body.dataset.mailQueueError || document.body.dataset.actionFailed || '';
+                const queueUrl = document.body.dataset.mailQueueAdminUrl;
+                const queueLabel = document.body.dataset.mailQueueLinkLabel;
+                if (queueUrl && queueLabel) {
+                    try {
+                        const destination = new URL(queueUrl, window.location.href);
+                        if (destination.origin === window.location.origin) {
+                            const link = document.createElement('a');
+                            link.href = destination.href;
+                            link.className = 'alert-link';
+                            link.textContent = queueLabel;
+                            notice.append(' ', link);
+                        }
+                    } catch {
+                        // Keep the warning visible even if the optional link cannot be used.
+                    }
+                }
                 (document.querySelector('.admin-workspace') || document.body).prepend(notice);
             });
     }, 250);
