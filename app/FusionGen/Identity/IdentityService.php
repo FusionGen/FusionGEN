@@ -9,6 +9,7 @@ use Throwable;
 final class IdentityService
 {
     private const SESSION_KEY = 'fusiongen.identity';
+    private const NEW_LOGIN_NOTICE_KEY = 'fusiongen.identity.new_login_notice';
     private const ADMIN_ACCESS_KEY = 'fusiongen.admin_access';
     private const ADMIN_PENDING_KEY = 'fusiongen.admin_pending';
 
@@ -109,7 +110,7 @@ final class IdentityService
         $guard = $this->guard();
         $realmId = $guard?->realmId() ?? 0;
         $securityVersion = $guard?->version($principal->accountId) ?? 0;
-        $this->writeIdentity($principal, $realmId, $securityVersion, true);
+        $this->writeIdentity($principal, $realmId, $securityVersion, true, true);
     }
 
     /** Restores an identity only at the realm/version already verified by a persistent token. */
@@ -117,6 +118,7 @@ final class IdentityService
         Principal $principal,
         int $realmId,
         int $securityVersion,
+        bool $notifyNewLogin = true,
     ): bool {
         $guard = $this->guard();
         if (
@@ -127,7 +129,7 @@ final class IdentityService
         }
 
         $this->clearAdminAccess();
-        $this->writeIdentity($principal, $realmId, $securityVersion, false);
+        $this->writeIdentity($principal, $realmId, $securityVersion, false, $notifyNewLogin);
 
         return $this->current() !== null;
     }
@@ -137,6 +139,7 @@ final class IdentityService
         int $realmId,
         int $securityVersion,
         bool $cache,
+        bool $notifyNewLogin,
     ): void {
         $payload = $principal->toSession() + [
             'securityRealmId' => $realmId,
@@ -145,6 +148,11 @@ final class IdentityService
 
         $this->session->regenerate(true);
         $this->session->set(self::SESSION_KEY, $payload);
+        if ($notifyNewLogin) {
+            $this->session->set(self::NEW_LOGIN_NOTICE_KEY, true);
+        } else {
+            $this->session->remove(self::NEW_LOGIN_NOTICE_KEY);
+        }
         if ($cache) {
             $this->validatedFingerprint = $this->fingerprint($payload);
             $this->validatedPrincipal = $principal;
@@ -158,9 +166,22 @@ final class IdentityService
     public function signOut(): void
     {
         $this->session->remove(self::SESSION_KEY);
+        $this->session->remove(self::NEW_LOGIN_NOTICE_KEY);
         $this->clearAdminAccess();
         $this->session->regenerate(true);
         $this->clearCache();
+    }
+
+    /** A login queues at most one notice, even when CI4 rotates the PHP session ID. */
+    public function consumeNewLoginNotification(): bool
+    {
+        if ($this->session->get(self::NEW_LOGIN_NOTICE_KEY) !== true || $this->current() === null) {
+            return false;
+        }
+
+        $this->session->remove(self::NEW_LOGIN_NOTICE_KEY);
+
+        return true;
     }
 
     /** Updates the authenticated user's non-sensitive locale without rotating their session. */
@@ -225,6 +246,7 @@ final class IdentityService
     private function discard(): void
     {
         $this->session->remove(self::SESSION_KEY);
+        $this->session->remove(self::NEW_LOGIN_NOTICE_KEY);
         $this->clearAdminAccess();
         $this->session->regenerate(true);
         $this->clearCache();

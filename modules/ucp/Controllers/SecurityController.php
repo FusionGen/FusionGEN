@@ -851,6 +851,7 @@ final class SecurityController extends Controller
                 $principal,
                 $this->sessionGuard->realmId(),
                 $this->sessionGuard->version($principal->accountId),
+                notifyNewLogin: false,
             );
             if ($resumed) {
                 $this->deviceSessions->revokeOthers(

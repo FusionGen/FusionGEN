@@ -21,7 +21,8 @@ final class AccountDeviceSessionFilter implements FilterInterface
             return null;
         }
 
-        $principal = service('identity')->current();
+        $identity = service('identity');
+        $principal = $identity->current();
         if ($principal === null) {
             return null;
         }
@@ -39,6 +40,9 @@ final class AccountDeviceSessionFilter implements FilterInterface
                     AccountActivityEvent::DeviceSessionCreated,
                     $request->getIPAddress(),
                 );
+                if (!$identity->consumeNewLoginNotification()) {
+                    return null;
+                }
                 try {
                     module_service('ucp', 'securityNotifications')->newDevice(
                         $principal,
