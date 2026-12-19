@@ -75,7 +75,7 @@ class Auth extends MX_Controller
 
         $data = [
             "redirect" => false,
-            "messages" => false
+            "messages" => []
         ];
 
         if (isset($_POST["submit"]) && $this->form_validation->run())
