@@ -231,6 +231,10 @@ final class VoteAdminController extends Controller
 
     private function safeUrl(string $url): bool
     {
+        $templateHost = parse_url($url, PHP_URL_HOST);
+        if (!is_string($templateHost) || str_contains($templateHost, '{user_id}')) {
+            return false;
+        }
         $candidate = str_replace('{user_id}', '1', $url);
         $parts = parse_url($candidate);
         if (

@@ -13,6 +13,7 @@ use Modules\Auth\Controllers\FusionCaptchaController;
 use Modules\Auth\Controllers\PasswordRecoveryController;
 use Modules\Register\Controllers\RegisterController;
 use Modules\Ucp\Controllers\SettingsController;
+use Modules\Vote\Controllers\VoteController;
 
 /** Explicit recovery responses only for allowlisted, pre-controller AJAX rejections. */
 final class FormCsrfFilter extends CSRF
@@ -28,6 +29,7 @@ final class FormCsrfFilter extends CSRF
             FusionCaptchaController::class => ['challenge', 'redeem'],
             PasswordRecoveryController::class => ['requestReset'],
             SettingsController::class => ['updateProfile', 'updatePassword', 'deleteAccount'],
+            VoteController::class => ['site'],
         ];
         $router = service('router');
         $controller = ltrim((string) $router->controllerName(), '\\');

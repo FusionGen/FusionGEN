@@ -6,6 +6,8 @@ document.addEventListener('submit', async (event) => {
         return;
     }
     event.preventDefault();
+    if (form.dataset.busy === '1') return;
+    form.dataset.busy = '1';
     const popup = window.open('', '_blank');
     if (popup !== null) {
         popup.opener = null;
@@ -15,18 +17,18 @@ document.addEventListener('submit', async (event) => {
         button.disabled = true;
     }
     try {
-        const response = await fetch(form.action, {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'X-Requested-With': 'XMLHttpRequest' },
-            body: new FormData(form),
+        if (!window.FusionFormRequest) {
+            const helperUrl = new URL(form.dataset.formRequestUrl, window.location.href);
+            if (helperUrl.origin !== window.location.origin) throw new Error('cross_origin_form_request');
+            await import(helperUrl.href);
+        }
+        const action = form.getAttribute('action') || window.location.href;
+        const response = await window.FusionFormRequest.fetch(form, action, {
+            headers: { Accept: 'application/json' },
+            body: () => new FormData(form),
         });
         const result = await response.json();
-        const csrf = form.querySelector('input[type="hidden"]');
-        if (csrf instanceof HTMLInputElement && typeof result.csrfHash === 'string') {
-            csrf.value = result.csrfHash;
-        }
-        if (response.ok && typeof result.url === 'string') {
+        if (response.ok && result?.status === 'success' && typeof result.url === 'string') {
             if (popup !== null) {
                 popup.location.replace(result.url);
             } else {
@@ -39,7 +41,7 @@ document.addEventListener('submit', async (event) => {
         popup?.close();
         const status = document.getElementById('vote-status');
         if (status instanceof HTMLElement) {
-            status.textContent = result.errors?.vote || form.dataset.unavailable || '';
+            status.textContent = result?.errors?.vote || form.dataset.unavailable || '';
         }
     } catch {
         popup?.close();
@@ -48,6 +50,7 @@ document.addEventListener('submit', async (event) => {
             status.textContent = form.dataset.unavailable || '';
         }
     } finally {
+        delete form.dataset.busy;
         if (button instanceof HTMLButtonElement) {
             button.disabled = false;
         }

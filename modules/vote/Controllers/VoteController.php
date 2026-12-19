@@ -48,6 +48,9 @@ final class VoteController extends Controller
             $remaining = max(0, (int) $site['nextVoteAt'] - time());
             $site['remaining'] = $this->duration($remaining);
             $site['callback'] = (int) $site['callback_enabled'] === 1;
+            $site['unavailable'] = !$this->safeUrl((string) $site['vote_url'])
+                || ($site['callback'] && $this->callbacks->forUrl((string) $site['vote_url']) === null);
+            $site['vote_image'] = $this->voteImage((string) $site['vote_image']);
         }
         unset($site);
 
@@ -57,6 +60,8 @@ final class VoteController extends Controller
             'action' => site_url('vote/site'),
             'csrfName' => csrf_token(),
             'csrfHash' => csrf_hash(),
+            'csrfUrl' => site_url('captcha/csrf'),
+            'formRequestUrl' => site_url('assets/fusiongen/js/form-request.js'),
             'text' => $this->text(),
         ]);
 
@@ -80,8 +85,11 @@ final class VoteController extends Controller
             return $this->error(422, 'invalidSite');
         }
         $site = $this->votes->site((int) $input['id']);
-        if ($site === null || !$this->safeUrl((string) $site['vote_url'])) {
+        if ($site === null) {
             return $this->error(404, 'invalidSite');
+        }
+        if (!$this->safeUrl((string) $site['vote_url'])) {
+            return $this->error(503, 'unavailable');
         }
 
         $url = (string) $site['vote_url'];
@@ -91,13 +99,16 @@ final class VoteController extends Controller
                 return $this->error(503, 'callbackUnavailable');
             }
             $url = $provider->voteUrl($url, $principal->accountId);
-        } elseif (!$this->votes->credit(
-            $site,
-            $principal->accountId,
-            $this->request->getIPAddress(),
-            $this->configuration->ipLock,
-        )) {
-            return $this->error(409, 'alreadyVoted');
+        } else {
+            $url = $this->clickVoteUrl($url, $principal->accountId);
+            if (!$this->votes->credit(
+                $site,
+                $principal->accountId,
+                $this->request->getIPAddress(),
+                $this->configuration->ipLock,
+            )) {
+                return $this->error(409, 'alreadyVoted');
+            }
         }
 
         return $this->response->setJSON([
@@ -109,7 +120,11 @@ final class VoteController extends Controller
 
     private function safeUrl(string $url): bool
     {
-        $candidate = str_replace('{user_id}', '1', $url);
+        $templateHost = parse_url($url, PHP_URL_HOST);
+        if (!is_string($templateHost) || str_contains($templateHost, '{user_id}')) {
+            return false;
+        }
+        $candidate = $this->clickVoteUrl($url, 1);
         $parts = parse_url($candidate);
         if (
             !is_array($parts)
@@ -127,6 +142,25 @@ final class VoteController extends Controller
             && strtolower((string) ($parts['scheme'] ?? '')) === 'https'
             && str_contains($host, '.')
             && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false;
+    }
+
+    private function clickVoteUrl(string $url, int $accountId): string
+    {
+        return str_replace('{user_id}', (string) $accountId, $url);
+    }
+
+    private function voteImage(string $url): string
+    {
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        if (preg_match('~(?:^|/)application/modules/vote/images/vote_sites/([a-z0-9][a-z0-9._-]*\.(?:png|gif|jpe?g|webp))$~Di', $path, $match) !== 1) {
+            return $url;
+        }
+        $file = $match[1];
+        if (!is_file(dirname(__DIR__) . '/Assets/images/vote_sites/' . $file)) {
+            return '';
+        }
+
+        return site_url('assets/modules/vote/images/vote_sites/' . rawurlencode($file));
     }
 
     private function error(int $status, string $key): ResponseInterface
