@@ -22,7 +22,7 @@ Current FusionGEN Version: {$CI->config->item('FusionGENVersion')}
 		<meta property="og:description" content="{$description}">
 		<meta property="og:site_name" content="{$serverName}">
 
-		<link rel="icon" type="image/x-icon" href="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}assets/images/favicon.ico">
+		<link rel="icon" type="image/x-icon" href="{$favicon}">
 
 		<!-- Header CSS.Start -->
 		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/vendor/bootstrap/css/bootstrap.min.css">

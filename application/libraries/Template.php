@@ -82,9 +82,6 @@ class Template
             show_error("The file <b>manifest.json</b> for the theme <b>" . $this->theme . "</b> is not properly formatted!");
         }
 
-        // Fix the favicon link
-        $array['favicon'] = $this->image_path . $array['favicon'];
-
         if (!isset($array['blank_header']))
         {
             $array['blank_header'] = '';
@@ -348,7 +345,7 @@ class Template
             "menu_side" => $this->getMenu("side"),
             "menu_bottom" => $this->getMenu("bottom"),
             "path" => base_url() . "application/",
-            "favicon" => $this->theme_data['favicon'],
+            "favicon" => $this->image_path . basename($this->theme_data['favicon']),
             "extra_css" => $css,
             "extra_js" => $js,
             "analytics" => $this->CI->config->item('analytics'),
