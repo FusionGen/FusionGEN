@@ -25,7 +25,7 @@ $config['security_code'] = "CHANGE-ME";
 | Theme name
 |--------------------------------------------------------------------------
 |
-| Must be located in application/views/NAME and must contain a valid theme manifest
+| Must be located in application/themes/NAME and must contain a valid manifest file
 |
 */
 $config['theme'] = "default";
