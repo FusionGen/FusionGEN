@@ -59,7 +59,6 @@
 		<script src="{$url}application/themes/admin/assets/js/countTo.js"></script>
 		<script src="{$url}application/themes/admin/assets/js/theme.js"></script>
 		<script src="{$url}application/themes/admin/assets/js/theme.init.js"></script>
-		<script src="{$url}application/themes/admin/assets/js/theme.admin.extension.js"></script>
 
 		<link rel="stylesheet" href="{$url}application/themes/admin/assets/vendor/imagesloader/jquery.imagesloader.css">
 		<script src="{$url}application/themes/admin/assets/vendor/imagesloader/jquery.imagesloader-1.0.1.js"></script>
