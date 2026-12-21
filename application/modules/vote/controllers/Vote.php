@@ -2,19 +2,12 @@
 
 class Vote extends MX_Controller
 {
-    private $js;
-    private $css;
-
     public function __construct()
     {
         parent::__construct();
 
         //Make sure that we are logged in
         $this->user->userArea();
-
-        // Set JS and CSS paths
-        $this->js = "modules/vote/js/vote.js";
-        $this->css = "modules/vote/css/vote.css";
 
         //Load the model and config
         $this->load->config('vote');
@@ -50,7 +43,7 @@ class Vote extends MX_Controller
         $page = $this->template->loadPage("page.tpl", $data);
 
         //Load the template form
-        $this->template->view($page, $this->css, $this->js);
+        $this->template->view($page, "modules/vote/css/vote.css", "modules/vote/js/vote.js");
     }
 
     public function site()

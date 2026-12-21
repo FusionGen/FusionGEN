@@ -4,8 +4,6 @@ class Character extends MX_Controller
 {
     private $canCache;
 
-    private $js;
-    private $css;
     private $id;
     private $realm;
     private $realmName;
@@ -27,10 +25,6 @@ class Character extends MX_Controller
         parent::__construct();
 
         requirePermission("view");
-
-        // Set JS and CSS paths
-        $this->js = "modules/character/js/character.js";
-        $this->css = "modules/character/css/character.css";
 
         $this->load->model("character_model");
 
@@ -390,7 +384,7 @@ class Character extends MX_Controller
             }
         }
 
-        $this->template->view($page, $this->css, $this->js);
+        $this->template->view($page, "modules/character/css/character.css", "modules/character/js/character.js");
     }
 
     /**
