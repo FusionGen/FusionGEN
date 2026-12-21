@@ -1,0 +1,26 @@
+/*
+ * Default Theme Series
+ * Layout / Shell
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+body.fgen-theme.fgen-shell {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    margin: 0;
+
+    background: var(--fgen-background);
+    color: var(--fgen-text);
+
+    font-family: var(--fgen-font-body);
+    font-size: var(--fgen-font-size);
+    line-height: var(--fgen-line-height);
+}
+
+.fgen-container {
+    max-width: var(--fgen-content-width);
+    margin-inline: auto;
+}

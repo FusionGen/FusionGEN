@@ -1,0 +1,31 @@
+/*
+ * Default Theme Series
+ * Design System / Entry Point
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Design system */
+@import url("utility.css");
+
+/* Base integration */
+@import url("base/bootstrap.css");
+@import url("base/typography.css");
+
+/* Layout */
+@import url("layout/shell.css");
+@import url("layout/header.css");
+@import url("layout/hero.css");
+@import url("layout/content.css");
+@import url("layout/footer.css");
+
+/* Components */
+@import url("components/sidebar.css");
+@import url("components/sweetalert.css");
+
+/* Modules */
+@import url("modules/news.css");
+@import url("modules/changelog.css");
+@import url("modules/sideboxes.css");
+@import url("modules/auth.css");
+@import url("modules/ucp.css");

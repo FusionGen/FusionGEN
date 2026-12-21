@@ -1,0 +1,189 @@
+/*
+ * Default Theme Series
+ * Components / SweetAlert2
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Dialog */
+
+.fgen-theme .swal2-popup {
+    background: var(--fgen-surface-raised);
+    color: var(--fgen-text);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-lg);
+    box-shadow: var(--fgen-shadow);
+    font-family: var(--fgen-font-body);
+}
+
+.fgen-theme .swal2-container.swal2-backdrop-show {
+    background: color-mix(in srgb, var(--fgen-background) 75%, transparent);
+}
+
+/* Typography */
+
+.fgen-theme .swal2-title {
+    color: var(--fgen-heading);
+    font-family: var(--fgen-font-heading);
+    font-weight: var(--fgen-font-weight-bold);
+    line-height: var(--fgen-heading-line-height);
+}
+
+.fgen-theme .swal2-html-container,
+.fgen-theme .swal2-content {
+    color: var(--fgen-text);
+    font-family: var(--fgen-font-body);
+    line-height: var(--fgen-line-height);
+}
+
+.fgen-theme .swal2-footer {
+    color: var(--fgen-text-muted);
+    border-top-color: var(--fgen-border);
+}
+
+.fgen-theme .swal2-footer a {
+    color: var(--fgen-primary);
+}
+
+/* Actions */
+
+.fgen-theme .swal2-styled {
+    border-radius: var(--fgen-radius);
+    font-family: var(--fgen-font-body);
+    font-size: var(--fgen-font-size-button);
+    font-weight: var(--fgen-font-weight-semibold);
+    transition: var(--fgen-transition);
+}
+
+.fgen-theme .swal2-styled.swal2-confirm {
+    background-color: var(--fgen-primary);
+    color: var(--fgen-on-primary);
+}
+
+.fgen-theme .swal2-styled.swal2-cancel {
+    background-color: var(--fgen-secondary);
+    color: var(--fgen-text);
+}
+
+.fgen-theme .swal2-styled.swal2-deny {
+    background-color: var(--fgen-danger);
+    color: var(--fgen-background);
+}
+
+.fgen-theme .swal2-styled:focus {
+    box-shadow: var(--fgen-focus-shadow);
+}
+
+.fgen-theme .swal2-close {
+    color: var(--fgen-text-muted);
+}
+
+.fgen-theme .swal2-close:hover {
+    color: var(--fgen-text);
+}
+
+.fgen-theme .swal2-close:focus-visible {
+    outline: 2px solid var(--fgen-primary);
+    outline-offset: 2px;
+}
+
+/* Semantic icons */
+
+.fgen-theme .swal2-icon.swal2-success {
+    border-color: var(--fgen-success);
+    color: var(--fgen-success);
+}
+
+.fgen-theme .swal2-icon.swal2-success .swal2-success-ring {
+    border-color: var(--fgen-success);
+    opacity: 0.35;
+}
+
+.fgen-theme .swal2-icon.swal2-success [class^="swal2-success-line"] {
+    background-color: var(--fgen-success);
+}
+
+.fgen-theme .swal2-icon.swal2-error {
+    border-color: var(--fgen-danger);
+    color: var(--fgen-danger);
+}
+
+.fgen-theme .swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+    background-color: var(--fgen-danger);
+}
+
+.fgen-theme .swal2-icon.swal2-warning {
+    border-color: var(--fgen-warning);
+    color: var(--fgen-warning);
+}
+
+.fgen-theme .swal2-icon.swal2-info {
+    border-color: var(--fgen-info);
+    color: var(--fgen-info);
+}
+
+.fgen-theme .swal2-icon.swal2-question {
+    border-color: var(--fgen-accent);
+    color: var(--fgen-accent);
+}
+
+/* Form controls */
+
+.fgen-theme .swal2-input,
+.fgen-theme .swal2-textarea,
+.fgen-theme .swal2-select,
+.fgen-theme .swal2-file {
+    background-color: var(--fgen-surface-input);
+    color: var(--fgen-text);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius);
+    font-family: var(--fgen-font-body);
+}
+
+.fgen-theme .swal2-input:focus,
+.fgen-theme .swal2-textarea:focus,
+.fgen-theme .swal2-select:focus {
+    border-color: var(--fgen-primary);
+    box-shadow: var(--fgen-focus-shadow);
+}
+
+.fgen-theme .swal2-input::placeholder,
+.fgen-theme .swal2-textarea::placeholder {
+    color: var(--fgen-text-muted);
+}
+
+.fgen-theme .swal2-radio,
+.fgen-theme .swal2-checkbox {
+    background: transparent;
+    color: var(--fgen-text);
+    accent-color: var(--fgen-primary);
+}
+
+.fgen-theme .swal2-validation-message {
+    background: var(--fgen-surface-input);
+    color: var(--fgen-danger);
+}
+
+/* Progress */
+
+.fgen-theme .swal2-loader {
+    border-color: var(--fgen-primary) transparent;
+}
+
+.fgen-theme .swal2-timer-progress-bar {
+    background: var(--fgen-primary);
+}
+
+/* Toast notifications */
+
+.fgen-theme .swal2-popup.swal2-toast {
+    background: var(--fgen-surface-raised);
+    color: var(--fgen-text);
+    border: 1px solid var(--fgen-border);
+    box-shadow: var(--fgen-shadow);
+}
+
+.fgen-theme .swal2-toast .swal2-title {
+    font-family: var(--fgen-font-body);
+    font-size: var(--fgen-font-size);
+}

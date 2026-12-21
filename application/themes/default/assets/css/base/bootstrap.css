@@ -1,0 +1,625 @@
+/*
+ * Default Theme Series
+ * Base / Bootstrap Integration
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Global variables */
+
+:root {
+    --bs-body-font-family: var(--fgen-font-body);
+    --bs-body-font-size: var(--fgen-font-size);
+    --bs-body-line-height: var(--fgen-line-height);
+
+    --bs-body-color: var(--fgen-text);
+    --bs-body-bg: var(--fgen-background);
+
+    --bs-primary: var(--fgen-primary);
+    --bs-primary-rgb: var(--fgen-primary-rgb);
+
+    --bs-secondary: var(--fgen-secondary);
+    --bs-success: var(--fgen-success);
+    --bs-warning: var(--fgen-warning);
+    --bs-danger: var(--fgen-danger);
+    --bs-info: var(--fgen-info);
+
+    --bs-border-color: var(--fgen-border);
+    --bs-border-radius: var(--fgen-radius);
+    --bs-border-radius-sm: var(--fgen-radius-sm);
+    --bs-border-radius-lg: var(--fgen-radius-lg);
+
+    --bs-link-color: var(--fgen-accent);
+    --bs-link-hover-color: var(--fgen-text);
+}
+
+/* Cards */
+
+.card {
+    --bs-card-bg: var(--fgen-surface);
+    --bs-card-color: var(--fgen-text);
+    --bs-card-border-color: var(--fgen-border);
+    --bs-card-border-radius: var(--fgen-radius);
+    --bs-card-inner-border-radius: var(--fgen-radius-sm);
+    --bs-card-cap-bg: var(--fgen-surface-raised);
+    --bs-card-cap-color: var(--fgen-heading);
+    --bs-card-title-spacer-y: 0.75rem;
+}
+
+/* Buttons */
+
+.btn,
+.nice_button {
+    --bs-btn-border-radius: var(--fgen-radius-sm);
+    --bs-btn-font-family: var(--fgen-font-body);
+    --bs-btn-font-size: var(--fgen-font-size-button);
+    --bs-btn-font-weight: var(--fgen-font-weight-medium);
+}
+
+.btn-primary,
+.nice_button {
+    --bs-btn-color: var(--fgen-on-primary);
+    --bs-btn-bg: var(--fgen-primary);
+    --bs-btn-border-color: var(--fgen-primary);
+
+    --bs-btn-hover-color: var(--fgen-background);
+    --bs-btn-hover-bg: var(--fgen-accent);
+    --bs-btn-hover-border-color: var(--fgen-accent);
+
+    --bs-btn-active-color: var(--fgen-background);
+    --bs-btn-active-bg: var(--fgen-accent);
+    --bs-btn-active-border-color: var(--fgen-accent);
+
+    --bs-btn-focus-shadow-rgb: var(--fgen-primary-rgb);
+
+    --bs-btn-disabled-color: var(--fgen-on-primary);
+    --bs-btn-disabled-bg: var(--fgen-primary);
+    --bs-btn-disabled-border-color: var(--fgen-primary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--fgen-accent);
+    --bs-btn-border-color: var(--fgen-primary);
+
+    --bs-btn-hover-color: var(--fgen-on-primary);
+    --bs-btn-hover-bg: var(--fgen-primary);
+    --bs-btn-hover-border-color: var(--fgen-primary);
+
+    --bs-btn-active-color: var(--fgen-on-primary);
+    --bs-btn-active-bg: var(--fgen-primary);
+    --bs-btn-active-border-color: var(--fgen-primary);
+
+    --bs-btn-focus-shadow-rgb: var(--fgen-primary-rgb);
+
+    --bs-btn-disabled-color: var(--fgen-accent);
+    --bs-btn-disabled-border-color: var(--fgen-primary);
+}
+
+/* Form controls */
+
+.form-control,
+.form-select {
+    color: var(--fgen-text);
+    background-color: var(--fgen-surface-input);
+    border-color: var(--fgen-border);
+    border-radius: var(--fgen-radius-sm);
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--fgen-text);
+    background-color: var(--fgen-surface-input);
+    border-color: var(--fgen-border-active);
+    box-shadow: var(--fgen-focus-shadow);
+}
+
+.form-control::placeholder {
+    color: var(--fgen-text-muted);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--fgen-surface-raised);
+    color: var(--fgen-text-muted);
+}
+
+/* Dropdowns */
+
+.dropdown-menu {
+    --bs-dropdown-color: var(--fgen-text);
+    --bs-dropdown-bg: var(--fgen-surface);
+    --bs-dropdown-border-color: var(--fgen-border);
+    --bs-dropdown-border-radius: var(--fgen-radius);
+    --bs-dropdown-divider-bg: var(--fgen-border);
+
+    --bs-dropdown-link-color: var(--fgen-text);
+    --bs-dropdown-link-hover-color: var(--fgen-accent);
+    --bs-dropdown-link-hover-bg: var(--fgen-surface-raised);
+
+    --bs-dropdown-link-active-color: var(--fgen-accent);
+    --bs-dropdown-link-active-bg: var(--fgen-surface-raised);
+
+    --bs-dropdown-link-disabled-color: var(--fgen-text-muted);
+    --bs-dropdown-header-color: var(--fgen-text-muted);
+}
+
+/* Tables */
+
+.table {
+    --bs-table-color: var(--fgen-text);
+    --bs-table-bg: var(--fgen-surface);
+    --bs-table-border-color: var(--fgen-border);
+
+    --bs-table-striped-color: var(--fgen-text);
+    --bs-table-striped-bg: var(--fgen-surface-raised);
+
+    --bs-table-hover-color: var(--fgen-text);
+    --bs-table-hover-bg: var(--fgen-surface-raised);
+
+    --bs-table-active-color: var(--fgen-text);
+    --bs-table-active-bg: var(--fgen-surface-raised);
+}
+
+/* Modals */
+
+.modal {
+    --bs-modal-color: var(--fgen-text);
+    --bs-modal-bg: var(--fgen-surface);
+    --bs-modal-border-color: var(--fgen-border);
+    --bs-modal-border-radius: var(--fgen-radius-lg);
+
+    --bs-modal-header-border-color: var(--fgen-border);
+    --bs-modal-footer-border-color: var(--fgen-border);
+}
+
+.modal .btn-close {
+    filter: invert(1) grayscale(100%);
+}
+
+/* Native alert and confirmation dialogs */
+
+.fgen-theme :is(#confirm, #alert) {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 100000;
+    width: 420px;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    /* UI.confirm sets a legacy offset when applying a custom width. */
+    margin-left: 0 !important;
+    padding: 1.5rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    transform: translate(-50%, -50%);
+    background: var(--fgen-surface-raised);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-lg);
+    box-shadow: var(--fgen-shadow);
+}
+
+.fgen-theme :is(#confirm, #alert) .popup-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    width: auto;
+    margin: 1.25rem 0 0;
+}
+
+.fgen-theme :is(#confirm, #alert) .popup-links .btn {
+    max-width: 100%;
+    margin: 0;
+}
+
+/* Extended component integration */
+
+/* List groups */
+
+.list-group {
+    --bs-list-group-color: var(--fgen-text);
+    --bs-list-group-bg: var(--fgen-surface);
+    --bs-list-group-border-color: var(--fgen-border);
+    --bs-list-group-border-radius: var(--fgen-radius);
+
+    --bs-list-group-action-color: var(--fgen-text);
+    --bs-list-group-action-hover-color: var(--fgen-accent);
+    --bs-list-group-action-hover-bg: var(--fgen-surface-raised);
+
+    --bs-list-group-action-active-color: var(--fgen-accent);
+    --bs-list-group-action-active-bg: var(--fgen-surface-raised);
+
+    --bs-list-group-active-color: var(--fgen-accent);
+    --bs-list-group-active-bg: var(--fgen-surface-raised);
+    --bs-list-group-active-border-color: var(--fgen-border);
+
+    --bs-list-group-disabled-color: var(--fgen-text-muted);
+    --bs-list-group-disabled-bg: var(--fgen-surface);
+}
+
+.list-group-item.active {
+    box-shadow: inset 3px 0 0 var(--fgen-accent);
+}
+
+/* Navigation tabs and pills */
+
+.nav {
+    --bs-nav-link-color: var(--fgen-text-muted);
+    --bs-nav-link-hover-color: var(--fgen-accent);
+    --bs-nav-link-disabled-color: var(--fgen-text-muted);
+}
+
+.nav-tabs {
+    --bs-nav-tabs-border-color: var(--fgen-border);
+    --bs-nav-tabs-border-radius: var(--fgen-radius-sm);
+
+    --bs-nav-tabs-link-hover-border-color:
+        var(--fgen-border) var(--fgen-border) var(--fgen-border);
+
+    --bs-nav-tabs-link-active-color: var(--fgen-accent);
+    --bs-nav-tabs-link-active-bg: var(--fgen-surface);
+
+    --bs-nav-tabs-link-active-border-color:
+        var(--fgen-border) var(--fgen-border) var(--fgen-surface);
+}
+
+.nav-pills {
+    --bs-nav-pills-border-radius: var(--fgen-radius-sm);
+    --bs-nav-pills-link-active-color: var(--fgen-accent);
+    --bs-nav-pills-link-active-bg: var(--fgen-surface-raised);
+}
+
+/* Pagination */
+
+.pagination {
+    --bs-pagination-color: var(--fgen-text);
+    --bs-pagination-bg: var(--fgen-surface);
+    --bs-pagination-border-color: var(--fgen-border);
+    --bs-pagination-border-radius: var(--fgen-radius-sm);
+
+    --bs-pagination-hover-color: var(--fgen-accent);
+    --bs-pagination-hover-bg: var(--fgen-surface-raised);
+    --bs-pagination-hover-border-color: var(--fgen-border);
+
+    --bs-pagination-focus-color: var(--fgen-accent);
+    --bs-pagination-focus-bg: var(--fgen-surface-raised);
+    --bs-pagination-focus-box-shadow: var(--fgen-focus-shadow);
+
+    --bs-pagination-active-color: var(--fgen-accent);
+    --bs-pagination-active-bg: var(--fgen-surface-raised);
+    --bs-pagination-active-border-color: var(--fgen-primary);
+
+    --bs-pagination-disabled-color: var(--fgen-text-muted);
+    --bs-pagination-disabled-bg: var(--fgen-surface-input);
+    --bs-pagination-disabled-border-color: var(--fgen-border);
+}
+
+/* Accordion */
+
+.accordion {
+    --bs-accordion-color: var(--fgen-text);
+    --bs-accordion-bg: var(--fgen-surface);
+    --bs-accordion-border-color: var(--fgen-border);
+    --bs-accordion-border-radius: var(--fgen-radius);
+    --bs-accordion-inner-border-radius: var(--fgen-radius-sm);
+
+    --bs-accordion-btn-color: var(--fgen-text);
+    --bs-accordion-btn-bg: var(--fgen-surface);
+
+    --bs-accordion-active-color: var(--fgen-accent);
+    --bs-accordion-active-bg: var(--fgen-surface-raised);
+
+    --bs-accordion-btn-focus-border-color: var(--fgen-primary);
+    --bs-accordion-btn-focus-box-shadow: var(--fgen-focus-shadow);
+}
+
+.accordion-button::after {
+    filter: brightness(0) invert(1);
+}
+
+/* Input groups */
+
+.input-group-text {
+    color: var(--fgen-text-muted);
+    background-color: var(--fgen-surface-raised);
+    border-color: var(--fgen-border);
+    border-radius: var(--fgen-radius-sm);
+}
+
+/* Checkboxes, radio buttons and switches */
+
+.form-check-input {
+    background-color: var(--fgen-surface-input);
+    border-color: var(--fgen-border);
+}
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+    background-color: var(--fgen-primary);
+    border-color: var(--fgen-primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--fgen-border-active);
+    box-shadow: var(--fgen-focus-shadow);
+}
+
+/* Progress bars */
+
+.progress {
+    --bs-progress-bg: var(--fgen-surface-input);
+    --bs-progress-bar-bg: var(--fgen-primary);
+    --bs-progress-bar-color: var(--fgen-background);
+    --bs-progress-border-radius: var(--fgen-radius-sm);
+}
+
+/* Badges */
+
+.badge {
+    --bs-badge-font-weight: var(--fgen-font-weight-semibold);
+    --bs-badge-border-radius: var(--fgen-radius-sm);
+}
+
+/* Alerts */
+
+.alert-primary {
+    --bs-alert-color: var(--fgen-accent);
+    --bs-alert-bg: var(--fgen-surface-raised);
+    --bs-alert-border-color: var(--fgen-primary);
+}
+
+.alert-secondary {
+    --bs-alert-color: var(--fgen-text);
+    --bs-alert-bg: var(--fgen-surface-raised);
+    --bs-alert-border-color: var(--fgen-border);
+}
+
+.alert-success,
+.alert-warning,
+.alert-danger,
+.alert-info {
+    --bs-alert-bg: var(--fgen-surface);
+}
+
+.alert-success {
+    --bs-alert-color: var(--fgen-success);
+    --bs-alert-border-color: var(--fgen-success);
+}
+
+.alert-warning {
+    --bs-alert-color: var(--fgen-warning);
+    --bs-alert-border-color: var(--fgen-warning);
+}
+
+.alert-danger {
+    --bs-alert-color: var(--fgen-danger);
+    --bs-alert-border-color: var(--fgen-danger);
+}
+
+.alert-info {
+    --bs-alert-color: var(--fgen-info);
+    --bs-alert-border-color: var(--fgen-info);
+}
+
+.alert .alert-link {
+    color: inherit;
+}
+
+/* Popovers */
+
+.popover {
+    --bs-popover-bg: var(--fgen-surface);
+    --bs-popover-border-color: var(--fgen-border);
+    --bs-popover-border-radius: var(--fgen-radius);
+
+    --bs-popover-header-bg: var(--fgen-surface-raised);
+    --bs-popover-header-color: var(--fgen-heading);
+    --bs-popover-body-color: var(--fgen-text);
+}
+
+/* Form control refinements */
+
+.form-control,
+.form-select,
+.input-group-text {
+    font-size: var(--fgen-font-size);
+}
+
+/* Browser-native dark controls */
+
+body.fgen-theme {
+    color-scheme: dark;
+}
+
+/* Autofill appearance */
+
+.form-control:autofill {
+    box-shadow: 0 0 0 1000px var(--fgen-surface-input) inset;
+    color: var(--fgen-text);
+}
+
+.form-control:-webkit-autofill {
+    -webkit-box-shadow:
+        0 0 0 1000px var(--fgen-surface-input) inset;
+    -webkit-text-fill-color: var(--fgen-text);
+    caret-color: var(--fgen-text);
+}
+
+/* Switch indicator */
+
+.form-switch .form-check-input:not(:checked) {
+    --bs-form-switch-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%2394a3b8'/%3E%3C/svg%3E");
+    background-image: var(--bs-form-switch-bg);
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--fgen-primary);
+    border-color: var(--fgen-primary);
+}
+
+/* Native button compatibility */
+
+/* FusionGEN legacy button alias */
+
+body.fgen-theme .nice_button {
+    display: inline-block;
+    padding: var(--bs-btn-padding-y, 0.375rem)
+             var(--bs-btn-padding-x, 0.75rem);
+
+    font-family: var(--bs-btn-font-family, var(--fgen-font-body));
+    font-size: var(--bs-btn-font-size);
+    font-weight: var(--bs-btn-font-weight);
+    line-height: var(--bs-btn-line-height, 1.5);
+
+    color: var(--bs-btn-color);
+    background-color: var(--bs-btn-bg);
+    background-image: none;
+
+    border: var(--bs-btn-border-width, 1px)
+            solid var(--bs-btn-border-color);
+
+    border-radius: var(--bs-btn-border-radius, var(--fgen-radius-sm));
+
+    text-align: center;
+    text-decoration: none;
+    text-shadow: none;
+    vertical-align: middle;
+
+    cursor: pointer;
+    user-select: none;
+    box-shadow: none;
+
+    transition:
+        color var(--fgen-transition),
+        background-color var(--fgen-transition),
+        border-color var(--fgen-transition),
+        box-shadow var(--fgen-transition);
+}
+
+body.fgen-theme .nice_button:hover {
+    color: var(--bs-btn-hover-color);
+    background-color: var(--bs-btn-hover-bg);
+    border-color: var(--bs-btn-hover-border-color);
+    text-decoration: none;
+}
+
+body.fgen-theme .nice_button:focus-visible {
+    outline: 2px solid var(--fgen-accent);
+    outline-offset: 2px;
+}
+
+body.fgen-theme .nice_button:active,
+body.fgen-theme .nice_button.active {
+    color: var(--bs-btn-active-color);
+    background-color: var(--bs-btn-active-bg);
+    border-color: var(--bs-btn-active-border-color);
+}
+
+/* FusionGEN persistent button state */
+
+body.fgen-theme .nice_button.nice_active,
+body.fgen-theme .nice_button.nice_active:hover,
+body.fgen-theme .nice_button.nice_active:active {
+    color: var(--fgen-accent);
+    background-color: var(--fgen-surface-input);
+    border-color: var(--fgen-accent);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+body.fgen-theme .nice_button:disabled,
+body.fgen-theme .nice_button[disabled],
+body.fgen-theme .nice_button.disabled {
+    color: var(--bs-btn-disabled-color);
+    background-color: var(--bs-btn-disabled-bg);
+    border-color: var(--bs-btn-disabled-border-color);
+    opacity: var(--bs-btn-disabled-opacity, 0.65);
+    pointer-events: none;
+}
+
+/* Native FusionGEN form controls */
+
+body.fgen-theme :is(
+    select,
+    textarea,
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    input[type="week"],
+    input[type="month"],
+    input[type="datetime-local"]
+):not(.form-control):not(.form-select) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 0.375rem 0.75rem;
+
+    font-family: var(--fgen-font-body);
+    font-size: var(--fgen-font-size);
+    font-weight: var(--fgen-font-weight-normal);
+    line-height: 1.5;
+
+    color: var(--fgen-text);
+    background-color: var(--fgen-surface-input);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-sm);
+
+    color-scheme: dark;
+    transition:
+        border-color var(--fgen-transition),
+        box-shadow var(--fgen-transition);
+}
+
+body.fgen-theme :is(
+    select,
+    textarea,
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    input[type="week"],
+    input[type="month"],
+    input[type="datetime-local"]
+):not(.form-control):not(.form-select):focus {
+    border-color: var(--fgen-border-active);
+    outline: 2px solid var(--fgen-border-active);
+    outline-offset: 2px;
+}
+
+body.fgen-theme :is(
+    input,
+    textarea
+):not(.form-control)::placeholder {
+    color: var(--fgen-text-muted);
+    opacity: 1;
+}
+
+body.fgen-theme :is(
+    select,
+    textarea,
+    input
+):not(.form-control):not(.form-select):disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+body.fgen-theme textarea:not(.form-control) {
+    resize: vertical;
+}
+
+body.fgen-theme select:not(.form-select):not(.form-control) {
+    appearance: auto;
+}

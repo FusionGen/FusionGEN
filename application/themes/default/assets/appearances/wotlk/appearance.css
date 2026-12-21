@@ -1,0 +1,41 @@
+/*
+ * Default Theme Series
+ * Appearance / Wrath of the Lich King
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+:root {
+    /* Identity */
+    --fgen-primary: #168de0;
+    --fgen-primary-rgb: 22, 141, 224;
+    --fgen-secondary: #64748b;
+    --fgen-accent: #00cfff;
+
+    /* Surfaces */
+    --fgen-background: #080b0f;
+    --fgen-surface: #141e29;
+    --fgen-surface-raised: #1b2938;
+    --fgen-surface-input: #0d141c;
+
+    /* Typography */
+    --fgen-text: #dce8f0;
+    --fgen-text-muted: #94a3b8;
+
+    /* Borders */
+    --fgen-border: #263d52;
+
+    /* Branding */
+    --fgen-brand-width: 360px;
+    --fgen-brand-color: var(--fgen-accent);
+    --fgen-brand-outline-color: #030609;
+    --fgen-brand-outline-width: 3px;
+    --fgen-brand-shadow: 2px 2px 0 #030609;
+
+    /* Branding sprite */
+    --fgen-brand-sprite: url("../../appearances/wotlk/images/sprite.webp");
+    --fgen-brand-sprite-width: 80px;
+    --fgen-brand-sprite-height: 72px;
+    --fgen-brand-sprite-offset-x: -12px;
+    --fgen-brand-sprite-offset-y: 0px;
+}

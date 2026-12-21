@@ -1,16 +1,13 @@
 {
-	"name": "Default",
-	"author": "FusionGEN",
-	"website": "https://fusiongen.net/",
-
-	"favicon": "assets/images/favicon.ico",
-
-	"slider_text": {
-		"next": "Next",
-		"previous": "Prev"
-	},
-
-	"slider_id": "slider_bg",
-	"screenshot": "assets/images/screenshot.png",
-	"blank_header": ""
+    "name": "Default Theme",
+    "author": "Jiinx",
+    "website": "https://github.com/Jiinx",
+    "favicon": "assets/images/favicon.ico",
+    "slider_text": {
+        "next": "Next",
+        "previous": "Previous"
+    },
+    "slider_id": "fgen-hero",
+    "screenshot": "assets/images/screenshot.webp",
+    "blank_header": ""
 }

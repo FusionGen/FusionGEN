@@ -628,12 +628,12 @@ CREATE TABLE `image_slider` (
 -- ----------------------------
 -- Records of image_slider
 -- ----------------------------
-INSERT INTO `image_slider` (`id`, `image`, `link`, `text`, `order`, `header`, `body`, `footer`) VALUES
-(1, '{image_path}slides/1.jpg', '', '', 1, 'Header', 'Body', 'Footer'),
-(2, NULL, 'register', 'Join the battle today! Click here to sign up!', 2, 'Header', 'Body', 'Footer'),
-(3, NULL, 'vote', 'Vote and be rewarded', 3, 'Header', 'Body', 'Footer'),
-(4, NULL, '', '', 4, 'Header', 'Body', 'Footer'),
-(5, NULL, '', '', 5, 'Header', 'Body', 'Footer');
+INSERT INTO `image_slider` (`id`, `image`, `order`, `header`, `body`, `footer`) VALUES
+(1, '{image_path}slides/1.webp', 1, 'A New Beginning', 'The familiar FusionGEN experience, reimagined for a new generation.', 'Welcome to FusionGEN'),
+(2, '{image_path}slides/2.webp', 2, 'Beyond the Default', 'Five distinct appearances. One unified experience. Make it your own.', 'Customizable by Design'),
+(3, '{image_path}slides/3.webp', 3, 'Built for Your Realm', 'Bring your players, services and community together on one platform.', 'Designed for Communities'),
+(4, '{image_path}slides/4.webp', 4, 'Built to Evolve', 'A modular foundation for customization, extension and continued development.', 'Designed for Developers'),
+(5, '{image_path}slides/5.webp', 5, 'Your Realm. Your Identity.', 'Create an experience that reflects your world and the community behind it.', 'Powered by FusionGEN');
 
 -- ----------------------------
 -- Table structure for item_icons

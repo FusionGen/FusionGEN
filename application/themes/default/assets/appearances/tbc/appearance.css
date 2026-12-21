@@ -1,0 +1,41 @@
+/*
+ * Default Theme Series
+ * Appearance / The Burning Crusade
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+:root {
+    /* Identity */
+    --fgen-primary: #84cc16;
+    --fgen-primary-rgb: 132, 204, 22;
+    --fgen-secondary: #74865c;
+    --fgen-accent: #bef264;
+
+    /* Surfaces */
+    --fgen-background: #0b1109;
+    --fgen-surface: #182217;
+    --fgen-surface-raised: #25331d;
+    --fgen-surface-input: #11190e;
+
+    /* Typography */
+    --fgen-text: #e1e8d6;
+    --fgen-text-muted: #a6b49a;
+
+    /* Borders */
+    --fgen-border: #3d5129;
+
+    /* Branding */
+    --fgen-brand-width: 360px;
+    --fgen-brand-color: var(--fgen-accent);
+    --fgen-brand-outline-color: #080c05;
+    --fgen-brand-outline-width: 3px;
+    --fgen-brand-shadow: 2px 2px 0 #080c05;
+
+    /* Branding sprite */
+    --fgen-brand-sprite: url("../../appearances/tbc/images/sprite.webp");
+    --fgen-brand-sprite-width: 72px;
+    --fgen-brand-sprite-height: 72px;
+    --fgen-brand-sprite-offset-x: -12px;
+    --fgen-brand-sprite-offset-y: 0px;
+}

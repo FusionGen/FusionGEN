@@ -1,0 +1,41 @@
+/*
+ * Default Theme Series
+ * Appearance / Vanilla
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+:root {
+    /* Identity */
+    --fgen-primary: #a67c45;
+    --fgen-primary-rgb: 166, 124, 69;
+    --fgen-secondary: #8c7960;
+    --fgen-accent: #d6b77c;
+
+    /* Surfaces */
+    --fgen-background: #17130e;
+    --fgen-surface: #292117;
+    --fgen-surface-raised: #382d20;
+    --fgen-surface-input: #1e1912;
+
+    /* Typography */
+    --fgen-text: #e8dfcf;
+    --fgen-text-muted: #b0a18b;
+
+    /* Borders */
+    --fgen-border: #59462f;
+
+    /* Branding */
+    --fgen-brand-width: 360px;
+    --fgen-brand-color: var(--fgen-accent);
+    --fgen-brand-outline-color: #0a0805;
+    --fgen-brand-outline-width: 3px;
+    --fgen-brand-shadow: 2px 2px 0 #0a0805;
+
+    /* Branding sprite */
+    --fgen-brand-sprite: url("../../appearances/vanilla/images/sprite.webp");
+    --fgen-brand-sprite-width: 72px;
+    --fgen-brand-sprite-height: 72px;
+    --fgen-brand-sprite-offset-x: -12px;
+    --fgen-brand-sprite-offset-y: 0px;
+}

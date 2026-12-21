@@ -1,0 +1,139 @@
+/*
+ * Default Theme Series
+ * Modules / User Control Panel
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Account layout */
+
+.fgen-main .page-content .row:has(> .col-lg-4 .user-avatar) {
+    --bs-gutter-x: 2rem;
+}
+
+.fgen-main .page-content .row:has(> .col-lg-4 .user-avatar)
+    > .col-lg-4,
+.fgen-main .page-content .row:has(> .col-lg-4 .user-avatar)
+    > .col-lg-8 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+/* Section headings */
+
+.fgen-main .row:has(> .col-lg-4 .user-avatar)
+    > .col-lg-8 .section-header {
+    color: var(--fgen-text);
+    font-size: 1.125rem;
+    font-weight: var(--fgen-font-weight-semibold);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--fgen-border);
+}
+
+/* Account information */
+
+body.fgen-theme .user-table {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    vertical-align: middle;
+}
+
+body.fgen-theme .user-table td {
+    padding: 0.75rem 0.625rem;
+    background-color: transparent;
+}
+
+body.fgen-theme .user-table tr:has(.user-table-icon) {
+    border-bottom: 1px solid var(--fgen-border);
+}
+
+body.fgen-theme .user-table tr:has(.user-table-icon)
+    > td:first-child {
+    color: var(--fgen-text-muted);
+}
+
+body.fgen-theme .user-table-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    margin-right: 0.375rem;
+}
+
+body.fgen-theme .user-table td.pb-3:only-child {
+    padding: 0.25rem !important;
+}
+
+/* Account characters */
+
+.fgen-main .row:has(> .col-lg-4 .user-avatar)
+    > .col-lg-8 .nice_table {
+    width: 100%;
+    border: 1px solid var(--fgen-border);
+}
+
+.fgen-main .row:has(> .col-lg-4 .user-avatar)
+    > .col-lg-8 .nice_table th {
+    padding: 0.75rem;
+    background-color: var(--fgen-surface-raised);
+    color: var(--fgen-accent);
+    font-size: 1rem;
+    font-weight: var(--fgen-font-weight-semibold);
+}
+
+.fgen-main .row:has(> .col-lg-4 .user-avatar)
+    > .col-lg-8 .nice_table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--fgen-border);
+    vertical-align: middle;
+}
+
+/* Responsive account navigation */
+
+.fgen-ucp-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    color: var(--fgen-text);
+    background-color: var(--fgen-surface-raised);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius);
+}
+
+.fgen-ucp-nav-toggle:hover,
+.fgen-ucp-nav-toggle:focus-visible {
+    color: var(--fgen-accent);
+    background-color: var(--fgen-surface-raised);
+    border-color: var(--fgen-primary);
+}
+
+.fgen-ucp-nav-toggle i {
+    transition: transform var(--fgen-transition);
+}
+
+.fgen-ucp-nav-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 991.98px) {
+    .fgen-ucp-nav .user-avatar {
+        display: inline-block;
+        width: 64px;
+        height: 64px;
+    }
+
+    .fgen-ucp-nav .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .fgen-ucp-nav > .text-center {
+        margin-bottom: 1rem !important;
+    }
+
+    .fgen-ucp-nav-panel.show {
+        padding-top: 0.75rem;
+    }
+}

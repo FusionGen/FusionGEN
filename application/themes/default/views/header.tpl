@@ -1,125 +1,148 @@
+{*
+ * Default Theme Series
+ * Templates / Document Head
+ * Origin: FusionGEN
+ * Modified by: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *}
+
+{* Preserve the cookie-gated reminder decision before modal rendering. *}
+{assign var="theme_vote_reminder" value=$vote_reminder scope="global"}
+{include file="{$theme_path}views/bootstrap.tpl"}
+
+{assign var="fgen_shared_assets" value=$path}
+{if $cdn_link}
+    {assign var="fgen_shared_assets" value=$cdn_link|cat:"application/"}
+{/if}
+
 <!DOCTYPE html>
+<html lang="{lang('abbreviation', 'main')|escape:'html'}" data-fgen-appearance="{$theme_config.appearance_default|escape:'html'}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!--
-This website is powered by FusionGEN
+    <title>{$title|escape:'html'}</title>
+    <meta name="description" content="{$description|escape:'html'}">
+    <meta name="keywords" content="{$keywords|escape:'html'}">
 
-https://github.com/FusionGen/FusionGEN
+    <meta property="og:title" content="{$title|escape:'html'}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{$url|escape:'html'}">
+    <meta property="og:description" content="{$description|escape:'html'}">
+    <meta property="og:site_name" content="{$serverName|escape:'html'}">
 
-Current FusionGEN Version: {$CI->config->item('FusionGENVersion')}
--->
+    <link rel="icon" type="image/x-icon" href="{$image_path|escape:'html'}favicon.ico">
 
-<html lang="zxx">
-	<head>
-		<title>{$title}</title>
-		<meta charset="UTF-8">
-		<meta name="description" content="{$description}">
-		<meta name="keywords" content="{$keywords}">
-		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-		<meta property="og:title" content="{$title}">
-		<meta property="og:type" content="website">
-		<meta property="og:image" content="{$url}application/assets/images/misc/preview-thumbnail.png">
-		<meta property="og:url" content="{$url}">
-		<meta property="og:description" content="{$description}">
-		<meta property="og:site_name" content="{$serverName}">
+    {* Bootstrap *}
+    <link rel="stylesheet" href="{$fgen_shared_assets|escape:'html'}assets/vendor/bootstrap/css/bootstrap.min.css">
 
-		<link rel="icon" type="image/x-icon" href="{$favicon}">
+    {* Vendor styles *}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{$fgen_shared_assets|escape:'html'}assets/vendor/sweetalert2/css/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/v/bs5/dt-1.13.11/datatables.min.css">
 
-		<!-- Header CSS.Start -->
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/vendor/bootstrap/css/bootstrap.min.css">
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/vendor/sweetalert2/css/sweetalert2.min.css">
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/AnimateCSS/4.1.1/animate.min.css">
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/OwlCarousel2/css/owl.carousel.min.css">
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/OwlCarousel2/css/owl.theme.default.min.css">
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/MagnificPopup/css/magnific-popup.css">
-		<link rel="stylesheet" href="{$url}application/assets/css/default.css">
-		<link rel="stylesheet" href="{$url}application/assets/css/tooltip.css">
-		<link rel="stylesheet" href="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}assets/css/style.css">
+    {* FusionGEN core styles *}
+    <link rel="stylesheet" href="{$path|escape:'html'}assets/css/default.css">
+    <link rel="stylesheet" href="{$path|escape:'html'}assets/css/tooltip.css">
 
-		{if $extra_css}<link rel="stylesheet" href="{$path}{$extra_css}">{/if}
-		{*	{if !is_array($extra_css)}
-				<link rel="stylesheet" href="{$path}{$extra_css}">
-			{else}
-				{strip}
-					{foreach from=$extra_css item=css}
-						<link rel="stylesheet" href="{$path}{$css}">
-					 {/foreach}
-				{/strip}
-			{/if}
-		{/if} *}
+    {* Theme styles *}
+    <link rel="stylesheet" href="{$fgen_theme_url|escape:'html'}assets/css/main.css">
 
-		<!-- Header CSS.End -->
+    <link
+        rel="stylesheet"
+        id="fgen-appearance"
+        data-base="{$fgen_theme_url|escape:'html'}assets/appearances/"
+        data-default="{$theme_config.appearance_default|escape:'html'}"
+        data-appearances="{array_keys($theme_config.appearances)|json_encode|escape:'html'}"
+        {if $theme_config.appearance_default != 'neutral'
+            && isset($theme_config.appearances[$theme_config.appearance_default])}
+            href="{$fgen_theme_url|escape:'html'}assets/appearances/{$theme_config.appearance_default}/appearance.css"
+        {/if}
+    >
 
-		<!-- Header JS.Start -->
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/vendor/jquery/jquery.min.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/js/jquery.sort.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js" integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/vendor/sweetalert2/js/sweetalert2.min.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/Marquee/jquery.marquee.min.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/OwlCarousel2/js/owl.carousel.min.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}vendor/MagnificPopup/js/jquery.magnific-popup.min.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}assets/js/main.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{$theme_path}{else}{$full_theme_path}{/if}assets/js/slider.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/js/cookie.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/js/ui.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/js/language.js"></script>
-		<script src="{if $cdn_link}{$cdn_link}{else}{$url}{/if}application/assets/js/tooltip.js"></script>
-		{if !$use_fgen_tooltip}
-		<!-- Load wowhead tooltip -->
-		<script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
-		<script src="https://wow.zamimg.com/js/tooltips.js"></script>
-		{/if}
+    {if $fgen_can_change_appearance}
+        <script src="{$fgen_theme_url|escape:'html'}assets/js/appearance.js"></script>
+    {/if}
 
-		{if $extra_js}<script src="{$path}{$extra_js}"></script>{/if}
-		{*	{if !is_array($extra_js)}
-				<script src="{$path}{$extra_js}"></script>
-			{else}
-				{strip}
-					{foreach from=$extra_js item=js}
-						<script src="{$path}{$js}"></script>
-					 {/foreach}
-				{/strip}
-			{/if}
-		{/if} *}
+    {* Module-specific styles *}
+    {if $extra_css}
+        {if is_array($extra_css)}
+            {foreach from=$extra_css item=css}
+                <link rel="stylesheet" href="{$path}{$css|escape:'html'}">
+            {/foreach}
+        {else}
+            <link rel="stylesheet" href="{$path}{$extra_css|escape:'html'}">
+        {/if}
+    {/if}
 
-		<!-- Header JS.End -->
-		<link rel="stylesheet" href="https://cdn.datatables.net/v/bs5/dt-1.13.11/datatables.min.css">
+    {* Core JavaScript dependencies *}
+    <script src="{$fgen_shared_assets|escape:'html'}assets/vendor/jquery/jquery.min.js"></script>
+    <script src="{$fgen_shared_assets|escape:'html'}assets/js/jquery.sort.js"></script>
+    <script src="{$fgen_shared_assets|escape:'html'}assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="{$fgen_shared_assets|escape:'html'}assets/vendor/sweetalert2/js/sweetalert2.min.js"></script>
+    <script src="https://cdn.datatables.net/v/bs5/dt-1.13.11/datatables.min.js"></script>
 
-		<script src="https://cdn.datatables.net/v/bs5/dt-1.13.11/datatables.min.js"></script>
+    {* FusionGEN JavaScript *}
+    <script src="{$fgen_shared_assets|escape:'html'}assets/js/cookie.js"></script>
+    <script src="{$fgen_shared_assets|escape:'html'}assets/js/ui.js"></script>
+    <script src="{$fgen_shared_assets|escape:'html'}assets/js/language.js"></script>
+    <script src="{$fgen_shared_assets|escape:'html'}assets/js/tooltip.js"></script>
 
-		<script>
-			var isIE = isIE();
-			var Config = {
-				URL: "{$url}",
-				image_path: "{$image_path}",
-				CSRF: getCookie('csrf_cookie_name'),
-				language: "{$activeLanguage}",
+    {if !$use_fgen_tooltip}
+        <script>
+            const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };
+        </script>
+        <script src="https://wow.zamimg.com/js/tooltips.js"></script>
+    {/if}
 
-				UseFusionTooltip: {$use_fgen_tooltip ? "true" : "false"},
+    <script>
+        var Config = {
+            URL: {$url|json_encode nofilter},
+            image_path: {$image_path|json_encode nofilter},
+            CSRF: getCookie("csrf_cookie_name"),
+            language: {$activeLanguage|json_encode nofilter},
+            voteReminder: {if $theme_vote_reminder}true{else}false{/if},
+            UseFusionTooltip: {if $use_fgen_tooltip}true{else}false{/if}
+        };
 
-				Slider: {
-					interval: {$slider_interval},
-					effect: {if $slider_style}{$slider_style}{else}""{/if}
+        $(function () {
+            {if $client_language}
+                Language.set({$client_language|json_encode nofilter});
+            {/if}
 
-				}
-			};
+            UI.initialize();
+        });
+    </script>
 
-			$(document).ready(function() {
-				{if $client_language}Language.set("{addslashes($client_language)}");{/if}
-				UI.initialize();
-				//Tooltip.initialize(); initialized in ui.js
-			});
-		</script>
-		{if $analytics}
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id={$analytics}"></script>
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){ dataLayer.push(arguments); }
-			gtag('js', new Date());
+    {* Theme scripts *}
+    <script defer src="{$fgen_theme_url|escape:'html'}assets/js/branding.js"></script>
+    <script defer src="{$fgen_theme_url|escape:'html'}assets/js/hero.js"></script>
+    <script defer src="{$fgen_theme_url|escape:'html'}assets/js/ucp-navigation.js"></script>
 
-			gtag('config', '{$analytics}');
-		</script>
-		{/if}
-	</head>
+    {* Module-specific scripts *}
+    {if $extra_js}
+        {if is_array($extra_js)}
+            {foreach from=$extra_js item=js}
+                <script src="{$path}{$js|escape:'html'}"></script>
+            {/foreach}
+        {else}
+            <script src="{$path}{$extra_js|escape:'html'}"></script>
+        {/if}
+    {/if}
+
+    {if $analytics}
+        <script async src="https://www.googletagmanager.com/gtag/js?id={$analytics|escape:'url'}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", {$analytics|json_encode nofilter});
+        </script>
+    {/if}
+    {* Theme typography: CDN-first *}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>

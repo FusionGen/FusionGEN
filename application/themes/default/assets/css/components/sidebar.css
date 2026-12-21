@@ -1,0 +1,68 @@
+/*
+ * Default Theme Series
+ * Components / Sidebar
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+.side-navigation {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius);
+    background: var(--fgen-surface);
+    box-shadow: var(--fgen-shadow);
+}
+
+.side-navigation-link {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--fgen-radius-sm);
+    color: var(--fgen-text);
+    font-size: 0.875rem;
+    font-weight: var(--fgen-font-weight-semibold);
+}
+
+.side-navigation-link:hover,
+.side-navigation-link.is-active {
+    color: var(--fgen-accent);
+    background: var(--fgen-surface-raised);
+}
+
+/* Native FusionGEN sideboxes */
+
+.sidebox-list {
+    display: grid;
+    gap: 24px;
+}
+
+.sidebox {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius);
+    background: var(--fgen-surface);
+    box-shadow: var(--fgen-shadow);
+}
+
+.sidebox-title {
+    margin: 0;
+    padding: 16px;
+    border-bottom: 1px solid var(--fgen-border);
+    color: var(--fgen-heading);
+    font-family: var(--fgen-font-heading);
+    font-size: 1rem;
+    font-weight: var(--fgen-font-weight-bold);
+}
+
+.sidebox-content {
+    padding: 16px;
+    color: var(--fgen-text);
+    font-size: 0.875rem;
+}
+
+.sidebox-content img,
+.sidebox-content iframe {
+    max-width: 100%;
+}

@@ -1,0 +1,41 @@
+/*
+ * Default Theme Series
+ * Appearance / Mists of Pandaria
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+:root {
+    /* Identity */
+    --fgen-primary: #059669;
+    --fgen-primary-rgb: 5, 150, 105;
+    --fgen-secondary: #71998a;
+    --fgen-accent: #34d399;
+
+    /* Surfaces */
+    --fgen-background: #0b1512;
+    --fgen-surface: #152720;
+    --fgen-surface-raised: #20382e;
+    --fgen-surface-input: #101e19;
+
+    /* Typography */
+    --fgen-text: #dcebe4;
+    --fgen-text-muted: #96b3a5;
+
+    /* Borders */
+    --fgen-border: #315345;
+
+    /* Branding */
+    --fgen-brand-width: 360px;
+    --fgen-brand-color: var(--fgen-accent);
+    --fgen-brand-outline-color: #050e0a;
+    --fgen-brand-outline-width: 3px;
+    --fgen-brand-shadow: 2px 2px 0 #050e0a;
+
+    /* Branding sprite */
+    --fgen-brand-sprite: url("../../appearances/mop/images/sprite.webp");
+    --fgen-brand-sprite-width: 80px;
+    --fgen-brand-sprite-height: 72px;
+    --fgen-brand-sprite-offset-x: -12px;
+    --fgen-brand-sprite-offset-y: 0px;
+}

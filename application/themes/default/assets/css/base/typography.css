@@ -1,0 +1,124 @@
+/*
+ * Default Theme Series
+ * Base / Typography
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+body.fgen-theme {
+    font-family: var(--fgen-font-body);
+    font-size: var(--fgen-font-size);
+    font-weight: var(--fgen-font-weight-normal);
+    line-height: var(--fgen-line-height);
+}
+
+/* Heading foundation */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fgen-font-heading);
+    line-height: var(--fgen-heading-line-height);
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+h1 {
+    font-size: var(--fgen-font-size-page);
+    font-weight: var(--fgen-font-weight-bold);
+}
+
+h2 {
+    font-size: var(--fgen-font-size-article);
+    font-weight: var(--fgen-font-weight-semibold);
+}
+
+h3, h4, h5, h6 {
+    font-size: var(--fgen-font-size-section);
+    font-weight: var(--fgen-font-weight-semibold);
+}
+
+/* Page headings */
+
+.page-header h1 {
+    font-family: var(--fgen-font-heading);
+    font-size: var(--fgen-font-size-page);
+    font-weight: var(--fgen-font-weight-bold);
+    line-height: var(--fgen-heading-line-height);
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Article headings */
+
+.news-article .article-title {
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Section headings */
+
+.sidebox-title {
+    font-family: var(--fgen-font-heading);
+    font-size: var(--fgen-font-size-section);
+    font-weight: var(--fgen-font-weight-semibold);
+    line-height: var(--fgen-heading-line-height);
+    text-transform: none;
+}
+
+/* Content */
+
+.sidebox-content {
+    font-size: var(--fgen-font-size);
+    line-height: var(--fgen-line-height);
+}
+
+/* Supporting text */
+
+.news-article .article-metadata {
+    font-weight: var(--fgen-font-weight-normal);
+}
+
+.footer-copyright {
+    font-size: var(--fgen-font-size-meta);
+    font-weight: var(--fgen-font-weight-normal);
+}
+
+.footer-disclaimer {
+    font-size: var(--fgen-font-size-small);
+    font-weight: var(--fgen-font-weight-normal);
+}
+
+/* Native FusionGEN page headlines */
+.fgen-page-headline {
+    font-family: var(--fgen-font-heading);
+    font-size: var(--fgen-font-size-page);
+    font-weight: var(--fgen-font-weight-bold);
+    line-height: var(--fgen-heading-line-height);
+}
+
+.fgen-page-headline .breadcrumb {
+    margin-bottom: 0;
+    font-size: 1rem;
+    font-weight: var(--fgen-font-weight-medium);
+}
+
+.fgen-page-headline .breadcrumb-item.active,
+.fgen-page-headline .breadcrumb-item.active a {
+    color: var(--fgen-text);
+}
+
+.fgen-page-headline .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--fgen-text-muted);
+}
+
+/* Text selection */
+::selection {
+    color: var(--fgen-background);
+    background: var(--fgen-accent);
+}
+
+/* Keyboard navigation */
+
+:focus-visible {
+    outline: 2px solid var(--fgen-accent);
+    outline-offset: 3px;
+}
