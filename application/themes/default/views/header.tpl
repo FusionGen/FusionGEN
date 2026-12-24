@@ -31,7 +31,7 @@
     <meta property="og:description" content="{$description|escape:'html'}">
     <meta property="og:site_name" content="{$serverName|escape:'html'}">
 
-    <link rel="icon" type="image/x-icon" href="{$image_path|escape:'html'}favicon.ico">
+    <link rel="icon" type="image/x-icon" href="{$favicon}">
 
     {* Bootstrap *}
     <link rel="stylesheet" href="{$fgen_shared_assets|escape:'html'}assets/vendor/bootstrap/css/bootstrap.min.css">
