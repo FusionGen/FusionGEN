@@ -108,7 +108,10 @@ final class PayPalApiClient
                 'POST',
                 '/v2/checkout/orders/' . rawurlencode($orderId) . '/capture',
                 [
-                    'headers' => ['PayPal-Request-Id' => substr($requestId, 0, 38)],
+                    'headers' => [
+                        'PayPal-Request-Id' => substr($requestId, 0, 38),
+                        'Prefer' => 'return=representation',
+                    ],
                     'json' => new \stdClass(),
                 ],
             );
@@ -117,13 +120,24 @@ final class PayPalApiClient
                 throw $exception;
             }
 
-            $payload = $this->authorizedRequest(
-                'GET',
-                '/v2/checkout/orders/' . rawurlencode($orderId),
-            );
+            return $this->completedOrder($orderId);
         }
 
-        return $this->captureFromOrder($payload, $orderId);
+        if (($payload['id'] ?? null) !== $orderId || ($payload['status'] ?? null) !== 'COMPLETED') {
+            throw new RuntimeException('Unexpected PayPal capture response.');
+        }
+
+        // Even a successful capture can omit purchase-unit metadata. Never repeat the POST.
+        return $this->completedOrder($orderId);
+    }
+
+    public function completedOrder(string $orderId): GatewayCapture
+    {
+        $orderId = $this->identifier($orderId, 'PayPal order');
+        return $this->captureFromOrder($this->authorizedRequest(
+            'GET',
+            '/v2/checkout/orders/' . rawurlencode($orderId),
+        ), $orderId);
     }
 
     /** @param array<string, string> $headers
@@ -176,19 +190,17 @@ final class PayPalApiClient
         $orderId = $resource['supplementary_data']['related_ids']['order_id'] ?? null;
         $transactionId = $resource['id'] ?? null;
         $amount = is_array($resource['amount'] ?? null) ? $resource['amount'] : [];
-        $reference = is_string($resource['custom_id'] ?? null)
-            && preg_match('/^[a-f0-9]{64}$/', $resource['custom_id']) === 1
-                ? $resource['custom_id']
-                : '';
+        $capture = $this->completedOrder($this->identifier($orderId, 'PayPal order'));
+        if (
+            $capture->transactionId !== $this->identifier($transactionId, 'PayPal capture')
+            || $capture->amountMinor !== $this->minorUnits((string) ($amount['value'] ?? ''))
+            || $capture->currency !== $this->currencyCode($amount['currency_code'] ?? null)
+            || (isset($resource['custom_id']) && $resource['custom_id'] !== $capture->reference)
+        ) {
+            throw new RuntimeException('PayPal webhook does not match the completed order.');
+        }
 
-        return new GatewayCapture(
-            $this->identifier($orderId, 'PayPal order'),
-            $this->identifier($transactionId, 'PayPal capture'),
-            $this->minorUnits((string) ($amount['value'] ?? '')),
-            $this->currencyCode($amount['currency_code'] ?? null),
-            $reference,
-            null,
-        );
+        return $capture;
     }
 
     /** @param array<string, mixed> $options
@@ -292,23 +304,35 @@ final class PayPalApiClient
         if (!hash_equals($expectedOrderId, $orderId)) {
             throw new RuntimeException('PayPal returned a different order.');
         }
+        if (count($payload['purchase_units'] ?? []) !== 1
+            || count($payload['purchase_units'][0]['payments']['captures'] ?? []) !== 1) {
+            throw new RuntimeException('Expected exactly one PayPal purchase unit and capture.');
+        }
         $unit = is_array($payload['purchase_units'][0] ?? null) ? $payload['purchase_units'][0] : [];
         $capture = is_array($unit['payments']['captures'][0] ?? null) ? $unit['payments']['captures'][0] : [];
         if (($capture['status'] ?? null) !== 'COMPLETED') {
             throw new RuntimeException('The PayPal capture is not completed.');
         }
         $amount = is_array($capture['amount'] ?? null) ? $capture['amount'] : [];
-        $email = is_string($payload['payer']['email_address'] ?? null)
-            ? mb_substr(trim($payload['payer']['email_address']), 0, 254)
-            : null;
+        $reference = $this->reference($unit['custom_id'] ?? $capture['custom_id'] ?? $unit['reference_id'] ?? '');
+        if (isset($capture['custom_id']) && $capture['custom_id'] !== $reference) {
+            throw new RuntimeException('Conflicting PayPal donation references.');
+        }
+        $email = null;
+        foreach ([$payload['payer']['email_address'] ?? null, $payload['payment_source']['paypal']['email_address'] ?? null] as $value) {
+            if (is_string($value) && strlen(trim($value)) <= 254 && filter_var(trim($value), FILTER_VALIDATE_EMAIL)) {
+                $email = trim($value);
+                break;
+            }
+        }
 
         return new GatewayCapture(
             $orderId,
             $this->identifier($capture['id'] ?? null, 'PayPal capture'),
             $this->minorUnits((string) ($amount['value'] ?? '')),
             $this->currencyCode($amount['currency_code'] ?? null),
-            $this->reference($unit['custom_id'] ?? ''),
-            $email === '' ? null : $email,
+            $reference,
+            $email,
         );
     }
 
