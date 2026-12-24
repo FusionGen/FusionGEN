@@ -39,7 +39,7 @@ class Auth extends MX_Controller
             "has_smtp" => $this->config->item('has_smtp')
         ];
 
-        if ($this->config->item("use_captcha") == true || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps')) {
+        if ($this->config->item("use_captcha") || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps')) {
             $data["use_captcha"] = true;
         }
 
@@ -66,7 +66,7 @@ class Auth extends MX_Controller
         $this->form_validation->set_rules('username', 'username', 'trim|required|min_length[4]|max_length[17]|alpha_numeric');
         $this->form_validation->set_rules('password', 'password', 'trim|required|min_length[6]|max_length[16]');
 
-        if ($this->config->item("use_captcha") == true || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
+        if ($this->config->item("use_captcha") || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
         {
             $this->form_validation->set_rules('captcha', 'captcha', 'trim|required|exact_length[7]|alpha_numeric');
         }
@@ -98,13 +98,13 @@ class Auth extends MX_Controller
             }
 
             //Check if show captcha
-            if ($this->config->item("use_captcha") == true || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
+            if ($this->config->item("use_captcha") || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
             {
                 $data['showCaptcha'] = true;
             }
 
             //Check captcha
-            if ($this->config->item("use_captcha") == true || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
+            if ($this->config->item("use_captcha") || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
             {
                 if ($this->input->post('captcha') != $this->captcha->getValue())
                 {
@@ -128,7 +128,7 @@ class Auth extends MX_Controller
                         if (isset($_POST["submit"]) && $this->input->post("submit") == "true")
                         {
                             $this->increaseAttempts($ip_address);
-                            if ($this->config->item("use_captcha") == true || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
+                            if ($this->config->item("use_captcha") || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
                             {
                                 $data["showCaptcha"] = true;
                             }
@@ -142,7 +142,7 @@ class Auth extends MX_Controller
             else
             {
                 $this->increaseAttempts($ip_address);
-                if ($this->config->item("use_captcha") == true || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
+                if ($this->config->item("use_captcha") || (int)$this->session->userdata('attempts') >= $this->config->item('captcha_attemps'))
                 {
                     $data["showCaptcha"] = true;
                 }
