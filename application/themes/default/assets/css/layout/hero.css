@@ -1,0 +1,281 @@
+/*
+ * Default Theme Series
+ * Layout / Hero
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+.fgen-hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--fgen-hero-ratio);
+    overflow: hidden;
+    background-color: var(--fgen-surface);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius);
+}
+
+.fgen-hero .carousel-inner,
+.fgen-hero .carousel-item {
+    height: 100%;
+}
+
+.fgen-hero-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Reveal artwork only after a successful load. */
+
+.fgen-hero-image,
+.fgen-hero-sprite {
+    visibility: hidden;
+}
+
+.fgen-hero-image.is-loaded,
+.fgen-hero-sprite.is-loaded {
+    visibility: visible;
+}
+
+.fgen-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.55) 45%,
+        rgba(0, 0, 0, 0.10) 100%
+    );
+}
+
+/* Featured content */
+
+.fgen-hero-caption {
+    top: 50%;
+    bottom: auto;
+    left: 8%;
+    right: auto;
+    width: 65%;
+    padding: 0;
+    transform: translateY(-50%);
+    text-align: left;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.fgen-hero-title {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.5rem, 3.5vw, 3rem);
+    font-weight: var(--fgen-font-weight-bold);
+    line-height: 1.15;
+    color: #fff;
+}
+
+.fgen-hero-description {
+    margin-bottom: 0.75rem;
+    font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.fgen-hero-footer {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    font-weight: var(--fgen-font-weight-semibold);
+    color: var(--fgen-accent);
+}
+
+
+/* Appearance slides */
+
+.fgen-hero [data-fgen-hero-appearance] {
+    --fgen-hero-accent: #fff;
+}
+
+.fgen-hero [data-fgen-hero-appearance="vanilla"] {
+    --fgen-hero-accent: #d6b77c;
+}
+
+.fgen-hero [data-fgen-hero-appearance="tbc"] {
+    --fgen-hero-accent: #bef264;
+}
+
+.fgen-hero [data-fgen-hero-appearance="wotlk"] {
+    --fgen-hero-accent: #00cfff;
+}
+
+.fgen-hero [data-fgen-hero-appearance="cata"] {
+    --fgen-hero-accent: #f97316;
+}
+
+.fgen-hero [data-fgen-hero-appearance="mop"] {
+    --fgen-hero-accent: #34d399;
+}
+
+/* Foreground artwork */
+
+.fgen-hero-sprite {
+    position: absolute;
+    bottom: 8%;
+    right: 8%;
+    width: 28%;
+    height: 55%;
+    object-fit: contain;
+    object-position: right bottom;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Appearance-specific composition */
+
+.fgen-hero [data-fgen-hero-appearance] .fgen-hero-sprite {
+    right: 20%;
+    bottom: 6%;
+    width: 34%;
+    height: 65%;
+    object-position: center bottom;
+}
+
+/* Wrath of the Lich King composition */
+
+.fgen-hero [data-fgen-hero-appearance="wotlk"] .fgen-hero-sprite {
+    right: 8%;
+    bottom: 6%;
+    width: 28%;
+    height: 55%;
+}
+
+/* Sprite orientation */
+
+.fgen-hero [data-fgen-hero-appearance="vanilla"] .fgen-hero-sprite,
+.fgen-hero [data-fgen-hero-appearance="wotlk"] .fgen-hero-sprite,
+.fgen-hero [data-fgen-hero-appearance="mop"] .fgen-hero-sprite {
+    transform: scaleX(-1);
+}
+
+/* Appearance captions */
+
+.fgen-hero [data-fgen-hero-appearance] .fgen-hero-caption {
+    width: 48%;
+    z-index: 2;
+}
+
+.fgen-hero [data-fgen-hero-appearance] .fgen-hero-title {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.fgen-hero [data-fgen-hero-appearance] .fgen-hero-footer {
+    color: var(--fgen-hero-accent);
+}
+
+/* Navigation */
+
+.fgen-hero .carousel-control-prev,
+.fgen-hero .carousel-control-next {
+    width: 6%;
+}
+
+.fgen-hero .carousel-indicators {
+    margin-bottom: 1rem;
+}
+
+.fgen-hero .carousel-indicators [data-bs-target] {
+    background-color: #fff;
+}
+
+.fgen-hero .carousel-indicators .active {
+    background-color: var(--fgen-accent);
+}
+
+.fgen-hero-playback {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.fgen-hero-playback:hover,
+.fgen-hero-playback:focus-visible {
+    color: #fff;
+    border-color: var(--fgen-accent);
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+    .fgen-hero {
+        aspect-ratio: 4 / 3;
+        min-height: 260px;
+    }
+
+    .fgen-hero-caption {
+        left: 10%;
+        width: 80%;
+    }
+
+    .fgen-hero-title {
+        font-size: 1.5rem;
+    }
+
+    .fgen-hero-description {
+        font-size: 0.875rem;
+    }
+
+    .fgen-hero-footer {
+        font-size: 0.75rem;
+    }
+
+    .fgen-hero-overlay {
+        background: rgba(0, 0, 0, 0.60);
+    }
+
+    .fgen-hero .carousel-control-prev,
+    .fgen-hero .carousel-control-next {
+        width: 8%;
+    }
+
+    .fgen-hero-sprite,
+    .fgen-hero [data-fgen-hero-appearance] .fgen-hero-sprite {
+        right: 4%;
+        bottom: 6%;
+        width: 40%;
+        height: 40%;
+        opacity: 0.35;
+    }
+
+    .fgen-hero [data-fgen-hero-appearance] .fgen-hero-caption {
+        width: 80%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fgen-hero .carousel-item {
+        transition: none !important;
+    }
+}
+
+/* Fallback artwork */
+
+.fgen-hero-fallback {
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(var(--fgen-primary-rgb), 0.25),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            var(--fgen-surface),
+            var(--fgen-background)
+        );
+}

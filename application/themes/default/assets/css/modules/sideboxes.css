@@ -1,0 +1,194 @@
+/*
+ * Default Theme Series
+ * Modules / Sideboxes
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Stock status module markup; presentation only. */
+
+.sidebox-status :is(.sidebox-content, #update_status_basic) > .card,
+.sidebox-online_players_extended :is(.sidebox-content, #update_status_extended) > :is(.card, .sidebox) {
+    min-width: 0;
+    margin: 0 0 12px;
+    overflow: hidden;
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-sm);
+    background: var(--fgen-surface-raised);
+    box-shadow: none;
+}
+
+.sidebox-status :is(.sidebox-content, #update_status_basic) > .card:last-of-type,
+.sidebox-online_players_extended :is(.sidebox-content, #update_status_extended) > :is(.card, .sidebox):last-of-type {
+    margin-bottom: 0;
+}
+
+.sidebox-status .card-header,
+.sidebox-online_players_extended .card-header {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--fgen-border);
+    color: var(--fgen-heading);
+    font-weight: var(--fgen-font-weight-bold);
+}
+
+.sidebox-status .card-body,
+.sidebox-online_players_extended .card-body,
+.sidebox-online_players_extended .sidebox-body {
+    padding: 12px;
+    color: var(--fgen-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebox-status .text-center,
+.sidebox-online_players_extended .text-center {
+    text-align: center;
+}
+
+.sidebox-status .card-body p {
+    margin: 0 0 8px;
+}
+
+.sidebox-status .progress,
+.sidebox-online_players_extended .realm_bar {
+    display: flex;
+    min-height: 8px;
+    overflow: hidden;
+    border-radius: var(--fgen-radius-sm);
+    background: var(--fgen-background);
+}
+
+.sidebox-status .progress-bar {
+    background: var(--fgen-primary);
+}
+
+.sidebox-online_players_extended .realm_bar_fill.alliance {
+    background: var(--fgen-alliance);
+}
+
+.sidebox-online_players_extended .realm_bar_fill.horde {
+    background: var(--fgen-horde);
+}
+
+.sidebox-online_players_extended .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+}
+
+.sidebox-status .card:last-of-type .card-body,
+.sidebox-online_players_extended .card:last-of-type .sidebox-body {
+    color: var(--fgen-accent);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+
+/* Give the stock loading icon a local CSS treatment. */
+.sidebox-status #update_status_basic > .text-center,
+.sidebox-online_players_extended #update_status_extended > .text-center {
+    padding: 12px;
+}
+
+.sidebox-status #update_status_basic .fa-spinner,
+.sidebox-online_players_extended #update_status_extended .fa-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--fgen-border);
+    border-top-color: var(--fgen-accent);
+    border-radius: 50%;
+    animation: fgen-status-loading 1s linear infinite;
+}
+
+@keyframes fgen-status-loading {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebox-status #update_status_basic .fa-spinner,
+    .sidebox-online_players_extended #update_status_extended .fa-spinner {
+        animation: none;
+    }
+}
+
+/* User information */
+
+.sidebox_info table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sidebox_info td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--fgen-border);
+    color: var(--fgen-text);
+    font-size: 0.8125rem;
+    vertical-align: middle;
+}
+
+.sidebox_info tr:last-child td {
+    border-bottom: 0;
+}
+
+.sidebox_info td:first-child {
+    width: 58%;
+    color: var(--fgen-text-muted);
+    font-weight: var(--fgen-font-weight-semibold);
+}
+
+.sidebox_info td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.sidebox_info td img {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: -3px;
+    object-fit: contain;
+}
+
+/* Native account links */
+
+.sidebox_info center {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.sidebox_info .nice_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--fgen-border-active);
+    border-radius: var(--fgen-radius-sm);
+    background: var(--fgen-surface-raised);
+    color: var(--fgen-accent);
+    font-size: 0.8125rem;
+    font-weight: var(--fgen-font-weight-semibold);
+    text-decoration: none;
+    transition:
+        background var(--fgen-transition),
+        color var(--fgen-transition);
+}
+
+.sidebox_info .nice_button:hover {
+    background: var(--fgen-primary);
+    color: var(--fgen-on-primary);
+}
+
+/* Narrow viewports */
+
+@media (max-width: 768px) {
+    .sidebox_info td {
+        padding-block: 9px;
+    }
+}

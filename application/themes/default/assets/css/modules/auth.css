@@ -1,0 +1,391 @@
+/*
+ * Default Theme Series
+ * Modules / Authentication
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Authentication layout */
+
+.fgen-content .page-subbody:has(
+    form:is([onsubmit*="Auth.login"], #register_form)
+) > .col-12 {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+}
+
+.fgen-content .page-subbody form:is(
+    [onsubmit*="Auth.login"], #register_form
+) {
+    display: grid;
+    gap: 18px;
+    padding: 24px 0;
+}
+
+/* Shared authentication */
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form) {
+    --auth-input-height: 42px;
+    --auth-icon-width: 45px;
+    --auth-input-padding: 8px 12px;
+    --auth-font-size: var(--fgen-font-size);
+    --auth-button-height: 42px;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+:is(.input-group, .card-links, .form-group) {
+    margin-block: 0 !important;
+}
+
+/* Input controls */
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group:has(> .form-control) {
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-sm);
+    background: var(--fgen-surface-input);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group-text:not(:has(img[alt="captcha"])) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 var(--auth-icon-width);
+    height: var(--auth-input-height);
+    margin: 0;
+    border: 0;
+    border-right: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-sm) 0 0 var(--fgen-radius-sm);
+    background: var(--fgen-surface-raised);
+    color: var(--fgen-accent);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.form-control {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: var(--auth-input-height);
+    padding: var(--auth-input-padding);
+    border: 0;
+    border-radius: 0 var(--fgen-radius-sm) var(--fgen-radius-sm) 0;
+    outline: none;
+    background-color: var(--fgen-surface-input);
+    color: var(--fgen-text);
+    font: inherit;
+    font-size: var(--auth-font-size);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.form-control::placeholder {
+    color: var(--fgen-text-muted);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.form-control:focus {
+    box-shadow: none;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group:has(> .form-control):focus-within {
+    border-color: var(--fgen-accent);
+    box-shadow: var(--fgen-focus-shadow);
+}
+
+/* CAPTCHA */
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group:has(> .input-group-text > img[alt="captcha"]) {
+    row-gap: 12px;
+}
+
+.fgen-theme .input-group-text:has(> img[alt="captcha"]) {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.fgen-theme .input-group-text > img[alt="captcha"] {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 42px;
+    margin-inline: auto;
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-sm);
+}
+
+.fgen-theme .input-group:has(> .captcha-input) {
+    flex: 1 1 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.fgen-theme .input-group-text[data-captcha-id] {
+    cursor: pointer;
+}
+
+.fgen-theme .input-group-text[data-captcha-id]:hover {
+    color: var(--fgen-heading);
+}
+
+/* Authentication toggle */
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check-input {
+    appearance: none;
+    position: relative;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid var(--fgen-border);
+    border-radius: 999px;
+    background: var(--fgen-surface-raised);
+    background-image: none;
+    cursor: pointer;
+    transition: background var(--fgen-transition),
+                border-color var(--fgen-transition);
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check-input::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--fgen-text-muted);
+    transition: transform var(--fgen-transition),
+                background var(--fgen-transition);
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check-input:checked {
+    border-color: var(--fgen-accent);
+    background: var(--fgen-accent);
+    background-image: none;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check-input:checked::before {
+    transform: translateX(16px);
+    background: #fff;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check-input:focus-visible {
+    outline: 2px solid var(--fgen-accent);
+    outline-offset: 3px;
+}
+
+/* Authentication links */
+
+.fgen-theme form[onsubmit*="Auth.login"] .card-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .form-check-label {
+    color: var(--fgen-text);
+    cursor: pointer;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"] .card-link {
+    color: var(--fgen-accent);
+}
+
+/* Authentication buttons */
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.form-group {
+    display: flex;
+    justify-content: center;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.nice_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    min-height: var(--auth-button-height);
+    padding: 8px 24px;
+    border: 1px solid var(--fgen-primary);
+    border-radius: var(--fgen-radius-sm);
+    background: var(--fgen-primary);
+    color: var(--fgen-on-primary);
+    font: inherit;
+    font-weight: var(--fgen-font-weight-bold);
+    cursor: pointer;
+    transition: background var(--fgen-transition),
+                border-color var(--fgen-transition);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.nice_button:hover {
+    border-color: var(--fgen-accent);
+    background: var(--fgen-primary);
+}
+
+/* Authentication feedback */
+
+/* Authentication input rows and validation */
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group:has(> .form-control) {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group:has(> .form-control):is(:focus-within, :has(> .form-control.is-invalid)) {
+    border: 0;
+    box-shadow: none;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group:has(> .form-control)
+> .input-group-text {
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius-sm) 0 0 var(--fgen-radius-sm);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group > .form-control {
+    border: 1px solid var(--fgen-border);
+    border-radius: 0 var(--fgen-radius-sm) var(--fgen-radius-sm) 0;
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group > .form-control:is(.is-invalid, .is-valid) {
+    border-color: var(--fgen-border);
+    padding-right: calc(1.5em + 0.75rem);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group > .form-control:focus {
+    border-color: var(--fgen-accent);
+    box-shadow: var(--fgen-focus-shadow);
+}
+
+.fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+.input-group > .invalid-feedback {
+    flex: 0 0 100%;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    color: var(--fgen-danger);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"]
+.error-feedback:not(.d-none) {
+    display: block;
+    color: var(--fgen-danger);
+    font-size: 0.875rem;
+}
+
+/* Native login validation utility overrides */
+
+.fgen-theme form[onsubmit*="Auth.login"]
+.input-group.border.border-danger {
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"]
+.input-group > .form-control.border-0 {
+    border: 1px solid var(--fgen-border) !important;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"]
+.input-group > .form-control.border-0:focus {
+    border-color: var(--fgen-accent) !important;
+}
+
+.fgen-theme form[onsubmit*="Auth.login"]
+.error-feedback:not(.d-none) {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    text-align: left !important;
+}
+
+/* Registration feedback surface */
+
+.fgen-theme #register_form
+.input-group > .invalid-feedback {
+    background: transparent;
+}
+
+/* Sidebar authentication */
+
+.fgen-theme .sidebox-content form[onsubmit*="Auth.login"] {
+    --auth-font-size: 0.875rem;
+
+    display: grid;
+    gap: 12px;
+}
+
+.sidebox-content form[onsubmit*="Auth.login"] .card-body {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.sidebox-content form[onsubmit*="Auth.login"] .card-links {
+    font-size: 0.8125rem;
+}
+
+.fgen-theme .sidebox-content form[onsubmit*="Auth.login"]
+.nice_button {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Responsive authentication */
+
+@media (max-width: 480px) {
+    .fgen-content .page-subbody form:is(
+        [onsubmit*="Auth.login"], #register_form
+    ) {
+        padding: 16px 0;
+    }
+
+    .fgen-theme form:is([onsubmit*="Auth.login"], #register_form)
+    .nice_button {
+        width: 100%;
+    }
+}

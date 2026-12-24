@@ -1,24 +1,19 @@
-<!-- Page header.Start -->
-<section class="section section-pageheader is-basic visible">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-12 col-lg-7">
-        <div class="pageheader-title text-ellipsis" title="">{$headline}</div>
-      </div>
-      <div class="col-md-12 col-lg-5">
-        <div class="pageheader-breadcrumb" title=""></div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- Page header.End -->
+{*
+ * Default Theme Series
+ * Templates / Module Page
+ * Origin: FusionGEN
+ * Modified by: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *}
 
-<!-- Content.Start -->
-<div id="page-page" class="pagebody page page-page">
-  <div class="container">
-    <div class="row">
+<section class="page">
+    {if !empty($headline)}
+        <header class="page-header">
+            <div class="fgen-page-headline">{$headline}</div>
+        </header>
+    {/if}
+
+    <div id="page-page" class="page-content">
         {$content}
     </div>
-  </div>
-</div>
-<!-- Content.End -->
+</section>

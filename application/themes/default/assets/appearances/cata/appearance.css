@@ -1,0 +1,42 @@
+/*
+ * Default Theme Series
+ * Appearance / Cataclysm
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+:root {
+    /* Identity */
+    --fgen-primary: #c2410c;
+    --fgen-on-primary: #fff;
+    --fgen-primary-rgb: 194, 65, 12;
+    --fgen-secondary: #9a6b50;
+    --fgen-accent: #f97316;
+
+    /* Surfaces */
+    --fgen-background: #140d0a;
+    --fgen-surface: #291b15;
+    --fgen-surface-raised: #38251c;
+    --fgen-surface-input: #1c120e;
+
+    /* Typography */
+    --fgen-text: #f0e0d5;
+    --fgen-text-muted: #b5a094;
+
+    /* Borders */
+    --fgen-border: #593726;
+
+    /* Branding */
+    --fgen-brand-width: 360px;
+    --fgen-brand-color: var(--fgen-accent);
+    --fgen-brand-outline-color: #0a0503;
+    --fgen-brand-outline-width: 3px;
+    --fgen-brand-shadow: 2px 2px 0 #0a0503;
+
+    /* Branding sprite */
+    --fgen-brand-sprite: url("../../appearances/cata/images/sprite.webp");
+    --fgen-brand-sprite-width: 80px;
+    --fgen-brand-sprite-height: 72px;
+    --fgen-brand-sprite-offset-x: -12px;
+    --fgen-brand-sprite-offset-y: 0px;
+}

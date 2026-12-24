@@ -1,70 +1,64 @@
+{*
+ * Default Theme Series
+ * Templates / Standalone Message
+ * Origin: FusionGEN
+ * Modified by: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *}
+
+{$headlineSize = $size|default:56|trim}
+{if ($headlineSize|regex_replace:'/^[0-9]+([.][0-9]+)?$/D':'') != '' || $headlineSize <= 0}
+    {$headlineSize = 56}
+{/if}
+
 <!DOCTYPE html>
-<html>
+<html lang="{lang('abbreviation', 'main')|escape:'html'}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{$title|escape:'html'}</title>
+    <link rel="stylesheet" href="{$CI->template->style_path|escape:'html'}utility.css">
+    <style>
+        body.announcement {
+            margin: 0;
+            padding: 1rem;
+            background: var(--fgen-background);
+            color: var(--fgen-text);
+            font-family: var(--fgen-font-body);
+            font-size: var(--fgen-font-size);
+            line-height: var(--fgen-line-height);
+        }
 
-	<!--
-		Global announcement message
-	-->
+        .announcement-content {
+            max-width: 48rem;
+            margin-inline: auto;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
 
-	<head>
-		<title>{$title}</title>
-		<style type="text/css">
-			body {
-				background-color:#141414;
-				padding:0px;
-				margin:0px;
-				text-align:center;
-				color:#ffffff;
-				line-height:1.5;
-			}
+        .announcement-content h1 {
+            margin: 0 0 1.5rem;
+            color: var(--fgen-heading);
+            font-size: {$headlineSize}px;
+            font-weight: var(--fgen-font-weight-bold);
+            line-height: var(--fgen-heading-line-height);
+        }
 
-			@font-face {
-				font-family: 'MuseoSans';
-				src: url('application/assets/fonts/MuseoSans_500-webfont.eot');
-				src: url('application/assets/fonts/MuseoSans_500-webfont.eot?#iefix') format('embedded-opentype'),
-					url('application/assets/fonts/MuseoSans_500-webfont.woff') format('woff'),
-					url('application/assets/fonts/MuseoSans_500-webfont.ttf') format('truetype'),
-					url('application/assets/fonts/MuseoSans_500-webfont.svg#MuseoSans500') format('svg');
-				font-weight: normal;
-				font-style: normal;
-			}
+        .announcement-message :is(img, video, iframe) {
+            max-width: 100%;
+        }
 
-			@font-face {
-				font-family: 'MuseoSlab';
-				src: url('application/assets/fonts/Museo_Slab_500-webfont.eot');
-				src: url('application/assets/fonts/Museo_Slab_500-webfont.eot?#iefix') format('embedded-opentype'),
-					url('application/assets/fonts/Museo_Slab_500-webfont.woff') format('woff'),
-					url('application/assets/fonts/Museo_Slab_500-webfont.ttf') format('truetype'),
-					url('application/assets/fonts/Museo_Slab_500-webfont.svg#Museo_Slab500') format('svg');
-				font-weight: normal;
-				font-style: normal;
-			}
-
-			h1 {
-				margin:0px;
-				padding:0px;
-				margin-bottom:50px;
-				font-family:'MuseoSlab', Arial, Sans-serif;
-				font-size:{$size}px;
-				font-weight:normal;
-				margin-top:200px;
-				text-shadow:1px 0px 0px #666, 2px 1px 0px #666, 3px 2px 0px #666, 4px 3px 0px #000;
-			}
-
-			p {
-				display:block;
-				margin-left:auto;
-				margin-right:auto;
-				width:550px;
-				font-size:20px;
-				font-family:'MuseoSans', Arial, Sans-serif;
-				color:#666;
-				text-shadow:1px 1px 0px #000;
-			}
-		</style>
-	</head>
-
-	<body>
-		<h1>{$headline}</h1>
-		<p>{$message}</p>
-	</body>
+        .announcement-message a {
+            color: var(--fgen-accent);
+        }
+    </style>
+</head>
+<body class="fgen-theme announcement">
+    <main class="announcement-content">
+        <h1>{$headline|escape:'html'}</h1>
+        <div class="announcement-message">
+            {$message}
+        </div>
+    </main>
+</body>
 </html>

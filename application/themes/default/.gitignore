@@ -1,0 +1,21 @@
+# OPERATING SYSTEM METADATA
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# LOCAL DEVELOPMENT ARTIFACTS
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# LOCAL EDITOR STATE
+.vscode/*.log
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/

@@ -1,0 +1,81 @@
+/*
+ * Default Theme Series
+ * Layout / Footer
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+.site-footer {
+    margin-top: auto;
+    background: var(--fgen-background);
+    border-top: 1px solid var(--fgen-border);
+    color: var(--fgen-text-muted);
+}
+
+.site-footer > .site-container {
+    width: 100%;
+    max-width: var(--fgen-content-width);
+    margin-inline: auto;
+    padding: 2.5rem 1rem 1.5rem;
+    text-align: center;
+}
+
+/* Footer navigation */
+
+.footer-navigation-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-navigation-link {
+    color: var(--fgen-text-muted);
+    font-size: var(--fgen-font-size-nav);
+    font-weight: var(--fgen-font-weight-medium);
+    text-decoration: none;
+    transition: color var(--fgen-transition);
+}
+
+.footer-navigation-link:hover,
+.footer-navigation-link:focus-visible,
+.footer-navigation-link.is-active {
+    color: var(--fgen-accent);
+}
+
+/* Footer separator */
+
+.footer-divider {
+    height: 1px;
+    margin-block: 1.5rem;
+    background: var(--fgen-border);
+}
+
+/* Legal information */
+
+.footer-disclaimer,
+.footer-copyright {
+    font-size: var(--fgen-font-size-meta);
+    line-height: var(--fgen-line-height);
+}
+
+.footer-disclaimer {
+    max-width: 960px;
+    margin: 0 auto 1.25rem;
+}
+
+.footer-copyright {
+    margin: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767.98px) {
+    .site-footer > .site-container {
+        padding: 1.5rem 1rem;
+    }
+}

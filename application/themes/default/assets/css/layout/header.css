@@ -1,0 +1,214 @@
+/*
+ * Default Theme Series
+ * Layout / Header
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+.fgen-header {
+    background-color: var(--fgen-surface);
+    border-bottom: 1px solid var(--fgen-border);
+}
+
+.fgen-header .navbar {
+    min-height: var(--fgen-header-height);
+
+    --bs-navbar-color: var(--fgen-text-muted);
+    --bs-navbar-hover-color: var(--fgen-accent);
+    --bs-navbar-active-color: var(--fgen-accent);
+
+    --bs-navbar-brand-color: var(--fgen-heading);
+    --bs-navbar-brand-hover-color: var(--fgen-accent);
+
+    --bs-navbar-toggler-border-color: var(--fgen-border);
+}
+
+.fgen-header .fgen-brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    position: relative;
+    width: var(--fgen-brand-width);
+    max-width: calc(100% - 72px);
+    height: var(--fgen-brand-height);
+    padding: 0;
+    overflow: hidden;
+}
+
+.fgen-header .fgen-brand-name {
+    display: block;
+    position: relative;
+    width: max-content;
+    max-width: calc(100% - max(0px,
+                var(--fgen-brand-sprite-width) + var(--fgen-brand-sprite-offset-x)));
+    min-width: 0;
+
+    font-family: var(--fgen-brand-font);
+    font-size: var(--fgen-brand-font-size);
+    font-weight: var(--fgen-brand-font-weight);
+    font-style: var(--fgen-brand-font-style);
+    letter-spacing: var(--fgen-brand-letter-spacing);
+    line-height: var(--fgen-brand-line-height);
+
+    color: var(--fgen-brand-color);
+
+    -webkit-text-stroke:
+        var(--fgen-brand-outline-width) var(--fgen-brand-outline-color);
+
+    paint-order: stroke fill;
+    text-shadow: var(--fgen-brand-shadow);
+
+
+    text-align: left;
+    white-space: nowrap;
+    overflow: visible;
+    padding: 4px 8px 4px 2px;
+}
+
+.fgen-header .fgen-brand-text {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 12px;
+}
+
+/* FusionGEN wordmark */
+
+.fgen-header .fgen-brand-wordmark {
+    --fgen-wordmark-accent: var(--fgen-accent);
+    --fgen-wordmark-fill: var(--fgen-text);
+
+    --fgen-brand-outline-color: var(--fgen-wordmark-accent);
+    --fgen-brand-outline-width: 2px;
+
+    color: var(--fgen-wordmark-fill);
+}
+
+.fgen-brand-wordmark .fgen-brand-initial,
+.fgen-brand-wordmark .fgen-brand-suffix {
+    color: var(--fgen-wordmark-accent);
+}
+
+/* Neutral wordmark override */
+
+html[data-fgen-appearance="neutral"] .fgen-header .fgen-brand-wordmark {
+    --fgen-wordmark-accent: #00cfff;
+    --fgen-wordmark-fill: var(--fgen-brand-color);
+}
+
+/* Appearance-controlled branding sprite */
+
+.fgen-header .fgen-brand-name::after {
+    content: "";
+    position: absolute;
+
+    left: calc(100% + var(--fgen-brand-sprite-offset-x));
+    top: 50%;
+
+    width: var(--fgen-brand-sprite-width);
+    height: var(--fgen-brand-sprite-height);
+
+    transform: translateY(calc(-50% + var(--fgen-brand-sprite-offset-y)));
+
+    background-image: var(--fgen-brand-sprite);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fgen-header .fgen-brand-logo {
+    display: none;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.fgen-header .fgen-brand.has-logo .fgen-brand-logo {
+    display: block;
+}
+
+.fgen-header .fgen-brand.has-logo .fgen-brand-name {
+    display: none;
+}
+
+.fgen-header .nav-link {
+    font-family: var(--fgen-font-body);
+    font-weight: var(--fgen-font-weight-medium);
+    font-size: var(--fgen-font-size-nav);
+}
+
+.fgen-header button.nav-link {
+    background: transparent;
+    border: 0;
+}
+
+.fgen-account-trigger {
+    --bs-btn-color: var(--fgen-text);
+    --bs-btn-hover-color: var(--fgen-accent);
+    --bs-btn-active-color: var(--fgen-accent);
+}
+
+.fgen-account-trigger img {
+    object-fit: cover;
+}
+
+/* Appearance selector */
+
+.fgen-appearance-selector .dropdown-menu {
+    min-width: 240px;
+}
+
+.fgen-appearance-swatch {
+    display: inline-block;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--fgen-swatch);
+}
+
+[data-fgen-appearance="neutral"] {
+    --fgen-swatch: #a1a1aa;
+}
+
+[data-fgen-appearance="vanilla"] {
+    --fgen-swatch: #d6b77c;
+}
+
+[data-fgen-appearance="tbc"] {
+    --fgen-swatch: #bef264;
+}
+
+[data-fgen-appearance="wotlk"] {
+    --fgen-swatch: #00cfff;
+}
+
+[data-fgen-appearance="cata"] {
+    --fgen-swatch: #f97316;
+}
+
+[data-fgen-appearance="mop"] {
+    --fgen-swatch: #34d399;
+}
+
+/* Active appearance */
+
+.fgen-appearance-selector .dropdown-item.active {
+    background-color: var(--fgen-surface-raised);
+    color: var(--fgen-accent);
+}
+
+.fgen-appearance-selector .dropdown-item.active::after {
+    content: "\2713";
+    margin-left: auto;
+    font-weight: var(--fgen-font-weight-bold);
+}

@@ -1,0 +1,45 @@
+/*
+ * Default Theme Series
+ * Layout / Content
+ * Author: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+.fgen-content {
+    width: 100%;
+}
+
+.fgen-main,
+.fgen-sidebar {
+    min-width: 0;
+}
+
+/* Page container */
+
+.fgen-main .page {
+    padding: 1.5rem;
+    background: var(--fgen-surface);
+    border: 1px solid var(--fgen-border);
+    border-radius: var(--fgen-radius);
+    box-shadow: var(--fgen-shadow);
+}
+
+/* Page header */
+
+.fgen-main .page-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--fgen-border);
+}
+
+.fgen-main .page-content {
+    min-width: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 767.98px) {
+    .fgen-main .page {
+        padding: 1rem;
+    }
+}

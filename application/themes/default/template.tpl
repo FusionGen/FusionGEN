@@ -1,44 +1,63 @@
-{include file="{$theme_path}config/global.tpl" scope="parent"}
-{include file="{$theme_path}views/header.tpl" scope="parent"}
+{*
+ * Default Theme Series
+ * Templates / Site
+ * Origin: FusionGEN
+ * Modified by: Jiinx
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *}
 
-<body class="gb ltr is-homepage is-compact is-fullwidth has-padding has-slider">
-	{include file="{$theme_path}views/parts/topbar.tpl"}
-	{include file="{$theme_path}views/parts/header.tpl"}
+{$head}
 
-	{if $show_slider}{include file="{$theme_path}views/parts/slider.tpl"}{/if}
+{* Sidebox visibility *}
+{$moduleName = $CI->router->fetch_module()}
+{$showSidebox = in_array($moduleName, $theme_config.sidebox_modules)}
 
-	<section class="section section-content" content>
-		{$showSidebox = in_array($moduleName, $sidebox_modules)}
-		{if isset($is404) && in_array("errors", $sidebox_modules)}{$showSidebox = true}{/if}
-		<div class="container">
-			<div class="row">
-				<div id="left" class="col-sm-12 col{if $showSidebox}-lg-8{/if}" data-mainbar>
-					{$page}
-				</div>
+{if isset($is404) && in_array('errors', $theme_config.sidebox_modules)}
+    {$showSidebox = true}
+{/if}
 
-				{if $showSidebox}
-				<div id="right" class="col-sm-12 col-lg-4" data-sidebar>
-					<nav class="navbar navbar-side">
-					<ul class="navbar-nav">
-						{foreach from=$menu_side item=menu}
-							<li class="nav-item">
-								<a {$menu.link} class="nav-link {if $menu.active}nav-active{/if}" title="{$menu.name}" data-hasevent="1">
-									<i class="arrow"></i>
-									<span>{$menu.name}</span>
-								</a>
-							</li>
-						{/foreach}
-					</ul>
-					</nav>
+<body class="fgen-theme fgen-shell">
 
-					{include file="{$theme_path}views/parts/sidebox.tpl"}
-				</div>
-				{/if}
-			</div>
-		</div>
-	</section>
+    {include file="{$theme_path}views/components/site-header.tpl"}
 
-	{include file="{$theme_path}views/parts/footer.tpl"}
+    <main id="content" class="fgen-content flex-grow-1 py-4">
+
+        <div class="container-fluid fgen-container">
+
+            {if $show_slider && $slider && (!isset($is404) || !$is404)}
+                {include file="{$theme_path}views/components/hero.tpl"}
+            {/if}
+
+
+            <div class="row g-4">
+
+                <div id="left"
+                     class="{if $showSidebox}col-12 col-lg-8{else}col-12{/if} fgen-main">
+
+                    {$page}
+
+                </div>
+
+                {if $showSidebox}
+
+                    <aside id="right"
+                           class="col-12 col-lg-4 fgen-sidebar">
+
+                        {include file="{$theme_path}views/components/sidebar.tpl"}
+
+                    </aside>
+
+                {/if}
+
+            </div>
+
+        </div>
+
+    </main>
+
+    {include file="{$theme_path}views/components/footer.tpl"}
+
+    {$modals}
 
 </body>
 </html>
