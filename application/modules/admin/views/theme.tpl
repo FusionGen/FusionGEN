@@ -1,27 +1,6 @@
-{foreach from=$themes item=manifest key=id}
-	{if $manifest.folderName == $current_theme}
-		<script>
-
-			function checkForTheme()
-			{
-				if(typeof Theme != "undefined")
-				{
-					Theme.scroll({$id});
-				}
-				else
-				{
-					setTimeout(checkForTheme, 50);
-				}
-			}
-
-			checkForTheme();
-		</script>
-	{/if}
-{/foreach}
-
 <div class="owl-carousel owl-theme" id="theme_list">
 	{foreach from=$themes item=manifest key=id}
-		<div id="item theme_overflow">
+		<div class="theme_item">
 			<img class="img-thumbnail" src="{$url}application/themes/{$manifest.folderName}/{$manifest.screenshot}" onClick="Theme.select('{strtolower($manifest.folderName)}')">
 		</div>
 	{/foreach}
@@ -39,7 +18,7 @@
 			<table class="table table-hover m-0">
 				<tbody id="all_themes">
 					{foreach from=$themes item=manifest key=id}
-						<tr class="border-top active" onClick="Theme.scroll({$id});" id="theme_{$id}">
+						<tr class="border-top active" id="theme_{$id}">
 							<td class="font-weight-bold border-0 align-middle text-light">
 								<img src="{$url}application/themes/{strtolower($manifest.folderName)}/{$manifest.favicon}" width="30" height="30">
 								{ucfirst($manifest.name)}
@@ -50,9 +29,9 @@
 							</td>
 							<td class="border-0 theme_action text-end">
 								{if $manifest.folderName == $current_theme}
-									<button id="btn-{{strtolower($manifest.folderName)}}" onClick="Theme.select('{strtolower($manifest.folderName)}')" class="btn btn-success btn-sm" disabled>Current</button>
+									<button id="btn-{strtolower($manifest.folderName)}" onClick="Theme.select('{strtolower($manifest.folderName)}')" class="btn btn-success btn-sm" disabled>Current</button>
 								{else}
-									<button id="btn-{{strtolower($manifest.folderName)}}" onClick="Theme.select('{strtolower($manifest.folderName)}')" class="btn btn-success btn-sm">Enable</button>
+									<button id="btn-{strtolower($manifest.folderName)}" onClick="Theme.select('{strtolower($manifest.folderName)}')" class="btn btn-success btn-sm">Enable</button>
 								{/if}
 							</td>
 						</tr>
