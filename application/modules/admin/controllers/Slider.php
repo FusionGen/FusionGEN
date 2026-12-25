@@ -24,7 +24,7 @@ class Slider extends MX_Controller
 
         if ($slides) {
             foreach ($slides as $key => $value) {
-                $slides[$key]['image'] = preg_replace("/{image_path}/", "", $value['image']);
+                $slides[$key]['image'] = str_replace("{image_path}", "", $value['image'] ?? '');
 
                 if (strlen($slides[$key]['image']) > 15) {
                     $slides[$key]['image'] = "..." . mb_substr($slides[$key]['image'], strlen($slides[$key]['image']) - 15, 15);

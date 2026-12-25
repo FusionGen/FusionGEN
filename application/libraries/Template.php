@@ -587,9 +587,9 @@ class Template
                 $slides_arr[$key]['header'] = langColumn($image['header']);
                 $slides_arr[$key]['body']   = langColumn($image['body']);
                 $slides_arr[$key]['footer'] = langColumn($image['footer']);
-                
+
                 // Replace {image_path} by the theme image path
-                $slides_arr[$key]['image'] = preg_replace("/\{image_path\}/", $this->image_path, $image['image'] ?? '');
+                $slides_arr[$key]['image'] = str_replace("{image_path}", $this->image_path, $image['image'] ?? '');
             }
         }
 
