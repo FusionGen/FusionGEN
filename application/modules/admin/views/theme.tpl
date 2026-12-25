@@ -1,4 +1,4 @@
-<div class="owl-carousel owl-theme" id="theme_list">
+<div class="owl-carousel owl-theme" id="theme_list" data-current-theme="{$current_theme}">
 	{foreach from=$themes item=manifest key=id}
 		<div class="theme_item">
 			<img class="img-thumbnail" src="{$url}application/themes/{$manifest.folderName}/{$manifest.screenshot}" onClick="Theme.select('{strtolower($manifest.folderName)}')">

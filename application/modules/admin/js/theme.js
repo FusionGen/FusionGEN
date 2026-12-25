@@ -2,6 +2,12 @@ var Theme = {
 
 	select: function(name)
 	{
+		var currentTheme = $("#theme_list").data("current-theme");
+
+		if (name === currentTheme) {
+			return;
+		}
+
 		Swal.fire({
 			theme: 'dark',
 			title: 'Do you want to change the theme to "'+ name +'"?',
@@ -14,6 +20,8 @@ var Theme = {
 			if (result.isConfirmed) {
 				$.get(Config.URL + "admin/theme/set/" + name, function(data) {
 					if(data == "yes") {
+						$("#theme_list").data("current-theme", name);
+
 						Swal.fire({
 							theme: 'dark',
 							title: 'Theme was saved!',
