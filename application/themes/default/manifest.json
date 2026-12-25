@@ -2,6 +2,7 @@
     "name": "Default Theme",
     "author": "Jiinx",
     "website": "https://github.com/Jiinx",
+    "version": "1.0.0",
     "favicon": "assets/images/favicon.ico",
     "slider_text": {
         "next": "Next",

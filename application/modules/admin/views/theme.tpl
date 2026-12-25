@@ -44,6 +44,9 @@
 								<img src="{$url}application/themes/{strtolower($manifest.folderName)}/{$manifest.favicon}" width="30" height="30">
 								{ucfirst($manifest.name)}
 							</td>
+							<td class="font-weight-bold border-0 align-middle text-light">
+								Version {if isset($manifest.version)}{$manifest.version}{else}N/A{/if}
+							</td>
 							<td class="font-weight-bold border-0 align-middle text-light"><a target="_blank" href="{$manifest.website}">{$manifest.author}</a></td>
 							<td class="border-0 theme_action text-end">
 								{if $manifest.folderName == $current_theme}

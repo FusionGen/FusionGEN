@@ -310,6 +310,10 @@
             <td>Author</td>
             <td class="text-end fw-semibold"><a href="{$theme.website}" target="_blank">{$theme.author}</a></td>
         </tr>
+        <tr>
+            <td>Version</td>
+            <td class="text-end fw-semibold">{if isset($theme.version)}{$theme.version}{else}N/A{/if}</td>
+        </tr>
     </tbody>
     </table>
     {if hasPermission("changeTheme")}
