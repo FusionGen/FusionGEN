@@ -66,7 +66,7 @@ class Template
         {
             show_error("Invalid theme. The directory <b>" . APPPATH . $this->theme_path . "</b> doesn't exist!");
         }
-        elseif (!file_exists(APPPATH . $this->theme_path . "/manifest.json"))
+        elseif (!file_exists(APPPATH . $this->theme_path . "manifest.json"))
         {
             show_error("Invalid theme. The file <b>manifest.json</b> doesn't exist!");
         }
