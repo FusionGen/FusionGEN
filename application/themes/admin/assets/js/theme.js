@@ -625,7 +625,7 @@ window.theme.fn = {
 		$.extend(true, $.fn.dataTable.defaults, {
 			oLanguage: {
 				sLengthMenu: '_MENU_ records per page',
-				sProcessing: '<i class="fas fa-spinner fa-spin"></i> Loading',
+				sProcessing: '',
 				sSearch: ''
 			},
 			fnInitComplete: function( settings, json ) {
