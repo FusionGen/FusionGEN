@@ -77,7 +77,7 @@ class MX_Controller
         }
 
         // Does the module got the correct version?
-        if (!CI::$APP->template->compareVersions($module['min_required_version'], CI::$APP->config->item('FusionGENVersion'))) {
+        if (version_compare(CI::$APP->config->item('FusionGENVersion'), $module['min_required_version'], '<')) {
             show_error("The module <b>" . strtolower($moduleName) . "</b> requires FusionGEN v" . $module['min_required_version'] . ", please update at github.com/FusionGen");
         }
 

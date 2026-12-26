@@ -20,6 +20,7 @@
 			]
 		}
 	],
+	"min_required_version": "1.1.0",
 
 	"permissions": {
 		"view": {"default" : true, "description": "View the donation page." },

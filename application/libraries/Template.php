@@ -629,49 +629,6 @@ class Template
     }
 
     /**
-     * Returns true if $a >= $b
-     *
-     * @param  String $a
-     * @param  String $b
-     * @param  Boolean $notEqual
-     * @return Boolean
-     */
-    public function compareVersions($a, $b, $notEqual = false)
-    {
-        $maxLength = 4;
-
-        $a = preg_replace("/\./", "", $a);
-        $b = preg_replace("/\./", "", $b);
-        
-        // Add ending zeros if necessary
-        if (strlen($a) < $maxLength)
-        {
-            for ($i = 0; $i <= ($maxLength - strlen($a)); $i++)
-            {
-                $a .= "0";
-            }
-        }
-
-        // Add ending zeros if necessary
-        if (strlen($b) < $maxLength)
-        {
-            for ($i = 0; $i <= ($maxLength - strlen($b)); $i++)
-            {
-                $b .= "0";
-            }
-        }
-
-        if ($notEqual)
-        {
-            return (int) $a > (int) $b;
-        }
-        else
-        {
-            return (int) $a >= (int) $b;
-        }
-    }
-
-    /**
      * Format text
      *
      * @param String $text
