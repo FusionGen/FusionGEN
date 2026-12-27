@@ -33,8 +33,7 @@ $(document).ready(function() {
             "url": "{$url}admin/accounts/get_accs_ajax",
             "type": "POST",
             "data": function(d) {
-                d.csrf_token_name = Config.CSRF,
-                d.search = $('input[type="search"]').val();
+                d.csrf_token_name = Config.CSRF;
             }
         },
         "columns": [
@@ -47,10 +46,6 @@ $(document).ready(function() {
                 return '<a href="{$url}admin/accounts/get/'+row.id+'">View</a>';
             }}
         ]
-    });
-
-    $('input[type="search"]').on('keyup', function() {
-        table.search(this.value).draw();
     });
 });
 </script>
