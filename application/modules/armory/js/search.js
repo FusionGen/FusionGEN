@@ -38,7 +38,7 @@ var Search = {
 		$.fn.dataTable.ext.errMode = 'none';
 
         $('#search_results_items')
-        .on( 'error.dt', function ( e, settings, techNote, message ) {
+        .on( 'dt-error.dt', function ( e, settings, techNote, message ) {
             Swal.fire({
                 icon: 'error',
                 title: 'Oops...',
@@ -52,8 +52,8 @@ var Search = {
             "searching": false,
             "ordering": false,
             "lengthChange": false,
-            "bAutoWidth": false,
-            "fnDrawCallback": function() {
+            "autoWidth": false,
+            "drawCallback": function() {
                 $('#search_results_characters_wrapper, #search_results_guilds, #search_results_characters, #search_results_guilds_wrapper').hide();
                 $('#search_results_items').show();
                 results.show();
@@ -66,8 +66,6 @@ var Search = {
                     d.realm = realm;
                     d.table = table;
                     d.search = search;
-                    d.start = d.start;
-                    d.length = d.length;
                     d.csrf_token_name = Config.CSRF;
                 }
             },
@@ -90,7 +88,7 @@ var Search = {
 		$.fn.dataTable.ext.errMode = 'none';
 
         $('#search_results_characters')
-        .on( 'error.dt', function ( e, settings, techNote, message ) {
+        .on( 'dt-error.dt', function ( e, settings, techNote, message ) {
             Swal.fire({
                 icon: 'error',
                 title: 'Oops...',
@@ -104,8 +102,8 @@ var Search = {
             "searching": false,
             "ordering": false,
             "lengthChange": false,
-            "bAutoWidth": false,
-            "fnDrawCallback": function() {
+            "autoWidth": false,
+            "drawCallback": function() {
                 $('#search_results_items_wrapper, #search_results_guilds, #search_results_items, #search_results_guilds_wrapper').hide();
                 $('#search_results_characters').show();
                 results.show();
@@ -117,8 +115,6 @@ var Search = {
                     d.realm = realm;
                     d.table = table;
                     d.search = search;
-                    d.start = d.start;
-                    d.length = d.length;
                     d.csrf_token_name = Config.CSRF;
                 }
             },
@@ -148,7 +144,7 @@ var Search = {
 		$.fn.dataTable.ext.errMode = 'none';
 
         $('#search_results_guilds')
-        .on( 'error.dt', function ( e, settings, techNote, message ) {
+        .on( 'dt-error.dt', function ( e, settings, techNote, message ) {
             Swal.fire({
                 icon: 'error',
                 title: 'Oops...',
@@ -162,8 +158,8 @@ var Search = {
             "searching": false,
             "ordering": false,
             "lengthChange": false,
-            "bAutoWidth": false,
-            "fnDrawCallback": function() {
+            "autoWidth": false,
+            "drawCallback": function() {
                 $('#search_results_items_wrapper, #search_results_characters, #search_results_items, #search_results_characters_wrapper').hide();
                 $('#search_results_guilds').show();
                 results.show();
@@ -175,8 +171,6 @@ var Search = {
                     d.realm = realm;
                     d.table = table;
                     d.search = search;
-                    d.start = d.start;
-                    d.length = d.length;
                     d.csrf_token_name = Config.CSRF;
                 }
             },
