@@ -39,7 +39,7 @@
     {* Vendor styles *}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="{$fgen_shared_assets|escape:'html'}assets/vendor/sweetalert2/css/sweetalert2.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/v/bs5/dt-2.0.0/datatables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/v/bs5/dt-2.0.2/datatables.min.css">
 
     {* FusionGEN core styles *}
     <link rel="stylesheet" href="{$path|escape:'html'}assets/css/default.css">
@@ -80,7 +80,7 @@
     <script src="{$fgen_shared_assets|escape:'html'}assets/js/jquery.sort.js"></script>
     <script src="{$fgen_shared_assets|escape:'html'}assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="{$fgen_shared_assets|escape:'html'}assets/vendor/sweetalert2/js/sweetalert2.min.js"></script>
-    <script src="https://cdn.datatables.net/v/bs5/dt-2.0.0/datatables.min.js"></script>
+    <script src="https://cdn.datatables.net/v/bs5/dt-2.0.2/datatables.min.js"></script>
 
     {* FusionGEN JavaScript *}
     <script src="{$fgen_shared_assets|escape:'html'}assets/js/cookie.js"></script>
