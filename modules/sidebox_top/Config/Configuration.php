@@ -20,6 +20,7 @@ return [
     'realm_ids' => [
         'file' => 'Config/Top.php',
         'type' => 'integer_list',
+        'allow_empty_list' => true,
         'label' => 'SideboxTop.realms',
         'min' => 1,
         'max' => 4_294_967_295,

@@ -47,7 +47,7 @@
                             <small>{$module.slug}</small>
                         </td>
                         <td>{$module.version}</td>
-                        <td>{$module.description}</td>
+                        <td class="module-description">{$module.description}</td>
                         <td>
                             {if $module.hasDependencies}
                                 {foreach $module.dependencies as $dependency}

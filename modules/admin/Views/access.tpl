@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="fixed dark" lang="{$locale}">
+<html class="dark" data-bs-theme="dark" lang="{$locale}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,7 +43,7 @@
                 {if !$configured}
                     <label class="form-group admin-access-field">
                         <span>{$text.currentPassword}</span>
-                        <input class="form-control" name="current_password" type="password" autocomplete="current-password" minlength="6" maxlength="{$passwordMaximumLength}" required>
+                        <input class="form-control" name="current_password" type="password" autocomplete="current-password" minlength="6" maxlength="{$passwordMaximumLength}" required autofocus>
                     </label>
                     <label class="form-group admin-access-field">
                         <span>{$text.totpCode}</span>
@@ -52,7 +52,7 @@
                 {/if}
                 <label class="form-group admin-access-field">
                     <span>{$text.adminPin}</span>
-                    <input class="form-control" name="pin" type="password" autocomplete="{if $configured}current-password{else}new-password{/if}" minlength="{$pinMinimumLength}" maxlength="{$pinMaximumLength}" required autofocus>
+                    <input class="form-control" name="pin" type="password" autocomplete="{if $configured}current-password{else}new-password{/if}" minlength="{$pinMinimumLength}" maxlength="{$pinMaximumLength}" required{if $configured} autofocus{/if}>
                 </label>
                 {if !$configured}
                     <label class="form-group admin-access-field">
@@ -62,6 +62,7 @@
                 {/if}
                 <button class="btn btn-primary admin-access-submit" type="submit">
                     <i class="bx bx-lock-open-alt" aria-hidden="true"></i>
+                    <span class="admin-access-spinner" aria-hidden="true"></span>
                     {if $configured}{$text.adminPinUnlock}{else}{$text.adminPinCreate}{/if}
                 </button>
             </form>

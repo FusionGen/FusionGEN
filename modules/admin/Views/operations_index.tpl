@@ -10,6 +10,62 @@
 {/if}
 
 {if $section === 'dashboard'}
+    <div class="acp-overview{if !$showVisitorGraph} acp-no-chart{/if}">
+        <section class="card acp-intro">
+            <div>
+                <h1>{$sectionTitle}</h1>
+                <p>{$text.activeVisitors}</p>
+                <strong><i aria-hidden="true"></i>{$activeVisitors}</strong>
+            </div>
+            <svg viewBox="0 0 270 170" aria-hidden="true" focusable="false">
+                <defs>
+                    <linearGradient id="sky" x2="0" y2="1">
+                        <stop stop-color="#777aff" stop-opacity=".48"/>
+                        <stop offset="1" stop-color="#6468ff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="roof" x2="1" y2="1">
+                        <stop stop-color="#bcbaff"/><stop offset="1" stop-color="#696cff"/>
+                    </linearGradient>
+                    <g id="spire">
+                        <path d="M-11 0H11V61H-11Z" fill="#7778ce"/>
+                        <path d="M-11 0H0V61H-11Z" fill="#a3a4fc"/>
+                        <path d="M-15 1 0-33 15 1Z" fill="url(#roof)"/>
+                        <path d="M0-33 15 1H0Z" fill="#5354bd"/>
+                        <path d="M-15 1H15L11 7H-11Z" fill="#444598"/>
+                        <path d="M-5 24V15Q-3 10-1 15V24Z" fill="#ffe5a6"/>
+                        <path d="M4 24V15Q6 10 8 15V24Z" fill="#303065"/>
+                    </g>
+                    <path id="pine" d="M0-43 -8-24H-5L-12-11H-7L-15 0H15L7-11H12L5-24H8Z"/>
+                </defs>
+                <circle cx="144" cy="99" r="90" fill="url(#sky)"/>
+                <circle cx="186" cy="60" r="32" fill="#b9c9ff"/>
+                <path fill="#eaeeff" d="m43 70 2-6 2 6 6 2-6 2-2 6-2-6-6-2zm173-41 2-8 2 8 7 2-7 2-2 7-2-7-7-2zM80 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+                <path fill="#535498" d="M0 170 63 98l15 10 30-42 45 60 15-20 21 9 29-34 52 89Z"/>
+                <path fill="#41427e" d="M0 170 58 122l16 5 34-32 48 36 42-24 72 63Z"/>
+                <path stroke="#b8c0ff" stroke-width="2" d="M133 42V8"/>
+                <path fill="#43def0" d="M134 9q13 6 29 1l-9 9 7 6q-15 4-27-1Z"/>
+                <use href="#spire" x="133" y="66"/>
+                <use href="#spire" x="105" y="92"/>
+                <use href="#spire" x="162" y="85"/>
+                <path fill="#6566bf" d="M95 105h78v46H95z"/>
+                <path fill="#9ea5ff" d="M95 105h9v8h8v-8h8v8h9v-8h9v8h8v-8h9v8h8v-8h10v13H95Z"/>
+                <path fill="#272952" d="M119 151v-13q14-25 28 0v13Z"/>
+                <path fill="#414179" d="M18 170l65-30 52 4 43-7 74 33Z"/>
+                <g fill="#343567">
+                    <use href="#pine" x="80" y="149"/><use href="#pine" x="193" y="145"/>
+                    <use href="#pine" x="47" y="162"/><use href="#pine" x="231" y="162"/>
+                </g>
+                <path fill="#7175da" d="m130 144-17 8 18 7-41 11h81l-43-17 11-9Z"/>
+                <path fill="#2b2c40" d="M0 170v-13l53-5 65 18zm149 0 57-19 64 6v13z"/>
+            </svg>
+        </section>
+        {foreach $metrics as $metric}
+            <section class="card acp-stat acp-{$metric.key}">
+                <span class="acp-symbol" aria-hidden="true"><i class="bx {$metric.icon}"></i></span>
+                <h2>{$metric.label}</h2>
+                <strong class="admin-metric">{$metric.value}</strong>
+            </section>
+        {/foreach}
     {if $showVisitorGraph}
         <section class="card admin-visitor-chart mb-3" data-visitor-chart>
             <header class="card-header admin-chart-header">
@@ -52,26 +108,7 @@
             </div>
         </section>
     {/if}
-    <div class="row admin-dashboard-metrics">
-        {foreach $metrics as $metric}
-            <div class="col-sm-6 col-xl-4">
-                <section class="card card-featured-left card-featured-primary admin-card admin-card-structured mb-3">
-                    <div class="card-body">
-                        <div class="widget-summary">
-                            <div class="widget-summary-col">
-                                <div class="summary">
-                                    <h2 class="title">{$metric.label}</h2>
-                                    <div class="info">
-                                        <strong class="amount admin-metric">{$metric.value}</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-        {/foreach}
-    </div>
+        <div class="acp-system">
     <section class="card admin-card admin-card-structured mb-3">
         <header class="card-header">
             <h2 class="card-title">{$text.runtimeInformation}</h2>
@@ -115,6 +152,8 @@
             </div>
         </section>
     {/if}
+        </div>
+    </div>
 {elseif $section === 'logs'}
     <form class="card admin-card admin-search" action="{$baseUrl}" method="get">
         <label class="form-group admin-field">

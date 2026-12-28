@@ -45,7 +45,9 @@ function fixture(responses) {
     const error = new Element();
     const calls = [];
     const navigations = [];
+    const listeners = {};
     const window = {
+        addEventListener(type, handler) { listeners[type] = handler; },
         location: {href: 'http://localhost/admin/access', origin: 'http://localhost', assign: (url) => navigations.push(url)},
         setTimeout: () => 1, clearTimeout: () => {},
         async fetch(url, options) {
@@ -66,7 +68,7 @@ function fixture(responses) {
         HTMLFormElement: Form, HTMLElement: Element, HTMLInputElement: Input, HTMLButtonElement: Button,
         FormData, URL, AbortController,
     });
-    return {form, error, button, csrf, pin, password, calls, navigations,
+    return {form, error, button, csrf, pin, password, calls, navigations, listeners,
         submit: () => form.submitHandler({preventDefault() {}})};
 }
 
@@ -148,6 +150,26 @@ function fixture(responses) {
     resolvePreflight(reply(200, state()));
     await firstSubmit;
     assert.equal(test.calls.length, 2);
+
+    assert.equal(test.button.disabled, true, 'Keep the button locked until the redirect finishes');
+    assert.equal(test.form.attributes['aria-busy'], 'true');
+    await test.submit();
+    assert.equal(test.calls.length, 2, 'A submit during navigation must not reach the server');
+    test.listeners.pageshow({persisted: true});
+    assert.equal(test.button.disabled, false);
+    assert.equal(test.form.attributes['aria-busy'], undefined);
+
+    let finish;
+    test = fixture([reply(200, state()), () => new Promise(resolve => { finish = resolve; })]);
+    const pending = test.submit();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(test.button.disabled, true);
+    await test.submit();
+    assert.equal(test.calls.length, 2);
+    finish(reply(422, {errors: {pin: 'Try again'}}));
+    await pending;
+    assert.equal(test.button.disabled, false);
+    assert.equal(test.error.textContent, 'Try again');
 
     console.log('ACP PIN client contract passed (fresh token, bounded race recovery, errors, identity/session changes, double click).');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

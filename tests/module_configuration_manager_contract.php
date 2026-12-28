@@ -109,6 +109,26 @@ PHP,
         throw new RuntimeException('Declared values must be written to their own config files while preserving unrelated settings.');
     }
 
+    $empty = ['enabled' => '1', 'limit' => '7', 'realms' => '', 'label' => 'Configured'];
+    try {
+        $manager->save('sample', $empty);
+        throw new LogicException('Required list accepted an empty value.');
+    } catch (RuntimeException) {
+        // Required lists must still reject empty input.
+    }
+
+    $metadata = $config . DIRECTORY_SEPARATOR . 'Configuration.php';
+    $source = (string) file_get_contents($metadata);
+    file_put_contents($metadata, str_replace(
+        "'type' => 'integer_list',",
+        "'type' => 'integer_list', 'allow_empty_list' => true,",
+        $source,
+    ));
+    $manager->save('sample', $empty);
+    if ($manager->configuration('sample')['fields'][2]['value'] !== []) {
+        throw new RuntimeException('An optional realm list must round-trip as an empty array.');
+    }
+
     echo "Module configuration manager contract passed.\n";
 } finally {
     foreach (['Configuration.php', 'Settings.php', 'Links.php'] as $file) {

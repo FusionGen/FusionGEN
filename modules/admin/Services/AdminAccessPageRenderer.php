@@ -11,7 +11,6 @@ use FusionGen\Themes\ThemeArea;
 use FusionGen\Themes\ThemeManager;
 use RuntimeException;
 
-/** Renders the ACP PIN gate without initializing the administration shell. */
 final class AdminAccessPageRenderer
 {
     public function __construct(
@@ -47,7 +46,6 @@ final class AdminAccessPageRenderer
                     $assets['vendor/Bootstrap/css/bootstrap.min.css'] ?? null,
                     $assets['vendor/Boxicons/css/boxicons.min.css'] ?? null,
                     $assets['css/theme.css'] ?? null,
-                    $assets['css/skins/default.css'] ?? null,
                     $assets['css/access.css'] ?? null,
                 ], 'is_string')),
             ],
@@ -96,7 +94,6 @@ final class AdminAccessPageRenderer
             'vendor/Bootstrap/css/bootstrap.min.css',
             'vendor/Boxicons/css/boxicons.min.css',
             'css/theme.css',
-            'css/skins/default.css',
             'css/access.css',
             'images/fusiongen.png',
             'images/WoW_icon.svg',

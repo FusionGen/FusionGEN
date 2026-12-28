@@ -50,7 +50,7 @@
         }
 
         const points = chartPoints(panel);
-        const width = Math.max(320, Math.floor(canvas.clientWidth || 800));
+        const width = Math.max(160, Math.floor(canvas.clientWidth || 800));
         const height = 240;
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(width * ratio);
@@ -58,10 +58,12 @@
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
         context.clearRect(0, 0, width, height);
 
-        const padding = { top: 18, right: 18, bottom: 40, left: 48 };
+        const padding = { top: 18, right: 33, bottom: 36, left: 38 };
         const graphWidth = width - padding.left - padding.right;
         const graphHeight = height - padding.top - padding.bottom;
-        const maximum = Math.max(1, ...points.map((point) => point.value));
+        const peak = Math.max(1, ...points.map((point) => point.value));
+        const steps = Math.min(4, peak);
+        const maximum = Math.ceil(peak / steps) * steps;
         const grid = chartColor('--admin-border', '#3a3f47');
         const text = chartColor('--admin-muted', '#a6aab1');
         const accent = chartColor('--admin-accent', '#0088cc');
@@ -70,14 +72,14 @@
         context.fillStyle = text;
         context.font = '12px sans-serif';
         context.lineWidth = 1;
-        for (let step = 0; step <= 4; step += 1) {
-            const y = padding.top + (graphHeight * step / 4);
+        for (let step = 0; step <= steps; step += 1) {
+            const y = padding.top + (graphHeight * step / steps);
             context.beginPath();
             context.moveTo(padding.left, y);
             context.lineTo(width - padding.right, y);
             context.stroke();
             context.fillText(
-                String(Math.round(maximum * (4 - step) / 4)),
+                String(Math.round(maximum * (steps - step) / steps)),
                 6,
                 y + 4,
             );
@@ -96,8 +98,11 @@
         points.forEach((point, index) => context.lineTo(x(index), y(point.value)));
         context.lineTo(x(points.length - 1), height - padding.bottom);
         context.closePath();
-        context.fillStyle = accent;
-        context.globalAlpha = 0.18;
+        const wash = context.createLinearGradient(0, padding.top, 0, height - padding.bottom);
+        wash.addColorStop(0, accent);
+        wash.addColorStop(1, 'transparent');
+        context.fillStyle = wash;
+        context.globalAlpha = 0.45;
         context.fill();
         context.globalAlpha = 1;
 
@@ -113,18 +118,19 @@
         context.lineWidth = 2;
         context.stroke();
 
-        const labelStep = Math.max(1, Math.ceil(points.length / 6));
+        context.textAlign = 'center';
+        const labelStep = Math.max(1, Math.ceil((points.length - 1) / Math.max(1, Math.floor(graphWidth / 76))));
         points.forEach((point, index) => {
             context.beginPath();
             context.arc(x(index), y(point.value), 3, 0, Math.PI * 2);
             context.fillStyle = accent;
             context.fill();
-            if (index % labelStep === 0 || index === points.length - 1) {
+            if (index === points.length - 1 || (index % labelStep === 0 && points.length - 1 - index >= labelStep)) {
                 context.save();
-                context.translate(x(index), height - 10);
-                context.rotate(-0.35);
+                context.translate(x(index), height - 9);
+
                 context.fillStyle = text;
-                context.fillText(point.label, 0, 0);
+                context.fillText(point.label, 0, 0, 64);
                 context.restore();
             }
         });

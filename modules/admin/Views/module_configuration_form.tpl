@@ -162,7 +162,7 @@
                                     inputmode="numeric"
                                     pattern="[0-9]+(\s*,\s*[0-9]+)*"
                                     maxlength="1000"
-                                    required
+                                    {if !$field.allowEmptyList}required{/if}
                                 >
                             {else}
                                 <input

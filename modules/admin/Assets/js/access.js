@@ -11,7 +11,21 @@
     if (!(button instanceof HTMLButtonElement) || !(csrf instanceof HTMLInputElement)) {
         return;
     }
-    let busy = false;
+    let navigating = false;
+    const setBusy = (busy) => {
+        button.disabled = busy;
+        if (busy) {
+            form.setAttribute('aria-busy', 'true');
+        } else {
+            form.removeAttribute('aria-busy');
+        }
+    };
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && navigating) {
+            navigating = false;
+            setBusy(false);
+        }
+    });
     const message = (text) => {
         errorBox.textContent = text;
         errorBox.hidden = text === '';
@@ -29,6 +43,7 @@
         });
         message(text);
         window.location.assign(localUrl(target || form.dataset.restartUrl));
+        navigating = true;
     };
     const request = async (url, options = {}) => {
         const controller = new AbortController();
@@ -75,12 +90,10 @@
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (busy || !form.reportValidity()) {
+        if (button.disabled || !form.reportValidity()) {
             return;
         }
-        busy = true;
-        button.disabled = true;
-        form.setAttribute('aria-busy', 'true');
+        setBusy(true);
         message('');
         try {
             for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -118,9 +131,10 @@
             // Never replay a PIN creation/verification after an ambiguous transport failure.
             message(form.dataset.requestFailed);
         } finally {
-            busy = false;
-            button.disabled = false;
-            form.removeAttribute('aria-busy');
+            // Navigation is asynchronous: keep the form locked until the next document takes over.
+            if (!navigating) {
+                setBusy(false);
+            }
         }
     });
 })();

@@ -73,7 +73,7 @@ if (
     !str_contains($template, 'class="card admin-visitor-chart mb-3"')
     || str_contains($template, 'admin-card-structured admin-visitor-chart')
 ) {
-    throw new RuntimeException('Visitor statistics must retain the visible Porto card surface.');
+    throw new RuntimeException('Visitor statistics must retain the visible dashboard card surface.');
 }
 foreach (['data-visitor-chart-selector', 'panel.hidden', 'addEventListener'] as $expected) {
     if (!str_contains($javascript, $expected)) {

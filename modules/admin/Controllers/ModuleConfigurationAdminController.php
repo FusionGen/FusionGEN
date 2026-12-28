@@ -112,7 +112,7 @@ final class ModuleConfigurationAdminController extends Controller
      */
     private function renderForm(array $configuration, array $errors = []): string
     {
-        $heading = (string) lang('Admin.configurationHeading', [$configuration['name']]);
+        $heading = (string) lang('Admin.configurationHeading', [lang($configuration['name'])]);
         $fields = array_map(function (array $field): array {
             $field['label'] = (string) lang($field['label']);
             $field['help'] = $this->fieldHelp($field);
@@ -199,7 +199,8 @@ final class ModuleConfigurationAdminController extends Controller
             $rule = match ($field['type']) {
                 'boolean' => 'required|in_list[0,1]',
                 'integer' => 'required|integer',
-                'integer_list' => 'required|max_length[1000]|regex_match[/^\s*[0-9]+(?:\s*,\s*[0-9]+)*\s*$/]',
+                'integer_list' => ($field['allowEmptyList'] ? 'permit_empty' : 'required')
+                    . '|max_length[1000]|regex_match[/^\s*[0-9]+(?:\s*,\s*[0-9]+)*\s*$/]',
                 'choice' => 'required|in_list[' . implode(',', array_keys($field['options'])) . ']',
                 'console_command' => 'required|max_length[60]'
                     . '|regex_match[/^\.[a-z]{2,}(?: [a-z]+)*$/D]',

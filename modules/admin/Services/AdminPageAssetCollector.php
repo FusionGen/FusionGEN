@@ -10,7 +10,6 @@ use FusionGen\Themes\ThemeArea;
 use FusionGen\Themes\ThemeManager;
 use RuntimeException;
 
-/** Resolves the active admin theme and all page-specific CSS and JavaScript. */
 final class AdminPageAssetCollector
 {
     public function __construct(
@@ -26,13 +25,10 @@ final class AdminPageAssetCollector
         $themeAssets = $this->themeAssets($theme['slug']);
         $styleUrls = array_values(array_filter([
             $themeAssets['vendor/Bootstrap/css/bootstrap.min.css'] ?? null,
-            $themeAssets['vendor/AnimateCSS/animate.compat.css'] ?? null,
             $themeAssets['vendor/Boxicons/css/boxicons.min.css'] ?? null,
             $themeAssets['vendor/font-awesome/css/font-awesome.min.css'] ?? null,
             $themeAssets['vendor/SweetAlert2/sweetalert2.min.css'] ?? null,
             $themeAssets['css/theme.css'] ?? null,
-            $themeAssets['css/skins/default.css'] ?? null,
-            $themeAssets['css/custom.css'] ?? null,
             $themeAssets['css/admin.css'] ?? null,
         ], 'is_string'));
         $scriptUrls = array_values(array_filter([
@@ -144,15 +140,12 @@ final class AdminPageAssetCollector
         $paths = [
             'vendor/Bootstrap/css/bootstrap.min.css',
             'vendor/Bootstrap/js/bootstrap.bundle.min.js',
-            'vendor/AnimateCSS/animate.compat.css',
             'vendor/Boxicons/css/boxicons.min.css',
             'vendor/font-awesome/css/font-awesome.min.css',
             'vendor/SweetAlert2/sweetalert2.min.css',
             'vendor/SweetAlert2/sweetalert2.min.js',
             'js/csp-style-nonce.js',
             'css/theme.css',
-            'css/skins/default.css',
-            'css/custom.css',
             'css/admin.css',
             'js/admin.js',
             'images/fusiongen.png',

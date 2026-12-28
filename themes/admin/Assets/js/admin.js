@@ -217,6 +217,67 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const finder = document.querySelector('.acp-find input');
+    if (finder && navigation) {
+        const sections = navigation.querySelectorAll('ul.nav-main > li');
+        const filterMenu = () => {
+            const query = finder.value.trim().toLocaleLowerCase();
+            const matches = (item) => item.textContent.toLocaleLowerCase().includes(query);
+            sections.forEach((section) => {
+                const heading = section.querySelector('a');
+                const group = section.querySelector('.admin-section');
+                const all = matches(heading);
+                section.hidden = !all && !matches(section);
+                if (group) {
+                    const open = query ? !section.hidden : section.classList.contains('nav-expanded');
+                    heading.setAttribute('aria-expanded', String(open));
+                    group.hidden = !open;
+                    for (const item of group.children) item.hidden = !all && !matches(item);
+                }
+            });
+            const empty = navigation.querySelector('[data-nav-empty]');
+            if (empty) empty.hidden = Array.from(sections).some(section => !section.hidden);
+            navigation.querySelector('.nano-content').scrollTop = 0;
+        };
+        const revealResults = () => {
+            if (mobile.matches && !root.classList.contains('sidebar-left-opened')) {
+                toggle?.click();
+            } else if (!mobile.matches && root.classList.contains('sidebar-left-collapsed')) {
+                collapse?.click();
+            }
+        };
+        finder.addEventListener('focus', () => {
+            if (finder.value.trim()) revealResults();
+        });
+        finder.addEventListener('input', () => {
+            if (finder.value.trim()) revealResults();
+            filterMenu();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                revealResults();
+                finder.focus();
+                finder.select();
+            }
+            if (event.target !== finder) return;
+            if (event.key === 'Escape') {
+                finder.value = '';
+                filterMenu();
+                finder.blur();
+                if (mobile.matches && root.classList.contains('sidebar-left-opened')) toggle?.click();
+            } else if (event.key === 'Enter' || event.key === 'ArrowDown') {
+                const link = Array.from(navigation.querySelectorAll('a[href]:not([data-admin-nav-toggle])'))
+                    .find((element) => !element.closest('[hidden]'));
+                if (link) {
+                    event.preventDefault();
+                    if (event.key === 'Enter') link.click();
+                    else link.focus();
+                }
+            }
+        });
+    }
+
     document.querySelectorAll('[data-admin-nav-toggle]').forEach((sectionToggle) => {
         if (!(sectionToggle instanceof HTMLAnchorElement)) {
             return;
@@ -230,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         sectionToggle.addEventListener('click', (event) => {
             event.preventDefault();
+            if (!mobile.matches && root.classList.contains('sidebar-left-collapsed')) collapse?.click();
             const open = sectionToggle.getAttribute('aria-expanded') !== 'true';
             section.classList.toggle('nav-expanded', open);
             sectionToggle.setAttribute('aria-expanded', open ? 'true' : 'false');

@@ -77,6 +77,7 @@ final class AdminShellContextBuilder
         $keys = [
             'administration',
             'navigation',
+            'search',
             'openNavigation',
             'closeNavigation',
             'viewWebsite',

@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="fixed dark" lang="{$locale}" data-swal2-theme="dark">
+<html class="fixed dark" data-bs-theme="dark" lang="{$locale}" data-swal2-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,11 +37,11 @@
     <section class="body admin-shell">
         <header class="header admin-topbar">
             <div class="logo-container admin-brand">
-                <a href="{$dashboardUrl}" class="logo">
+                <a href="{$dashboardUrl}" class="logo" aria-label="{$serverName}">
                     {if $logoUrl !== ''}
                         <img src="{$logoUrl}" alt="" width="35" height="35">
                     {/if}
-                    <span class="admin-brand-name">{$serverName}</span>
+                    <span class="admin-brand-name" title="{$serverName}">{$serverName}</span>
                 </a>
                 <button
                     class="admin-menu-toggle toggle-sidebar-left d-md-none"
@@ -57,6 +57,11 @@
             </div>
 
             <div class="header-right admin-account">
+                <label class="acp-find">
+                    <i class="bx bx-search" aria-hidden="true"></i>
+                    <input type="search" autocomplete="off" placeholder="{$text.search}" aria-label="{$text.search}" aria-controls="menu">
+                    <kbd>Ctrl K</kbd>
+                </label>
                 <a class="admin-site-link" href="{$homeUrl}" title="{$text.viewWebsite}">
                     <i class="bx bx-world" aria-hidden="true"></i>
                     <span class="sr-only">{$text.viewWebsite}</span>
@@ -72,13 +77,13 @@
                         data-admin-account-toggle
                     >
                         <span class="profile-picture admin-profile-picture" aria-hidden="true">
-                            <i class="bx bx-user-circle"></i>
+                            <i class="bx bx-user"></i>
                         </span>
                         <span class="profile-info">
                             <span class="name">{$accountName}</span>
                             <span class="admin-account-position">{$text.administration}</span>
                         </span>
-                        <i class="fa custom-caret" aria-hidden="true"></i>
+                        <i class="bx bx-chevron-down custom-caret" aria-hidden="true"></i>
                     </button>
 
                     <div class="dropdown-menu admin-user-menu" id="admin-user-menu" hidden>
@@ -116,7 +121,7 @@
                         data-open-label="{$text.openNavigation}"
                         data-close-label="{$text.closeNavigation}"
                     >
-                        <i class="bx bx-menu" aria-hidden="true"></i>
+                        <i class="bx bx-chevron-left" aria-hidden="true"></i>
                         <span class="sr-only">{$text.closeNavigation}</span>
                     </button>
                 </div>
@@ -130,6 +135,7 @@
                                         <li class="{if $section.active}nav-active {/if}admin-nav-direct">
                                             <a
                                                 href="{$section.links[0].url}"
+                                                aria-label="{$section.label}"
                                                 class="nav-link"
                                                 {if $section.active}aria-current="page"{/if}
                                             >
@@ -141,6 +147,7 @@
                                         <li class="nav-parent {if $section.active}nav-expanded nav-active{/if} admin-nav-section">
                                             <a
                                                 class="nav-link admin-nav-heading"
+                                                aria-label="{$section.label}"
                                                 href="#{$section.id}"
                                                 aria-controls="{$section.id}"
                                                 aria-expanded="{if $section.active}true{else}false{/if}"
@@ -170,6 +177,7 @@
                                     {/if}
                                 {/foreach}
                             </ul>
+                            <p class="text-muted text-center my-3" data-nav-empty hidden role="status">{$text.search}: 0</p>
                         </nav>
                     </div>
                 </div>

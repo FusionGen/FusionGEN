@@ -44,7 +44,7 @@ foreach (['available(string $locale', 'ThemeArea $area', "\$installedTheme['area
 if (($adminTheme['area'] ?? null) !== 'admin' || ($defaultTheme['area'] ?? null) !== 'frontend') {
     throw new RuntimeException('Frontend and administration themes require separate explicit areas.');
 }
-foreach (['ThemeArea::Admin', "\$assets->themePath . DIRECTORY_SEPARATOR . 'Views'", "'css/theme.css'", "'css/skins/default.css'"] as $expected) {
+foreach (['ThemeArea::Admin', "\$assets->themePath . DIRECTORY_SEPARATOR . 'Views'", "'css/theme.css'"] as $expected) {
     if (!str_contains($adminRenderer, $expected)) {
         throw new RuntimeException('The Admin renderer does not use the dedicated admin theme: ' . $expected);
     }
@@ -83,8 +83,6 @@ foreach ([
     'vendor/Boxicons/fonts/boxicons.woff2',
     'vendor/Boxicons/LICENSE',
     'css/theme.css',
-    'css/skins/default.css',
-    'css/custom.css',
     'css/admin.css',
     'css/access.css',
     'js/admin.js',
@@ -95,7 +93,8 @@ foreach ([
     }
 }
 if (
-    !str_contains((string) file_get_contents(__DIR__ . '/../themes/admin/Assets/css/theme.css'), 'Theme Base')
+    !str_contains((string) file_get_contents(__DIR__ . '/../themes/admin/Assets/css/theme.css'), '--admin-bg:')
+    || !str_contains((string) file_get_contents(__DIR__ . '/../themes/admin/Assets/css/theme.css'), 'color-scheme: dark;')
     || is_dir(__DIR__ . '/../themes/admin/Assets/node_modules')
     || is_dir(__DIR__ . '/../themes/admin/Assets/css/sass')
 ) {
@@ -123,41 +122,48 @@ foreach ([
     }
 }
 
-foreach (['.header .admin-brand .logo {', '.header .admin-account .userbox {',
-    '.header .logo-container.admin-brand {', '.header .header-right.admin-account {'] as $headerSelector) {
-    if (!str_contains($adminStyles, $headerSelector)) {
-        throw new RuntimeException('Admin header must override legacy logo/account positioning at mobile breakpoints: ' . $headerSelector);
-    }
-}
-
-if (!preg_match('/\.header \.logo-container\s*\{[^}]*float:\s*left/s', $adminStyles)
-    || !str_contains($adminStyles, 'margin: 3px 17px 0 0;')
-    || !str_contains($adminStyles, 'margin: 16px 0 0 12px;')
-    || !str_contains($adminStyles, '.header .admin-account .admin-profile-picture {')) {
-    throw new RuntimeException('Admin header must retain Porto desktop alignment and mobile account spacing.');
-}
-
+// The new shell has no legacy floating account offsets or hard-coded header height.
 foreach ([
-    '.header .admin-menu-toggle {',
-    '.header .admin-menu-toggle i {',
-    'justify-content: center;',
-    'transition: transform 250ms ease-out;',
-    'transform: translateX(-100%);',
-    'html.fixed.sidebar-left-opened .admin-sidebar {',
-    'transform: translateX(0);',
+    '.admin-sidebar',
+    '.admin-workspace',
+    '.admin-topbar',
+    '.admin-menu-toggle',
+    'translateX(-100%)',
+    'sidebar-left-opened .admin-sidebar',
+    'translateX(0)',
     'prefers-reduced-motion: reduce',
-    'top: 110px;',
-    'max-width: min(16rem, calc(100vw - 90px));',
+    'sidebar-left-collapsed',
+    '.acp-overview',
+    '.acp-stat',
+    '.admin-section[hidden]',
 ] as $expected) {
     if (!str_contains($adminStyles, $expected)) {
-        throw new RuntimeException('Admin mobile navigation must center its icon and slide without Modernizr: ' . $expected);
+        throw new RuntimeException('Missing responsive administration styles: ' . $expected);
     }
 }
-if (!preg_match('/\.userbox > \.admin-userbox-toggle\s*\{[^}]*display:\s*inline-block/s', $adminStyles)
-    || !str_contains($adminLayout, 'class="fa custom-caret"')
-    || !str_contains($adminJavascript, "navigation.querySelectorAll('a:not([data-admin-nav-toggle])')")
-    || !str_contains($adminJavascript, "toggle.setAttribute('aria-label'")) {
-    throw new RuntimeException('Admin account layout must preserve Porto inline alignment and accurate navigation labels.');
+
+foreach (['aria-current="page"', 'data-admin-nav-toggle', 'aria-controls="menu"', 'type="search"', 'data-admin-account-toggle'] as $expected) {
+    if (!str_contains($adminLayout, $expected)) {
+        throw new RuntimeException('Missing accessible admin control: ' . $expected);
+    }
+}
+
+foreach (["toggle.setAttribute('aria-label'", "finder.addEventListener('input'", "heading.setAttribute('aria-expanded'", 'closeMobileNavigation'] as $expected) {
+    if (!str_contains($adminJavascript, $expected)) {
+        throw new RuntimeException('Admin navigation behaviour missing: ' . $expected);
+    }
+}
+
+foreach (['css/custom.css', 'css/skins/default.css', 'vendor/AnimateCSS/animate.compat.css', 'images/noisy_net.png'] as $unused) {
+    if (str_contains($adminRenderer, $unused) || is_file(__DIR__ . '/../themes/admin/Assets/' . $unused)) {
+        throw new RuntimeException('Unexpected obsolete Admin asset: ' . $unused);
+    }
+}
+
+$icons = (string) file_get_contents(__DIR__ . '/../themes/admin/Assets/vendor/Boxicons/css/boxicons.min.css');
+preg_match_all('~url\\(([^)]+)\\)~', $icons, $sources);
+if ($sources[1] !== ['../fonts/boxicons.woff2']) {
+    throw new RuntimeException('The admin icon stylesheet must only reference the shipped WOFF2 font.');
 }
 
 echo "Admin theme contract passed.\n";

@@ -47,8 +47,24 @@ final class OperationsAdminController extends Controller
     public function dashboard(): string
     {
         $metrics = [];
-        foreach ($this->operations->dashboard() as $key => $value) {
-            $metrics[] = ['label' => $this->text($key), 'value' => $value];
+        $statistics = $this->operations->dashboard();
+        $activeVisitors = $statistics['activeVisitors'];
+        unset($statistics['activeVisitors']);
+        foreach ($statistics as $key => $value) {
+            $metrics[] = [
+                'key' => $key,
+                'label' => $this->text($key),
+                'value' => $value,
+                'icon' => match ($key) {
+                    'viewsToday' => 'bx-show',
+                    'viewsMonth' => 'bx-bar-chart-alt-2',
+                    'signupsToday' => 'bx-user-plus',
+                    'signupsMonth' => 'bx-group',
+                    'incomeMonth' => 'bx-wallet',
+                    'votesMonth' => 'bx-upvote',
+                    default => 'bx-line-chart',
+                },
+            ];
         }
 
         $showVisitorGraph = !config(Site::class)->disableVisitorGraph;
@@ -59,6 +75,7 @@ final class OperationsAdminController extends Controller
 
         return $this->render('dashboard', [
             'metrics' => $metrics,
+            'activeVisitors' => $activeVisitors,
             'runtimeInformation' => $this->runtimeInformation($runtimeInformation),
             'showVisitorGraph' => $showVisitorGraph,
             'visitorGraph' => $showVisitorGraph ? $this->operations->visitorGraph() : [],

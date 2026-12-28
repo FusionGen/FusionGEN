@@ -21,6 +21,7 @@ use RuntimeException;
  *     keyMin: int|null,
  *     keyMax: int|null,
  *     requiredKeys: list<int>,
+ *     allowEmptyList: bool,
  *     allowedHosts: list<string>
  * }
  * @phpstan-type ConfigurationDefinition array{
@@ -34,6 +35,7 @@ use RuntimeException;
  *     keyMin: int|null,
  *     keyMax: int|null,
  *     requiredKeys: list<int>,
+ *     allowEmptyList: bool,
  *     allowedHosts: list<string>
  * }
  */
@@ -66,6 +68,7 @@ final class ModuleConfigurationManager
             $fields[] = [
                 'name' => $name,
                 'type' => $definition['type'],
+                'allowEmptyList' => $definition['allowEmptyList'],
                 'label' => $definition['label'],
                 'help' => $definition['help'],
                 'value' => $this->normalize(
@@ -150,6 +153,10 @@ final class ModuleConfigurationManager
                 );
             }
             $type = $definition['type'] ?? null;
+            $allowEmptyList = $definition['allow_empty_list'] ?? false;
+            if (!is_bool($allowEmptyList) || ($allowEmptyList && $type !== 'integer_list')) {
+                throw new RuntimeException('Only integer lists can permit an empty list.');
+            }
             $label = $definition['label'] ?? null;
             $help = $definition['help'] ?? null;
             $choiceProvider = $definition['choice_provider'] ?? null;
@@ -252,6 +259,7 @@ final class ModuleConfigurationManager
                 'keyMin',
                 'keyMax',
                 'requiredKeys',
+                'allowEmptyList',
                 'allowedHosts',
             );
         }
@@ -284,7 +292,7 @@ final class ModuleConfigurationManager
         return match ($definition['type']) {
             'boolean' => $this->boolean($value),
             'integer' => $this->integer($value, $definition['min'], $definition['max']),
-            'integer_list' => $this->integerList($value, $definition['min'], $definition['max']),
+            'integer_list' => $this->integerList($value, $definition['min'], $definition['max'], $definition['allowEmptyList']),
             'string' => $this->string($value, $definition['min'], $definition['max']),
             'localized_string' => $this->localizedString($value, $definition['min'], $definition['max']),
             'choice' => $this->choice($value, $choiceOptions),
@@ -342,8 +350,12 @@ final class ModuleConfigurationManager
         bool|int|string|array $value,
         ?int $min,
         ?int $max,
+        bool $allowEmptyList,
     ): array
     {
+        if ($allowEmptyList && ($value === [] || $value === '')) {
+            return [];
+        }
         $values = is_array($value) ? $value : explode(',', (string) $value);
         if ($values === [] || count($values) > 100) {
             throw new RuntimeException('The module configuration integer list has an invalid size.');
