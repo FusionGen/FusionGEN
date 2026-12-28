@@ -32,10 +32,10 @@ class Language
         // Load default language
         $this->defaultLanguage = $this->CI->config->item('language');
 
-        if (!is_dir("application/language/" . $this->defaultLanguage)) {
+        if (!is_dir(APPPATH . "language/" . $this->defaultLanguage)) {
             $this->defaultLanguage = "english";
 
-            if (!is_dir("application/language/" . $this->defaultLanguage)) {
+            if (!is_dir(APPPATH . "language/" . $this->defaultLanguage)) {
                 show_error("The actual default language <b>" . $this->CI->config->item('language') . "</b> does not exist, and neither does English. Please install at least one language.");
             }
         }
@@ -88,7 +88,7 @@ class Language
     {
         return is_string($language)
             && preg_match('/^[A-Za-z0-9_-]+$/', $language) === 1
-            && is_dir("application/language/" . $language);
+            && is_dir(APPPATH . "language/" . $language);
     }
 
     /**
@@ -244,15 +244,15 @@ class Language
         }
 
         // Look in the shared directory
-        if (file_exists("application/language/" . $language . "/" . $file . ".php")) {
-            $path = "application/language/" . $language . "/" . $file . ".php";
+        if (file_exists(APPPATH . "language/" . $language . "/" . $file . ".php")) {
+            $path = APPPATH . "language/" . $language . "/" . $file . ".php";
         }
 
         // Look in the module directory
-        elseif (is_dir("application/modules/" . $this->CI->template->module_name . "/language/")
-            && is_dir("application/modules/" . $this->CI->template->module_name . "/language/" . $language)
-            && file_exists("application/modules/" . $this->CI->template->module_name . "/language/" . $language . "/" . $file . ".php")) {
-            $path = "application/modules/" . $this->CI->template->module_name . "/language/" . $language . "/" . $file . ".php";
+        elseif (is_dir(APPPATH . "modules/" . $this->CI->template->module_name . "/language/")
+            && is_dir(APPPATH . "modules/" . $this->CI->template->module_name . "/language/" . $language)
+            && file_exists(APPPATH . "modules/" . $this->CI->template->module_name . "/language/" . $language . "/" . $file . ".php")) {
+            $path = APPPATH . "modules/" . $this->CI->template->module_name . "/language/" . $language . "/" . $file . ".php";
         }
 
         // No language file was found, and this is the default language
@@ -283,11 +283,11 @@ class Language
     {
         $languages = [];
 
-        $results = glob("application/language/*/");
+		$results = glob(APPPATH . 'language/' . '*/');
 
         foreach ($results as $file) {
             if (is_dir($file)) {
-                $language = preg_replace("/(application\/language\/)|\//", "", $file);
+                $language = basename($file);
                 $abbreviation = $this->getAbbreviationByLanguage($language);
                 $languages[$abbreviation] = $language;
             }

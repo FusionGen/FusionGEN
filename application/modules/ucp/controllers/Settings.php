@@ -146,7 +146,7 @@ class Settings extends MX_Controller
             // Handle language if enabled
             if ($this->config->item('show_language_chooser')) {
                 $language = $this->input->post('language');
-                if (!is_dir("application/language/" . $language)) {
+                if (!is_dir(APPPATH . "language/" . $language)) {
                     die (json_encode([
                         'status' => 'error',
                         'errors' => [

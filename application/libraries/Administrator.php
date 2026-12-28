@@ -25,7 +25,7 @@ class Administrator
     public function __construct()
     {
         $this->CI = &get_instance();
-        $this->theme_path = "application/themes/admin/";
+        $this->theme_path = APPPATH . "themes/admin/";
         $this->menu = [];
 
         if (!$this->CI->user->isStaff()) {
@@ -91,7 +91,7 @@ class Administrator
     public function loadModules()
     {
         if (empty($this->modules)) {
-            foreach (glob("application/modules/*") as $file) {
+            foreach (glob(APPPATH . "modules/*") as $file) {
                 if (is_dir($file)) {
                     $name = $this->getModuleName($file);
 
@@ -148,7 +148,7 @@ class Administrator
      */
     public function hasConfigs($moduleName)
     {
-        if (file_exists("application/modules/" . $moduleName . "/config")) {
+        if (file_exists(APPPATH . "modules/" . $moduleName . "/config")) {
             return true;
         } else {
             return false;
