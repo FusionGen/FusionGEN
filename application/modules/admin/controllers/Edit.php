@@ -26,7 +26,7 @@ class Edit extends MX_Controller
     public function index($module = false)
     {
         // Make sure the module exists and has configs
-        if (!$module || !file_exists("application/modules/" . $module . "/") || !$this->administrator->hasConfigs($module)) {
+        if (!$module || !file_exists(APPPATH . "modules/" . $module . "/") || !$this->administrator->hasConfigs($module)) {
             die();
         }
 
@@ -59,7 +59,7 @@ class Edit extends MX_Controller
      */
     private function loadModule()
     {
-        $this->manifest = @file_get_contents("application/modules/" . $this->module . "/manifest.json");
+        $this->manifest = @file_get_contents(APPPATH . "modules/" . $this->module . "/manifest.json");
 
         if (!$this->manifest) {
             show_error("The module <b>" . $this->module . "</b> is missing manifest.json");
@@ -78,7 +78,7 @@ class Edit extends MX_Controller
      */
     private function loadConfigs()
     {
-        foreach (glob("application/modules/" . $this->module . "/config/*") as $file) {
+        foreach (glob(APPPATH . "modules/" . $this->module . "/config/*") as $file) {
             $this->getConfig($file);
         }
     }
@@ -102,7 +102,7 @@ class Edit extends MX_Controller
      */
     private function getConfigName($path = "")
     {
-        return preg_replace("/application\/modules\/" . $this->module . "\/config\/([A-Za-z0-9_-]*)\.php/", "$1", $path);
+        return basename($path, '.php');
     }
 
     public function save($module = false, $name = false)
@@ -134,7 +134,7 @@ class Edit extends MX_Controller
             $source = $this->input->post("source");
 
             if ($source) {
-                $filePath = "application/modules/" . $module . "/config/" . $name . ".php";
+                $filePath = APPPATH . "modules/" . $module . "/config/" . $name . ".php";
 
                 // Clean up encoded opening PHP tags if present
                 $source = preg_replace('/^&lt;/', '<', $source);
@@ -151,7 +151,7 @@ class Edit extends MX_Controller
 
     private function configExists($module, $file)
     {
-        if (file_exists("application/modules/" . $module . "/config/" . $file . ".php")) {
+        if (file_exists(APPPATH . "modules/" . $module . "/config/" . $file . ".php")) {
             return true;
         } else {
             return false;

@@ -38,19 +38,19 @@ class Theme extends MX_Controller
 
     private function getThemes()
     {
-        $themes = glob("application/themes/*");
+        $themes = glob(APPPATH . "themes/*");
         $themesArr = [];
 
         foreach ($themes as $key => $value) {
-            $value = preg_replace("/application\/themes\/([A-Za-z_-]*)/", "$1", $value);
+            $value = basename($value);
 
             //Check if folder
-            if (!is_dir("application/themes/" . $value)) {
+            if (!is_dir(APPPATH . "themes/" . $value)) {
                 continue;
             }
 
-            if (file_exists("application/themes/" . $value . "/manifest.json")) {
-                $manifest = json_decode(file_get_contents("application/themes/" . $value . "/manifest.json"), true);
+            if (file_exists(APPPATH . "themes/" . $value . "/manifest.json")) {
+                $manifest = json_decode(file_get_contents(APPPATH . "themes/" . $value . "/manifest.json"), true);
                 $manifest['folderName'] = $value;
 
                 array_push($themesArr, $manifest);

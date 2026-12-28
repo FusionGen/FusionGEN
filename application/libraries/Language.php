@@ -283,7 +283,7 @@ class Language
     {
         $languages = [];
 
-		$results = glob(APPPATH . 'language/' . '*/');
+        $results = glob(APPPATH . 'language/' . '*/');
 
         foreach ($results as $file) {
             if (is_dir($file)) {

@@ -98,7 +98,7 @@ class Realmmanager extends MX_Controller
             die('Port must be a number');
         }
 
-        if (!file_exists("application/emulators/" . $data['emulator'] . ".php")) {
+        if (!file_exists(APPPATH . "emulators/" . $data['emulator'] . ".php")) {
             die('Invalid emulator');
         }
 
@@ -156,7 +156,7 @@ class Realmmanager extends MX_Controller
             die('Console port must be a number');
         }
 
-        if (!file_exists("application/emulators/" . $data['emulator'] . ".php")) {
+        if (!file_exists(APPPATH . "emulators/" . $data['emulator'] . ".php")) {
             die('Invalid emulator');
         }
 
