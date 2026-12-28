@@ -22,7 +22,7 @@
     "ext-zip": "*",
     "ext-gmp": "*",
     "ext-gd": "*",
-    "smarty/smarty": "^5.9.1",
+    "smarty/smarty": "^5.9.5",
     "chillerlan/php-qrcode": "^6.0",
     "ezyang/htmlpurifier": "^4.19",
     "matthiasmullie/minify": "^1.3"

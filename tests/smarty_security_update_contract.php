@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 $check = static function (bool $ok, string $message): void { if (!$ok) throw new RuntimeException($message); };
-$check(version_compare(Smarty\Smarty::SMARTY_VERSION, '5.9.1', '>='), 'Smarty security fixes require at least 5.9.1.');
+$check(version_compare(Smarty\Smarty::SMARTY_VERSION, '5.9.5', '>='), 'Smarty security fixes require at least 5.9.5.');
 $lock = json_decode(file_get_contents(__DIR__ . '/../composer.lock'), true, flags: JSON_THROW_ON_ERROR);
 $lockedSmarty = array_values(array_filter($lock['packages'], static fn ($package) => $package['name'] === 'smarty/smarty'))[0];
 $check(ltrim($lockedSmarty['version'], 'v') === Smarty\Smarty::SMARTY_VERSION, 'Bundled Smarty and lock file differ.');
