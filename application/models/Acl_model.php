@@ -14,7 +14,7 @@ class Acl_model extends CI_Model
     {
         parent::__construct();
 
-        if (file_exists("application/config/owner.php")) {
+        if (file_exists(APPPATH . "config/owner.php")) {
             $this->load->config('owner');
             $group = $this->config->item('default_owner_group');
             $id = $this->user->getId($this->config->item('owner'));
@@ -25,7 +25,7 @@ class Acl_model extends CI_Model
 
             $this->assignGroupToUser($group, $id);
 
-            unlink("application/config/owner.php");
+            unlink(APPPATH . "config/owner.php");
         }
     }
 
@@ -285,7 +285,7 @@ class Acl_model extends CI_Model
             $accountId = $this->user->getId();
         }
 
-        $this->db->select("ag.id, ag.name, ag.color, ag.color");
+        $this->db->select("ag.id, ag.name, ag.color, ag.description");
         $this->db->where("aag.account_id", $accountId);
         $this->db->where("aag.group_id = ag.id");
         $this->db->order_by("ag.id", "DESC");

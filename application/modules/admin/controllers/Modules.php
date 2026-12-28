@@ -62,7 +62,7 @@ class Modules extends MX_Controller
     {
         requirePermission("editModuleConfigs");
 
-        $filePath = "application/modules/" . $moduleName . "/manifest.json";
+        $filePath = APPPATH . "modules/" . $moduleName . "/manifest.json";
         $manifest = json_decode(file_get_contents($filePath), true);
 
         // Replace the setting with the newValue
@@ -112,7 +112,7 @@ class Modules extends MX_Controller
                     $res = $zip->open($config['upload_path'] . "/" . $filename);
                     if ($res === true) {
                         // Extract file
-                        $zip->extractTo(FCPATH . 'application/modules/');
+                        $zip->extractTo(APPPATH . 'modules/');
                         $zip->close();
                         if (!unlink($config['upload_path'] . "/" . $filename)) {
                             die(json_encode(['status' => 'error', 'message' => 'Failed to delete uploaded zip file, but extraction worked']));

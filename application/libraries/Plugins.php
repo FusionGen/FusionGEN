@@ -25,11 +25,11 @@ class Plugins
         $this->module_name = $this->CI->router->fetch_module();
 
         // Do plugins even exist for this module?
-        if (is_dir('application/modules/' . $this->module_name . '/plugins')) {
+        if (is_dir(APPPATH . 'modules/' . $this->module_name . '/plugins')) {
             // Load our plugin class
-            require_once('Plugin.php');
+            require_once(APPPATH . 'libraries/Plugin.php');
 
-            $files = preg_grep('/.+_config.php$/', glob('application/modules/' . $this->module_name . '/plugins/*.php'), PREG_GREP_INVERT);
+            $files = preg_grep('/.+_config.php$/', glob(APPPATH . 'modules/' . $this->module_name . '/plugins/*.php'), PREG_GREP_INVERT);
             foreach ($files as $file) {
                 $pinfo = pathinfo($file, PATHINFO_FILENAME);
                 include_once($file);
@@ -46,7 +46,7 @@ class Plugins
      */
     private function getConfig($filename)
     {
-        $filename = 'application/modules/' . $this->module_name . '/plugins/' . $filename . '_config.php';
+        $filename = APPPATH . 'modules/' . $this->module_name . '/plugins/' . $filename . '_config.php';
         if (!file_exists($filename)) {
             return null;
         }
