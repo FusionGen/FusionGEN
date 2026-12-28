@@ -29,12 +29,12 @@ class Cache
     private function createFolders()
     {
         $directories = [
-            'application/cache',
-            'application/cache/data',
-            'application/cache/data/items',
-            'application/cache/data/spells',
-            'application/cache/data/search',
-            'application/cache/templates'
+            APPPATH . 'cache',
+            APPPATH . 'cache/data',
+            APPPATH . 'cache/data/items',
+            APPPATH . 'cache/data/spells',
+            APPPATH . 'cache/data/search',
+            APPPATH . 'cache/templates'
         ];
 
         foreach ($directories as $dir) {
@@ -72,12 +72,12 @@ class Cache
             return $this->runtimeCache[$name];
         } else {
             // Format file name
-            $fileName = "application/cache/data/" . $name . ".cache";
+            $fileName = APPPATH . "cache/data/" . $name . ".cache";
 
             // Cache exists
             if (file_exists($fileName)) {
                 // Load the cache
-                $content = file_get_contents("application/cache/data/" . $name . ".cache");
+                $content = file_get_contents($fileName);
 
                 // Decode the JSON data
                 $data = json_decode($content, true);
@@ -129,7 +129,7 @@ class Cache
         $json = json_encode($cache);
 
         // Construct the file name
-        $fileName = "application/cache/data/" . $name . ".cache";
+        $fileName = APPPATH . "cache/data/" . $name . ".cache";
 
         // Open the file and write the data
         file_put_contents($fileName, $json);
@@ -142,12 +142,12 @@ class Cache
      */
     public function delete($name)
     {
-        $matches = glob("application/cache/data/" . $name);
+        $matches = glob(APPPATH . "cache/data/" . $name);
 
         if ($matches) {
             foreach ($matches as $file) {
                 if (is_dir($file)) {
-                    $this->delete(preg_replace("/application\/cache\/data\//", "", $file) . "/*");
+                    $this->delete(substr($file, strlen(APPPATH . "cache/data/")) . '/*');
                 } else {
                     unlink($file);
                 }
@@ -173,17 +173,17 @@ class Cache
     public function hasExpired($name, $matchRegex = false)
     {
         if (preg_match("/\*/", $name)) {
-            $matches = glob("application/cache/data/" . $name);
+            $matches = glob(APPPATH . "cache/data/" . $name);
 
-            if (count($matches) && is_array($matches)) {
+            if (!empty($matches)) {
                 if ($matchRegex) {
                     foreach ($matches as $file) {
                         if (preg_match($matchRegex, $file)) {
-                            $name = preg_replace("/application\/cache\/data\/([A-Za-z0-9_-]*)\.cache/", "$1", $file);
+                            $name = basename($file, '.cache');
                         }
                     }
                 } else {
-                    $name = preg_replace("/application\/cache\/data\/([A-Za-z0-9_-]*)\.cache/", "$1", $matches[0]);
+                    $name = basename($matches[0], '.cache');
                 }
             } else {
                 return true;
