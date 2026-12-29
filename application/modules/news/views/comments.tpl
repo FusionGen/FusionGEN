@@ -22,7 +22,7 @@
 
 				<div class="divider"></div>
 
-				<p>{word_wrap($comment.content, 30)}</p>
+				<p>{$comment.content}</p>
 
 			</div>
 		</div>

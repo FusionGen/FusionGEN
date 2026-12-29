@@ -23,7 +23,7 @@ class Comments_model extends CI_Model
                 }
                 //Format the comments we have to enable xss protection :D
                 else {
-                    $result[$key]['content'] = $this->template->format($result[$key]['content']);
+                    $result[$key]['content'] = $this->template->format($result[$key]['content'], true, true, false);
                 }
             }
 

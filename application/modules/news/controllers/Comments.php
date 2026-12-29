@@ -102,7 +102,7 @@ class Comments extends MX_Controller
                 $comment_arr['profile'] = $this->template->page_url . "profile/" . $comment_arr['author_id'];
                 $comment_arr['avatar'] = $this->user->getAvatar($comment_arr['author_id'], "small");
                 $comment_arr['author'] = $this->user->getNickname($comment_arr['author_id']);
-                $comment_arr['content'] = $this->template->format($message, true, true, 45);
+                $comment_arr['content'] = $this->template->format($message, true, true, false);
                 $comment_arr['url'] = $this->template->page_url;
                 $comment_arr['is_gm'] = $comment['is_gm'];
 
