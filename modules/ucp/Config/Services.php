@@ -16,6 +16,7 @@ use Modules\Ucp\Infrastructure\UcpAccountRepository;
 use Modules\Ucp\Infrastructure\UcpCharacterReader;
 use Modules\Ucp\Infrastructure\UcpConfiguration;
 use Modules\Ucp\Infrastructure\UcpNavigationRepository;
+use Modules\Ucp\Infrastructure\SecurityEmailPreferences;
 use Modules\Ucp\Infrastructure\SecurityNotificationThrottle;
 use Modules\Ucp\Services\AccountDataExportService;
 use Modules\Ucp\Services\AccountErasureService;
@@ -49,6 +50,7 @@ final class Services
 
         /** @var array<string, mixed> $settings */
         $settings = require __DIR__ . DIRECTORY_SEPARATOR . 'Settings.php';
+        $settings['security_emails'] = require __DIR__ . '/SecurityEmails.php';
         $configuration = new UcpConfiguration($settings);
         if ($getShared) {
             self::$configuration = $configuration;
@@ -267,6 +269,11 @@ final class Services
         return $manager;
     }
 
+    public static function securityEmailPreferences(): SecurityEmailPreferences
+    {
+        return new SecurityEmailPreferences(Database::connect(), self::configuration());
+    }
+
     public static function securityNotifications(
         bool $getShared = true,
     ): SecurityNotificationService {
@@ -290,6 +297,7 @@ final class Services
                 && config(Site::class)->hasSmtp
                 && config(MailSettings::class)->sender !== '',
             site_url('ucp/security'),
+            self::securityEmailPreferences(),
         );
         if ($getShared) {
             self::$securityNotifications = $service;

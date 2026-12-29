@@ -7742,6 +7742,17 @@ CREATE TABLE `fg_mail_queue` (
 ) ENGINE=InnoDB DEFAULT CHARSET=ascii COLLATE=ascii_bin ROW_FORMAT=Dynamic;
 
 -- ----------------------------
+-- Table structure for fg_security_email_preferences
+-- ----------------------------
+DROP TABLE IF EXISTS `fg_security_email_preferences`;
+CREATE TABLE `fg_security_email_preferences` (
+  `realm_id` int unsigned NOT NULL,
+  `account_id` bigint unsigned NOT NULL,
+  `disabled_events` text NOT NULL,
+  PRIMARY KEY (`realm_id`, `account_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=ascii COLLATE=ascii_bin;
+
+-- ----------------------------
 -- Table structure for fg_security_notification_throttles
 -- ----------------------------
 DROP TABLE IF EXISTS `fg_security_notification_throttles`;

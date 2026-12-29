@@ -69,6 +69,11 @@ final class Routes implements ModuleRouteProvider
             'Modules\\Ucp\\Controllers\\SecurityController::index',
             $settings + ['as' => 'ucp.security'],
         );
+        $routes->post(
+            'ucp/security/emails',
+            'Modules\\Ucp\\Controllers\\SecurityController::saveEmails',
+            $sensitiveSecurity + ['as' => 'ucp.security.emails'],
+        );
         $routes->get(
             'ucp/security/totp-qr',
             'Modules\\Ucp\\Controllers\\SecurityController::totpQrCode',

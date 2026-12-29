@@ -151,6 +151,30 @@
                 </form>
             {/if}
 
+            {if $emailOptions}
+                <section class="ucp-security-section" id="security-emails">
+                    <h2>{$text.securityEmails}</h2>
+                    <p>{$text.securityEmailsHelp}</p>
+                    <form action="{$emailSettingsUrl}" method="post">
+                        <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
+                        <div class="ucp-email-options">
+                            {foreach $emailOptions as $option}
+                                <label>
+                                    <input type="hidden" name="emails[{$option.key}]" value="0">
+                                    <input type="checkbox" name="emails[{$option.key}]" value="1"{if $option.checked} checked{/if}>
+                                    <span>{$option.label}</span>
+                                </label>
+                            {/foreach}
+                        </div>
+                        <p><label>{$text.currentPassword}<input name="current_password" type="password" maxlength="{$passwordMaximumLength}" autocomplete="current-password" required></label></p>
+                        {if $enabled}
+                            <p><label>{$text.totpCode}<input name="totp_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{literal}{6}{/literal}" maxlength="6" required></label></p>
+                        {/if}
+                        <button type="submit">{$text.save}</button>
+                    </form>
+                </section>
+            {/if}
+
             <section class="ucp-security-section">
                 <h2>{$text.activeSessions}</h2>
                 <p>{$text.activeSessionsDescription}</p>

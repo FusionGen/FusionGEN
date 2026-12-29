@@ -23,6 +23,15 @@ final class UcpConfiguration
             );
         }
         $this->securityEmailNotifications = $securityEmailNotifications;
+        $rules = $settings['security_emails'] ?? [];
+        $enabled = [];
+        foreach ($rules as $name => $value) {
+            if (!is_bool($value)) {
+                throw new RuntimeException('Each security email setting must be a boolean.');
+            }
+            $enabled[$name] = $value;
+        }
+        $this->securityEmails = $enabled;
         $notificationCooldown = $settings['suspicious_attempt_notification_cooldown'] ?? 3600;
         if (!is_int($notificationCooldown) || $notificationCooldown < 900 || $notificationCooldown > 86400) {
             throw new RuntimeException(
@@ -34,5 +43,15 @@ final class UcpConfiguration
 
     public readonly bool $showLanguageChooser;
     public readonly bool $securityEmailNotifications;
+
+    /** @var array<string, bool> */
+    private readonly array $securityEmails;
+
+    public function allowsSecurityEmail(SecurityNotificationEvent $event): bool
+    {
+        return $this->securityEmailNotifications
+            && ($this->securityEmails['security_email_' . $event->value] ?? true);
+    }
+
     public readonly int $suspiciousAttemptNotificationCooldown;
 }

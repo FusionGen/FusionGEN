@@ -144,6 +144,8 @@ final class SecurityController extends Controller
                 'hasAdminPin' => $this->adminPins->isConfigured($principal),
                 'adminPinChangeUrl' => site_url('ucp/security/admin-pin'),
                 'adminPinResetUrl' => site_url('ucp/security/admin-pin/reset'),
+                'emailOptions' => $this->emailOptions($realmId, $principal->accountId),
+                'emailSettingsUrl' => site_url('ucp/security/emails'),
                 'deviceSessions' => $deviceSessions,
                 'sessionRegistryAvailable' => $this->deviceSessions->available(),
                 'revokeOtherSessionsUrl' => site_url(
@@ -164,6 +166,79 @@ final class SecurityController extends Controller
             ],
             'js/security.js',
         );
+    }
+
+    /** @return list<array{key: string, label: string, checked: bool}> */
+    private function emailOptions(int $realmId, int $accountId): array
+    {
+        $preferences = module_service('ucp', 'securityEmailPreferences');
+        $events = $preferences->availableEvents();
+        if ($events === []) {
+            return [];
+        }
+        try {
+            $disabled = $preferences->disabled($realmId, $accountId);
+        } catch (Throwable) {
+            log_message('warning', 'Cannot load account security email preferences.');
+
+            return [];
+        }
+
+        $options = [];
+        foreach ($events as $event) {
+            $options[] = [
+                'key' => $event->value,
+                'label' => (string) lang('SecurityNotification.' . $event->subjectKey()),
+                'checked' => !in_array($event->value, $disabled, true),
+            ];
+        }
+
+        return $options;
+    }
+
+    public function saveEmails(): ResponseInterface
+    {
+        $principal = $this->identity->current();
+        if ($principal === null) {
+            return $this->response->setStatusCode(401);
+        }
+        if (!$this->allowedAttempt()) {
+            return $this->blocked();
+        }
+
+        $password = $this->request->getPost('current_password');
+        if (
+            !is_string($password)
+            || $password === ''
+            || strlen($password) > $this->passwordPolicy->maximumLength()
+            || !$this->passwordMatches($principal->accountId, $principal->username, $password)
+        ) {
+            $this->limiter->recordFailure($this->request->getIPAddress());
+            if (!$this->allowedAttempt()) {
+                $this->notifySecurityChange('fusiongen.auth.suspiciousPasswordAttempts', $principal);
+            }
+
+            return $this->result(422, ['security' => (string) lang('Ucp.invalidPassword')]);
+        }
+
+        $values = $this->request->getPost('emails');
+        try {
+            module_service('ucp', 'securityEmailPreferences')->save(
+                $this->sessionGuard->realmId(),
+                $principal->accountId,
+                is_array($values) ? $values : [],
+            );
+        } catch (\InvalidArgumentException) {
+            return $this->result(422, ['security' => (string) lang('Ucp.emailSettingsChanged')]);
+        } catch (Throwable) {
+            log_message('error', 'Could not save account security email preferences.');
+
+            return $this->result(503, ['security' => (string) lang('Ucp.unavailable')]);
+        }
+        $this->limiter->clear($this->request->getIPAddress());
+        service('session')->setFlashdata('ucp.message', (string) lang('Ucp.emailSettingsSaved'));
+
+        return $this->result(200, []);
     }
 
     public function totpQrCode(): ResponseInterface
@@ -981,6 +1056,9 @@ final class SecurityController extends Controller
     {
         $keys = [
             'security',
+            'securityEmails',
+            'securityEmailsHelp',
+            'save',
             'totpUnsupported',
             'totpEnabledDescription',
             'totpSetupDescription',

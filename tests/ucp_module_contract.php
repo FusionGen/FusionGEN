@@ -421,6 +421,11 @@ try {
         'message' => '',
     ]);
     $security = $renderer->render($module . '/Views', 'security.tpl', $shared + [
+        'emailSettingsUrl' => '/ucp/security/emails',
+        'emailOptions' => [
+            ['key' => 'new_device', 'label' => 'New sign-in', 'checked' => true],
+            ['key' => 'password_changed', 'label' => 'Password changed', 'checked' => false],
+        ],
         'supported' => true,
         'enabled' => false,
         'manualKey' => 'SECRET',
@@ -467,6 +472,9 @@ try {
     ]);
     if (
         !str_contains($security, 'src="/ucp/security/totp-qr"')
+        || !str_contains($security, 'action="/ucp/security/emails"')
+        || !str_contains($security, 'name="emails[new_device]" value="1" checked')
+        || !str_contains($security, 'name="emails[password_changed]" value="1">')
         || !str_contains($security, 'class="ucp-totp-qr"')
         || !str_contains($security, '/ucp/security/sessions/revoke-others')
         || !str_contains($security, 'This device')

@@ -342,6 +342,34 @@
     color: var(--ucp-muted);
 }
 
+.ucp-email-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: .75rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.ucp-page .ucp-email-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    margin: 0;
+    line-height: 1.45;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.ucp-page .ucp-email-options input[type="checkbox"] {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: .15rem 0 0;
+}
+
+.ucp-email-options span {
+    overflow-wrap: anywhere;
+}
+
 .ucp-security-section + .ucp-security-section {
     margin-top: 2rem;
 }

@@ -485,6 +485,7 @@ final class AccountErasureService
             'fg_admin_pins' => 'account_id',
             'fg_remember_tokens' => 'account_id',
             'fg_security_notification_throttles' => 'account_id',
+            'fg_security_email_preferences' => 'account_id',
             'fg_totp_recovery_codes' => 'account_id',
             'fg_visitor_presence' => 'account_id',
             'logs' => 'user_id',

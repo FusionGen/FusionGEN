@@ -11,6 +11,7 @@ use FusionGen\Email\EmailMessage;
 use FusionGen\Email\EmailTemplateRepository;
 use FusionGen\Email\QueuedMailDispatcher;
 use FusionGen\Identity\Principal;
+use Modules\Ucp\Infrastructure\SecurityEmailPreferences;
 use Modules\Ucp\Infrastructure\SecurityNotificationEvent;
 use Modules\Ucp\Infrastructure\SecurityNotificationThrottle;
 use Throwable;
@@ -31,6 +32,7 @@ final class SecurityNotificationService
         private readonly int $suspiciousAttemptCooldown,
         private readonly bool $enabled,
         private readonly string $securityUrl,
+        private readonly SecurityEmailPreferences $preferences,
     ) {
     }
 
@@ -145,6 +147,17 @@ final class SecurityNotificationService
         string $userAgent,
     ): void {
         $realmId = $this->sessions->realmId();
+        if (!$this->preferences->operatorAllows($event)) {
+            return;
+        }
+        try {
+            if (!$this->preferences->accountAllows($realmId, $accountId, $event)) {
+                return;
+            }
+        } catch (Throwable) {
+            // A missing migration or unavailable preference store must not suppress critical alerts.
+            log_message('warning', 'Security email preferences unavailable; using the site policy.');
+        }
         if (
             $event->isSuspiciousAttempt()
             && !$this->throttle->claim(

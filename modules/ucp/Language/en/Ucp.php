@@ -68,6 +68,10 @@ $lang['moderation'] = 'Moderation';
 $lang['administration'] = 'Administration';
 $lang['configShowLanguageChooser'] = 'Show the language selector';
 $lang['configSecurityEmailNotifications'] = 'Send account security emails';
+$lang['securityEmails'] = 'Security emails';
+$lang['securityEmailsHelp'] = 'Select which alerts you want to receive. Unchecking a box stops that warning, even if someone else changes your account. Confirm changes with your current password.';
+$lang['emailSettingsSaved'] = 'Your security email preferences have been saved.';
+$lang['emailSettingsChanged'] = 'The available alerts have changed. Reload this page and try again.';
 $lang['configSuspiciousAttemptNotificationCooldown'] = 'Suspicious-attempt email cooldown in seconds';
 
 $lang['security'] = 'Security';

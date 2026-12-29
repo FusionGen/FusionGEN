@@ -68,6 +68,10 @@ $lang['moderation'] = 'Moderare';
 $lang['administration'] = 'Administrare';
 $lang['configShowLanguageChooser'] = 'Afișează selectorul de limbă';
 $lang['configSecurityEmailNotifications'] = 'Trimite e-mailuri de securitate pentru cont';
+$lang['securityEmails'] = 'E-mailuri de securitate';
+$lang['securityEmailsHelp'] = 'Alege ce alerte vrei să primești. Dacă debifezi o opțiune, nu vei mai primi acea alertă nici când altcineva îți modifică contul. Confirmă cu parola actuală.';
+$lang['emailSettingsSaved'] = 'Preferințele pentru e-mailurile de securitate au fost salvate.';
+$lang['emailSettingsChanged'] = 'Alertele disponibile s-au schimbat. Reîncarcă pagina și încearcă din nou.';
 $lang['configSuspiciousAttemptNotificationCooldown'] = 'Pauza e-mailurilor pentru încercări suspecte în secunde';
 
 $lang['security'] = 'Securitate';

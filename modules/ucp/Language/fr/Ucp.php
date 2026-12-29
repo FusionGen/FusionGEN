@@ -68,6 +68,10 @@ $lang['moderation'] = 'Modération';
 $lang['administration'] = 'Administration';
 $lang['configShowLanguageChooser'] = 'Afficher le sélecteur de langue';
 $lang['configSecurityEmailNotifications'] = 'Envoyer les e-mails de sécurité du compte';
+$lang['securityEmails'] = 'E-mails de sécurité';
+$lang['securityEmailsHelp'] = 'Choisissez les alertes à recevoir. Si vous décochez une option, vous ne recevrez plus cette alerte, même si une autre personne modifie votre compte. Confirmez avec votre mot de passe actuel.';
+$lang['emailSettingsSaved'] = 'Vos préférences de sécurité ont été enregistrées.';
+$lang['emailSettingsChanged'] = 'Les alertes disponibles ont changé. Rechargez la page et réessayez.';
 $lang['configSuspiciousAttemptNotificationCooldown'] = 'Délai des e-mails pour tentatives suspectes en secondes';
 
 $lang['security'] = 'Sécurité';

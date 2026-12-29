@@ -94,6 +94,11 @@ final class AccountDataExportService
                     $accountId,
                 ),
                 'vote_log' => $this->rowsBy('vote_log', 'user_id', $accountId),
+                'security_email_preferences' => $this->rowsBy(
+                    'fg_security_email_preferences',
+                    'account_id',
+                    $accountId,
+                ),
                 'device_sessions' => $this->rowsBy(
                     'fg_account_sessions',
                     'account_id',
