@@ -1,6 +1,60 @@
 'use strict';
 
 (() => {
+    const tabs = document.querySelector('.ucp-security-tabs');
+    if (tabs) {
+        const panels = Array.from(tabs.parentElement.querySelectorAll('[data-security-panel]'));
+        const buttons = panels.map((panel, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.id = panel.id + '-tab';
+            button.textContent = panel.dataset.securityPanel;
+            button.setAttribute('role', 'tab');
+            button.setAttribute('aria-controls', panel.id);
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', button.id);
+            panel.tabIndex = 0;
+            // Keep the selected panel across ordinary POST/redirect and session revocations.
+            panel.querySelectorAll('form:not([data-totp-form])').forEach((form) => {
+                form.action = form.action.split('#')[0] + '#' + panel.id;
+            });
+            button.addEventListener('click', () => select(index));
+            button.addEventListener('keydown', (event) => {
+                const next = {
+                    ArrowLeft: (index + panels.length - 1) % panels.length,
+                    ArrowRight: (index + 1) % panels.length,
+                    Home: 0,
+                    End: panels.length - 1,
+                }[event.key];
+                if (!Number.isInteger(next)) return;
+                event.preventDefault();
+                select(next);
+                buttons[next].focus();
+            });
+            tabs.append(button);
+            return button;
+        });
+
+        function select(index) {
+            panels.forEach((panel, i) => {
+                panel.hidden = i !== index;
+                buttons[i].tabIndex = i === index ? 0 : -1;
+                buttons[i].setAttribute('aria-selected', String(i === index));
+            });
+            const url = new URL(location.href);
+            url.hash = panels[index].id;
+            if (location.hash !== url.hash) history.replaceState(history.state, '', url);
+        }
+
+        function fromHash() {
+            select(Math.max(0, panels.findIndex(panel => '#' + panel.id === location.hash)));
+        }
+
+        fromHash();
+        tabs.hidden = false;
+        window.addEventListener('hashchange', fromHash);
+    }
+
     document.querySelectorAll('form[data-totp-form]').forEach((form) => {
         if (!(form instanceof HTMLFormElement)) {
             return;
@@ -41,7 +95,9 @@
                     csrf.value = result.csrfHash;
                 }
                 if (response.ok && typeof result.redirect === 'string') {
-                    window.location.assign(result.redirect);
+                    const target = new URL(result.redirect, location.href);
+                    if (target.pathname === location.pathname) target.hash = 'security-2fa';
+                    window.location.assign(target.href);
                     return;
                 }
                 if (error instanceof HTMLElement) {

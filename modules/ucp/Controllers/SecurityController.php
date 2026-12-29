@@ -1056,6 +1056,10 @@ final class SecurityController extends Controller
     {
         $keys = [
             'security',
+            'tabTwoFactor',
+            'tabEmails',
+            'tabSessions',
+            'tabAdminPin',
             'securityEmails',
             'securityEmailsHelp',
             'save',

@@ -472,6 +472,12 @@ try {
     ]);
     if (
         !str_contains($security, 'src="/ucp/security/totp-qr"')
+        || !str_contains($security, 'role="tablist"')
+        || substr_count($security, 'data-security-panel=') !== 4
+        || !str_contains($security, 'id="security-2fa"')
+        || !str_contains($security, 'id="security-emails"')
+        || !str_contains($security, 'id="security-sessions"')
+        || !str_contains($security, 'id="security-pin"')
         || !str_contains($security, 'action="/ucp/security/emails"')
         || !str_contains($security, 'name="emails[new_device]" value="1" checked')
         || !str_contains($security, 'name="emails[password_changed]" value="1">')

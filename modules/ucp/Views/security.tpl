@@ -4,155 +4,158 @@
         <section>
             <p id="ucp-security-status" role="status" aria-live="polite">{$message}</p>
 
-            {if ! $supported}
-                <p role="alert">{$text.totpUnsupported}</p>
-            {elseif $enabled}
-                <p>{$text.totpEnabledDescription}</p>
-                <form
-                    id="ucp-totp-disable-form"
-                    data-totp-form
-                    action="{$disableUrl}"
-                    method="post"
-                    data-unavailable="{$text.unavailable}"
-                >
-                    <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
-                    <p>
-                        <label>
-                            {$text.currentPassword}
-                            <input
-                                name="current_password"
-                                type="password"
-                                autocomplete="current-password"
-                                minlength="6"
-                                maxlength="{$passwordMaximumLength}"
-                                required
-                            >
-                        </label>
-                    </p>
-                    <p>
-                        <label>
-                            {$text.totpCode}
-                            <input
-                                name="code"
-                                type="text"
-                                inputmode="numeric"
-                                autocomplete="one-time-code"
-                                pattern="[0-9]{literal}{6}{/literal}"
-                                maxlength="6"
-                                required
-                            >
-                        </label>
-                    </p>
-                    <p id="ucp-security-error" role="alert"></p>
-                    <button type="submit">{$text.totpDisable}</button>
-                </form>
+            <div class="ucp-security-tabs" role="tablist" aria-label="{$text.security}" hidden></div>
+            <div id="security-2fa" data-security-panel="{$text.tabTwoFactor}">
+                {if ! $supported}
+                    <p role="alert">{$text.totpUnsupported}</p>
+                {elseif $enabled}
+                    <p>{$text.totpEnabledDescription}</p>
+                    <form
+                        id="ucp-totp-disable-form"
+                        data-totp-form
+                        action="{$disableUrl}"
+                        method="post"
+                        data-unavailable="{$text.unavailable}"
+                    >
+                        <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
+                        <p>
+                            <label>
+                                {$text.currentPassword}
+                                <input
+                                    name="current_password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    minlength="6"
+                                    maxlength="{$passwordMaximumLength}"
+                                    required
+                                >
+                            </label>
+                        </p>
+                        <p>
+                            <label>
+                                {$text.totpCode}
+                                <input
+                                    name="code"
+                                    type="text"
+                                    inputmode="numeric"
+                                    autocomplete="one-time-code"
+                                    pattern="[0-9]{literal}{6}{/literal}"
+                                    maxlength="6"
+                                    required
+                                >
+                            </label>
+                        </p>
+                        <p id="ucp-security-error" role="alert"></p>
+                        <button type="submit">{$text.totpDisable}</button>
+                    </form>
 
-                <section class="ucp-security-section">
-                    <h2>{$text.recoveryCodesHeading}</h2>
-                    <p>{$text.regenerateRecoveryCodesDescription}</p>
-                    {if $remainingRecoveryCodes === null}
-                        <p role="alert">{$text.recoveryCodesUnavailable}</p>
-                    {else}
-                        <p>{$remainingRecoveryCodesText}</p>
-                        <form
-                            data-totp-form
-                            action="{$regenerateRecoveryCodesUrl}"
-                            method="post"
-                            data-unavailable="{$text.unavailable}"
-                        >
-                            <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
-                            <p>
-                                <label>
-                                    {$text.currentPassword}
-                                    <input
-                                        name="current_password"
-                                        type="password"
-                                        autocomplete="current-password"
-                                        minlength="6"
-                                        maxlength="{$passwordMaximumLength}"
-                                        required
-                                    >
-                                </label>
-                            </p>
-                            <p>
-                                <label>
-                                    {$text.totpCode}
-                                    <input
-                                        name="code"
-                                        type="text"
-                                        inputmode="numeric"
-                                        autocomplete="one-time-code"
-                                        pattern="[0-9]{literal}{6}{/literal}"
-                                        maxlength="6"
-                                        required
-                                    >
-                                </label>
-                            </p>
-                            <p data-totp-error role="alert"></p>
-                            <button type="submit">{$text.regenerateRecoveryCodes}</button>
-                        </form>
+                    <section class="ucp-security-section">
+                        <h2>{$text.recoveryCodesHeading}</h2>
+                        <p>{$text.regenerateRecoveryCodesDescription}</p>
+                        {if $remainingRecoveryCodes === null}
+                            <p role="alert">{$text.recoveryCodesUnavailable}</p>
+                        {else}
+                            <p>{$remainingRecoveryCodesText}</p>
+                            <form
+                                data-totp-form
+                                action="{$regenerateRecoveryCodesUrl}"
+                                method="post"
+                                data-unavailable="{$text.unavailable}"
+                            >
+                                <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
+                                <p>
+                                    <label>
+                                        {$text.currentPassword}
+                                        <input
+                                            name="current_password"
+                                            type="password"
+                                            autocomplete="current-password"
+                                            minlength="6"
+                                            maxlength="{$passwordMaximumLength}"
+                                            required
+                                        >
+                                    </label>
+                                </p>
+                                <p>
+                                    <label>
+                                        {$text.totpCode}
+                                        <input
+                                            name="code"
+                                            type="text"
+                                            inputmode="numeric"
+                                            autocomplete="one-time-code"
+                                            pattern="[0-9]{literal}{6}{/literal}"
+                                            maxlength="6"
+                                            required
+                                        >
+                                    </label>
+                                </p>
+                                <p data-totp-error role="alert"></p>
+                                <button type="submit">{$text.regenerateRecoveryCodes}</button>
+                            </form>
+                        {/if}
+                    </section>
+                {else}
+                    <p>{$text.totpSetupDescription}</p>
+                    <p>
+                        <strong>{$text.totpManualKey}</strong>
+                        <code>{$manualKey}</code>
+                    </p>
+                    {if $totpQrCodeUrl}
+                        <figure class="ucp-totp-qr">
+                            <img
+                                src="{$totpQrCodeUrl}"
+                                alt="{$text.totpQrCode}"
+                                width="240"
+                                height="240"
+                            >
+                            <figcaption>{$text.totpQrInstructions}</figcaption>
+                        </figure>
                     {/if}
-                </section>
-            {else}
-                <p>{$text.totpSetupDescription}</p>
-                <p>
-                    <strong>{$text.totpManualKey}</strong>
-                    <code>{$manualKey}</code>
-                </p>
-                {if $totpQrCodeUrl}
-                    <figure class="ucp-totp-qr">
-                        <img
-                            src="{$totpQrCodeUrl}"
-                            alt="{$text.totpQrCode}"
-                            width="240"
-                            height="240"
-                        >
-                        <figcaption>{$text.totpQrInstructions}</figcaption>
-                    </figure>
+                    <p><a href="{$otpauthUri}">{$text.totpOpenAuthenticator}</a></p>
+                    <form
+                        id="ucp-totp-enable-form"
+                        data-totp-form
+                        action="{$enableUrl}"
+                        method="post"
+                        data-unavailable="{$text.unavailable}"
+                    >
+                        <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
+                        <p>
+                            <label>
+                                {$text.currentPassword}
+                                <input
+                                    name="current_password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    minlength="6"
+                                    maxlength="{$passwordMaximumLength}"
+                                    required
+                                >
+                            </label>
+                        </p>
+                        <p>
+                            <label>
+                                {$text.totpCode}
+                                <input
+                                    name="code"
+                                    type="text"
+                                    inputmode="numeric"
+                                    autocomplete="one-time-code"
+                                    pattern="[0-9]{literal}{6}{/literal}"
+                                    maxlength="6"
+                                    required
+                                >
+                            </label>
+                        </p>
+                        <p data-totp-error role="alert"></p>
+                        <button type="submit">{$text.totpEnable}</button>
+                    </form>
                 {/if}
-                <p><a href="{$otpauthUri}">{$text.totpOpenAuthenticator}</a></p>
-                <form
-                    id="ucp-totp-enable-form"
-                    data-totp-form
-                    action="{$enableUrl}"
-                    method="post"
-                    data-unavailable="{$text.unavailable}"
-                >
-                    <input type="hidden" name="{$csrfName}" value="{$csrfHash}">
-                    <p>
-                        <label>
-                            {$text.currentPassword}
-                            <input
-                                name="current_password"
-                                type="password"
-                                autocomplete="current-password"
-                                minlength="6"
-                                maxlength="{$passwordMaximumLength}"
-                                required
-                            >
-                        </label>
-                    </p>
-                    <p>
-                        <label>
-                            {$text.totpCode}
-                            <input
-                                name="code"
-                                type="text"
-                                inputmode="numeric"
-                                autocomplete="one-time-code"
-                                pattern="[0-9]{literal}{6}{/literal}"
-                                maxlength="6"
-                                required
-                            >
-                        </label>
-                    </p>
-                    <p data-totp-error role="alert"></p>
-                    <button type="submit">{$text.totpEnable}</button>
-                </form>
-            {/if}
+            </div>
 
             {if $emailOptions}
-                <section class="ucp-security-section" id="security-emails">
+                <section class="ucp-security-section" id="security-emails" data-security-panel="{$text.tabEmails}">
                     <h2>{$text.securityEmails}</h2>
                     <p>{$text.securityEmailsHelp}</p>
                     <form action="{$emailSettingsUrl}" method="post">
@@ -175,7 +178,7 @@
                 </section>
             {/if}
 
-            <section class="ucp-security-section">
+            <section class="ucp-security-section" id="security-sessions" data-security-panel="{$text.tabSessions}">
                 <h2>{$text.activeSessions}</h2>
                 <p>{$text.activeSessionsDescription}</p>
                 {if $enabled}
@@ -274,7 +277,7 @@
                 {/if}
             </section>
 
-            <section class="ucp-security-section">
+            <section class="ucp-security-section" id="security-pin" data-security-panel="{$text.tabAdminPin}">
                 <h2>{$text.adminPinHeading}</h2>
                 {if $hasAdminPin}
                     <p>{$text.adminPinDescription}</p>

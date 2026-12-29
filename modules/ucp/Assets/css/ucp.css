@@ -521,3 +521,46 @@
         white-space: normal;
     }
 }
+
+.ucp-page .ucp-security-tabs:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: .85rem;
+    border-bottom: 1px solid var(--ucp-border, #8886);
+}
+
+.ucp-page .ucp-security-tabs button[role="tab"] {
+    flex: 1 1 8rem;
+    width: auto;
+    min-height: 2.65rem;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: .6rem .8rem;
+    line-height: 1.3;
+    background: transparent;
+    border: 1px solid var(--ucp-border, #8886);
+    border-radius: .45rem;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.ucp-page .ucp-security-tabs button[aria-selected="true"],
+.ucp-page .ucp-security-tabs button[role="tab"]:hover {
+    color: var(--ucp-accent, currentColor);
+    border-color: currentColor;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.ucp-page .ucp-security-tabs button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.ucp-page [data-security-panel][hidden] { display: none; }
+.ucp-page [role="tabpanel"].ucp-security-section { margin-top: 0; }
