@@ -96,18 +96,9 @@ class Admin extends MX_Controller
 
         $log = $this->donate_model->getPayPalLog($id);
 
-        if (!$log) {
-            die();
+        if (!$log || !$this->donate_model->creditPayPal($log)) {
+            show_error('Payment is not eligible for manual completion.', 409);
         }
-
-        $dp = $log["points"];
-
-        $this->donate_model->giveDp($log['user_id'], $dp);
-
-        $data["status"] = 1;
-
-        $this->donate_model->updateMonthlyIncome($log['total']);
-        $this->donate_model->updatePayPal($id, $data);
 
         // Add log
         $this->logger->createLog("admin", "add", "Manually completed transaction", ['ID' => $id]);

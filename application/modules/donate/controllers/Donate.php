@@ -65,13 +65,13 @@ class Donate extends MX_Controller
 
     public function canceled()
     {
-        $this->paypal_model->setCanceled($this->input->get("token"), '2');
+        $this->paypal_model->setCanceled($this->input->get("token"));
         redirect(base_url('donate'));
     }
 
-    public function checkPaypal($id)
+    public function checkPaypal()
     {
-        $this->paypal_model->check($id);
+        $this->paypal_model->check();
     }
 
     public function success()
