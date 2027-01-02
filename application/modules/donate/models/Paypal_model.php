@@ -73,36 +73,16 @@ class Paypal_model extends CI_Model
         return false;
     }
 
-    public function getStatus($id)
+    public function setCanceled($token)
     {
-        $query = $this->db->select("*")
-                                ->where("payment_id", $id)
-                                ->get("paypal_logs");
-
-        if ($query && $query->num_rows() > 0) {
-            $rows = $query->result_array();
-            return $rows[0]["status"];
+        if (!is_string($token) || $token === '' || (int) $this->user->getId() <= 0) {
+            return;
         }
 
-        return false;
-    }
-
-    public function setStatus($id, $status)
-    {
-        $data = ['status' => $status];
-        $this->db->where('payment_id', $id)->update('paypal_logs', $data);
-    }
-
-    public function setError($id, $error)
-    {
-        $data = ['error' => $error];
-        $this->db->where('payment_id', $id)->update('paypal_logs', $data);
-    }
-
-    public function setCanceled($token, $status)
-    {
-        $data = ['status' => $status];
-        $this->db->where('token', $token)->update('paypal_logs', $data);
+        $this->db->query(
+            'UPDATE paypal_logs SET status = 2 WHERE token = ? AND user_id = ? AND status = 0',
+            [$token, (int) $this->user->getId()]
+        );
     }
 
     public function getDonate($id)
@@ -116,15 +96,21 @@ class Paypal_model extends CI_Model
         $transaction = new Transaction();
         $redirectUrls = new RedirectUrls();
 
+        // Use the same package snapshot for PayPal and the pending credit.
+        $package = $this->getSpecifyDonate($id);
+        if (!$package || (int) $package['points'] <= 0 || !is_numeric($package['price']) || $package['price'] <= 0) {
+            return redirect(base_url('donate/error'));
+        }
+
         $setTax = '0.00';
-        $setPrice = $this->getSpecifyDonate($id)['price'];
+        $setPrice = $package['price'];
         $setTotal = ($setTax + $setPrice);
 
         //Payer
         $payer->setPaymentMethod('paypal');
 
         //item
-        $item->setName($this->getSpecifyDonate($id)['points'] . ' points')
+        $item->setName($package['points'] . ' points')
         ->setCurrency($this->config->item('donation_currency'))
         ->setQuantity(1)
         ->setPrice($setPrice);
@@ -144,7 +130,7 @@ class Paypal_model extends CI_Model
         //transaction
         $transaction->setAmount($amount)
         ->setItemList($itemList)
-        ->setDescription('Purchase ' . $this->getSpecifyDonate($id)['points'] . ' points for user ' . $this->user->getId() . '')
+        ->setDescription('Purchase ' . $package['points'] . ' points for user ' . $this->user->getId() . '')
         ->setInvoiceNumber(uniqid());
 
         //payment
@@ -153,7 +139,7 @@ class Paypal_model extends CI_Model
         ->setTransactions([$transaction]);
 
         //redirect urls
-        $redirectUrls->setReturnUrl(base_url('donate/checkPaypal/' . $id))
+        $redirectUrls->setReturnUrl(base_url('donate/checkPaypal'))
         ->setCancelUrl(base_url('donate/canceled'));
 
         $payment->setIntent('sale')
@@ -180,7 +166,7 @@ class Paypal_model extends CI_Model
                 'payment_id' => $payment->getId(),
                 'hash' => $hash,
                 'total' => $payment->transactions[0]->amount->total,
-                'points' => $this->getSpecifyDonate($id)['points'],
+                'points' => $package['points'],
                 'create_time' => $date->getTimestamp(),
                 'currency' => $this->config->item('donation_currency'),
                 'error' => '',
@@ -190,7 +176,9 @@ class Paypal_model extends CI_Model
                 'token' => $token,
             ];
 
-            $this->db->insert('paypal_logs', $dataInsert);
+            if (!$this->db->insert('paypal_logs', $dataInsert)) {
+                return redirect(base_url('donate/error'));
+            }
         } catch (PayPalConnectionException $e) {
             log_message('error', $e);
 
@@ -213,65 +201,85 @@ class Paypal_model extends CI_Model
            
     }
 
-    public function check($id)
+    protected function fetchPayment(string $paymentId, $api)
     {
-        $execute = new PaymentExecution();
-
-        $payment_id = $_GET['paymentId'];
-        $payerId = $_GET['PayerID'];
-        $payment = Payment::get($payment_id, $this->getApi());
-
-        $execute->setPayerId($payerId);
-        try {
-            $result = $payment->execute($execute, $this->getApi());
-            
-            $payment_data = [
-                'payer_email' => $result->payer->payer_info->email,
-                'invoice_number' => $result->transactions[0]->invoice_number,
-                'transactions_code' => $result->transactions[0]->related_resources[0]->sale->id,
-            ];
-            $this->update_payment($payment_id, $payment_data);
-
-            $this->completeTransaction($id, $payment_id);
-        } catch (Exception $e) {
-            $this->setStatus($payment_id, "3");
-            $this->setError($payment_id, $e);
-
-            log_message('error', $e);
-
-            redirect(base_url('donate/error'));
-        }
+        return Payment::get($paymentId, $api);
     }
 
-    public function completeTransaction($donate, $id)
+    public function check()
     {
-        $qq = $this->getStatus($id);
+        $paymentId = $this->input->get('paymentId');
+        $payerId = $this->input->get('PayerID');
+        $accountId = (int) $this->user->getId();
+        if ($accountId <= 0 || !is_string($paymentId) || !is_string($payerId)
+            || !preg_match('/^[A-Za-z0-9_-]{1,255}$/D', $paymentId)
+            || !preg_match('/^[A-Za-z0-9_-]{1,255}$/D', $payerId)) {
+            return redirect(base_url('donate/error'));
+        }
 
-        if ($qq == '1') {
-            redirect(base_url('donate'));
-        } else {
-            //transaction status
-            $this->setStatus($id, "1");
-
-            //update account
-            $obtained_points = $this->getSpecifyDonate($donate)['points'];
-
-            $this->donate_model->giveDp($this->user->getId(), $obtained_points);
-
-            // Call updateMonthlyIncome with the total payment amount.
-            $payment_amount = $this->donate_model->getPayPalLogByPaymentId($id);
-
-            if ($payment_amount) {
-                $this->donate_model->updateMonthlyIncome($payment_amount['total']);
+        try {
+            $log = $this->donate_model->getPayPalLogByPaymentId($paymentId);
+            if (!$log || $log['payment_id'] !== $paymentId || (int) $log['user_id'] !== $accountId
+                || (string) $log['status'] !== '0' || (int) $log['points'] <= 0) {
+                return redirect(base_url('donate/error'));
             }
 
-            redirect(base_url('donate/success'));
+            $api = $this->getApi();
+            $payment = $this->fetchPayment($paymentId, $api);
+            $this->verifyPayment($payment, $log);
+            // A previous capture may have succeeded before a local database failure.
+            if ($payment->getState() === 'created') {
+                $execution = new PaymentExecution();
+                $execution->setPayerId($payerId);
+                $payment = $payment->execute($execution, $api);
+                $this->verifyPayment($payment, $log);
+            }
+
+            $transaction = $payment->getTransactions()[0];
+            $resources = $transaction->getRelatedResources();
+            $sale = count($resources ?? []) === 1 ? $resources[0]->getSale() : null;
+            if ($payment->getState() !== 'approved' || !$sale || !$sale->getId()
+                || $sale->getState() !== 'completed' || !$this->matchesAmount($sale->getAmount(), $log)) {
+                throw new RuntimeException('PayPal sale is not complete or does not match the order.');
+            }
+
+            $credited = $this->donate_model->creditPayPal($log, [
+                'payer_email' => (string) $payment->getPayer()?->getPayerInfo()?->getEmail(),
+                'invoice_number' => (string) $transaction->getInvoiceNumber(),
+                'transactions_code' => $sale->getId(),
+            ]);
+        } catch (Throwable $e) {
+            // Never overwrite a concurrent success or store raw provider errors.
+            log_message('error', 'PayPal confirmation failed for ' . $paymentId . ': ' . get_class($e));
+            return redirect(base_url('donate/error'));
+        }
+
+        return redirect(base_url($credited ? 'donate/success' : 'donate'));
+    }
+
+    private function verifyPayment($payment, array $log): void
+    {
+        $transactions = $payment->getTransactions();
+        if ($payment->getId() !== $log['payment_id'] || $payment->getIntent() !== 'sale'
+            || count($transactions ?? []) !== 1 || !$this->matchesAmount($transactions[0]->getAmount(), $log)) {
+            throw new RuntimeException('PayPal payment does not match the order.');
         }
     }
-    
-    private function update_payment($payment_id, $payment_data) {
-        $this->db->where('payment_id', $payment_id);
-        $this->db->update('paypal_logs', $payment_data);
-        return true;
+
+    private function matchesAmount($amount, array $log): bool
+    {
+        // Compare decimal strings exactly, allowing equivalent trailing zeroes.
+        $normalize = static function ($value): string {
+            if (!preg_match('/^[0-9]+(?:[.][0-9]+)?$/D', (string) $value)) {
+                throw new RuntimeException('Invalid PayPal amount.');
+            }
+            [$whole, $fraction] = explode('.', (string) $value, 2) + [1 => ''];
+            return (ltrim($whole, '0') ?: '0') . '.' . rtrim($fraction, '0');
+        };
+        $expected = $normalize($log['total']);
+        return $amount && $amount->getCurrency() === $log['currency']
+            && preg_match('/^[A-Z]{3}$/D', (string) $log['currency'])
+            && $expected !== '0.'
+            && $normalize($amount->getTotal()) === $expected;
     }
 }

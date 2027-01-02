@@ -33,7 +33,7 @@ class Donate_model extends CI_Model
 
     public function giveDp($user, $dp)
     {
-        $this->db->query("UPDATE account_data SET dp = dp + ? WHERE id=?", [$dp, $user]);
+        $this->db->query("UPDATE account_data SET dp = COALESCE(dp, 0) + ? WHERE id=?", [$dp, $user]);
     }
 
     public function findByEmail($type, $string)
@@ -98,14 +98,7 @@ class Donate_model extends CI_Model
     {
         $query = $this->db->query("SELECT * FROM paypal_logs WHERE payment_id=?", [$payment_id]);
 
-        if ($query->num_rows())
-        {
-            $row = $query->result_array();
-
-            return $row[0];
-        } else {
-            return false;
-        }
+        return $query && $query->num_rows() === 1 ? $query->row_array() : false;
     }
 
     public function findByMessageId($type, $string)
@@ -136,10 +129,51 @@ class Donate_model extends CI_Model
         }
     }
 
-    public function updatePayPal($id, $data)
+    /**
+     * Claim the recorded order before either credit. The ACP uses the same
+     * conditional update so a manual and an automatic completion cannot race.
+     */
+    public function creditPayPal(array $log, array $receipt = []): bool
     {
-        $this->db->where('id', $id);
-        $this->db->update('paypal_logs', $data);
+        $userId = (int) $log['user_id'];
+        $points = filter_var($log['points'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($userId <= 0 || !$points || !is_numeric($log['total']) || $log['total'] <= 0
+            || !in_array((string) $log['status'], ['0', '3'], true)) {
+            return false;
+        }
+
+        if (!$this->db->trans_begin()) {
+            throw new RuntimeException('Cannot start donation transaction.');
+        }
+
+        try {
+            $updated = $this->db->where([
+                'id' => $log['id'],
+                'payment_id' => $log['payment_id'],
+                'user_id' => $userId,
+                'status' => $log['status'],
+                'total' => $log['total'],
+                'currency' => $log['currency'],
+                'points' => $log['points'],
+            ])->update('paypal_logs', ['status' => 1] + $receipt);
+            if (!$updated || $this->db->affected_rows() !== 1) {
+                $this->db->trans_rollback();
+                return false;
+            }
+
+            $this->giveDp($userId, $points);
+            if ($this->db->affected_rows() !== 1) {
+                throw new RuntimeException('Donation account not credited.');
+            }
+            $this->updateMonthlyIncome($log['total']);
+            if (!$this->db->trans_status() || !$this->db->trans_commit()) {
+                throw new RuntimeException('Donation transaction failed.');
+            }
+            return true;
+        } catch (Throwable $e) {
+            $this->db->trans_rollback();
+            throw $e;
+        }
     }
 
     /**
